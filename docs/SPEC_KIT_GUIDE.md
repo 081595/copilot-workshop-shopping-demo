@@ -23,7 +23,7 @@
 
 因此「前端用 Material Dashboard Pro、後端用 ASP.NET Core MVC + MSSQL」這類話，請放在 **constitution / plan**，不要寫進 specify 的提示詞。
 
-**樣式套件路徑（實際路徑以 repo 為準）**：建前端時必須使用 `frontend-template/material-dashboard-pro/`（Material Dashboard Pro）。coding agent 只要在 constitution 或 plan 讀到這條，就應自動套用，**不得另外引入其他 UI 框架或樣式庫**。若該目錄尚未出現在你 clone 的版本，先向講師確認路徑，再把提示詞裡的路徑改成實際位置。
+**樣式套件路徑**：建前端時必須使用 `frontend-template/material-dashboard-pro/`（Material Dashboard Pro）。coding agent 只要在 constitution 或 plan 讀到這條，就應自動套用，**不得另外引入其他 UI 框架或樣式庫**。本 repo 已內建這個目錄（見其 `README.md`），網站以 `/mdp/` 路徑提供範本的 CSS／JS，`_Layout.cshtml` 以 `~/mdp/css/material-dashboard.min.css` 這類路徑引用；`.specify/memory/constitution.md` 的原則 VII 已寫成正式規則，你的 constitution 提示詞可以照這條改寫。
 
 ## 流程一覽
 
@@ -100,7 +100,7 @@ python docs/speckit-progress.py
 
 - 規格先於程式；不明確就先釐清，不得自行猜測
 - 後端技術：**ASP.NET Core MVC + MSSQL**（SQL Server；開發用 Docker Compose）
-- 前端技術：必須使用 `frontend-template/material-dashboard-pro/` 的 Material Dashboard Pro 設計 UI（**實際路徑以 repo 為準**），**不得另外引入其他 UI 框架或樣式庫**
+- 前端技術：必須使用 `frontend-template/material-dashboard-pro/` 的 Material Dashboard Pro 設計 UI，**不得另外引入其他 UI 框架或樣式庫**
 - 分層：Controller 精簡、跨實體規則放 Services、View 不查資料庫
 - 安全：POST 防偽權杖與 `[Bind]` 白名單、購物車操作不得越權、密碼不進版本控制
 - 資料：只用 EF Core Migration、金額用 int（新台幣整數元）、訂單保存名稱與單價快照
@@ -118,7 +118,7 @@ python docs/speckit-progress.py
 2) 分層清楚：Controller 精簡、跨實體的商業規則放 Services、View 不查資料庫；
 3) 安全預設：POST 一律防偽權杖與 [Bind] 白名單、購物車操作限定在自己的購物車、密碼不進版本控制；
 4) 資料正確：只用 EF Core Migration、金額用 int（新台幣整數元）、訂單保存商品名稱與單價快照、結帳在同一個交易；
-5) 前端必須使用 frontend-template/material-dashboard-pro/ 的 Material Dashboard Pro 樣式套件設計 UI（實際路徑以 repo 為準）；MUST NOT 另外引入其他 UI 框架或樣式庫（例如不要再加 Tailwind、React UI 套件或其他 Dashboard 範本）；NuGet 套件版本固定；
+5) 前端必須使用 frontend-template/material-dashboard-pro/ 的 Material Dashboard Pro 樣式套件設計 UI；MUST NOT 另外引入其他 UI 框架或樣式庫（例如不要再加 Tailwind、React UI 套件或其他 Dashboard 範本）；NuGet 套件版本固定；
 6) 介面與文件使用繁體中文。
 技術限制：後端使用 ASP.NET Core MVC + MSSQL（.NET 10、EF Core、SQL Server；開發以 Docker Compose 的 SQL Server 映像為準）。
 完成標準：dotnet build 零錯誤、零警告。
@@ -219,7 +219,7 @@ python docs/speckit-progress.py
 適合寫**技術選型與架構約束**，例如：
 
 - 後端：**ASP.NET Core MVC + MSSQL**（標明 .NET 與 EF Core 版本、Docker Compose 映像，若你有指定的話）
-- 前端：必須使用 `frontend-template/material-dashboard-pro/`（**實際路徑以 repo 為準**）設計前台與後台 UI；不得另外引入其他 UI 框架或樣式庫
+- 前端：必須使用 `frontend-template/material-dashboard-pro/`設計前台與後台 UI；不得另外引入其他 UI 框架或樣式庫
 - 購物車要存在哪裡（本示範：購物車在資料庫，Session 只記購物車編號）
 - 後台用 MVC Area（`/Admin/Products`）
 - 商業規則放哪裡（`CartService`、`OrderService`）
@@ -230,7 +230,7 @@ python docs/speckit-progress.py
 
 ```text
 /speckit-plan 後端使用 ASP.NET Core MVC（.NET 10）與 EF Core + SQL Server / MSSQL（Docker Compose，映像 mcr.microsoft.com/mssql/server:2022-latest）。
-前端必須使用 frontend-template/material-dashboard-pro/ 的 Material Dashboard Pro 樣式套件設計 UI（實際路徑以 repo 為準），套用其版面、元件與樣式來實作前台與後台畫面；MUST NOT 另外引入其他 UI 框架或樣式庫。
+前端必須使用 frontend-template/material-dashboard-pro/ 的 Material Dashboard Pro 樣式套件設計 UI，套用其版面、元件與樣式來實作前台與後台畫面；MUST NOT 另外引入其他 UI 框架或樣式庫。
 購物車存在資料庫，用 Session 只記住購物車編號；店主後台使用 MVC Area（/Admin/Products）；
 購物車與結帳規則放在 Services（CartService、OrderService）；不做登入、不建立測試專案。請遵守 constitution。
 ```
@@ -276,14 +276,14 @@ python docs/speckit-progress.py
 通常不必再描述一遍功能。可以補充的是拆任務時的偏好，例如：
 
 - 先資料層與 Migration，再 Services，再 Controller／View
-- 前台與後台的 View 任務必須使用 `frontend-template/material-dashboard-pro/`（實際路徑以 repo 為準），不要另開一套 CSS 框架
+- 前台與後台的 View 任務必須使用 `frontend-template/material-dashboard-pro/`，不要另開一套 CSS 框架
 - `[P]` 只標在互不相干、不同檔案的任務
 
 ### 可複製修改的提示詞
 
 ```text
 /speckit-tasks 請依使用者故事分階段，每項任務要有明確檔案路徑，並小到一次能完成。
-涉及畫面的任務必須使用 frontend-template/material-dashboard-pro/（實際路徑以 repo 為準）設計 UI，不要另外引入其他 UI 框架或樣式庫。
+涉及畫面的任務必須使用 frontend-template/material-dashboard-pro/設計 UI，不要另外引入其他 UI 框架或樣式庫。
 ```
 
 ---
@@ -306,7 +306,7 @@ python docs/speckit-progress.py
 ### 可複製修改的提示詞
 
 ```text
-/speckit-analyze 請特別檢查：spec 是否誤入技術細節、plan 與 constitution 是否一致要求使用 frontend-template/material-dashboard-pro/（實際路徑以 repo 為準）且不得另引其他 UI 框架、每個需求是否都有對應任務。
+/speckit-analyze 請特別檢查：spec 是否誤入技術細節、plan 與 constitution 是否一致要求使用 frontend-template/material-dashboard-pro/且不得另引其他 UI 框架、每個需求是否都有對應任務。
 ```
 
 ---
@@ -327,7 +327,7 @@ python docs/speckit-progress.py
 這裡通常不再發明新需求。可以提醒實作約束，例如：
 
 - 先做哪幾個 Phase，做完先停
-- View 必須套用 `frontend-template/material-dashboard-pro/`（實際路徑以 repo 為準）
+- View 必須套用 `frontend-template/material-dashboard-pro/`
 - 不要另加 UI 框架、不要手動改 Migration、不要碰 `.env` 裡的真實密碼
 
 ### 可複製修改的提示詞
@@ -336,12 +336,12 @@ python docs/speckit-progress.py
 
 ```text
 /speckit-implement 只做 Phase 1 Setup 與 Phase 2 Foundational，完成後執行 dotnet build 並停下來讓我檢查。
-畫面相關工作必須使用 frontend-template/material-dashboard-pro/（實際路徑以 repo 為準），不得另外引入其他 UI 框架或樣式庫。
+畫面相關工作必須使用 frontend-template/material-dashboard-pro/，不得另外引入其他 UI 框架或樣式庫。
 ```
 
 ```text
 /speckit-implement 接著做下一個（或下幾個）使用者故事的 Phase，完成後執行 dotnet build，並依 quickstart.md 說明我要手動驗證什麼。
-繼續使用 frontend-template/material-dashboard-pro/ 設計 UI（實際路徑以 repo 為準），不要改用其他樣式庫。
+繼續使用 frontend-template/material-dashboard-pro/ 設計 UI，不要改用其他樣式庫。
 ```
 
 ```text
@@ -368,7 +368,7 @@ python docs/speckit-progress.py
 ### 可複製修改的提示詞
 
 ```text
-/speckit-converge 請特別確認：實作是否符合 spec 的驗收條件、畫面是否使用 frontend-template/material-dashboard-pro/（實際路徑以 repo 為準）且沒有另引其他 UI 框架、tasks.md 與程式是否一致。
+/speckit-converge 請特別確認：實作是否符合 spec 的驗收條件、畫面是否使用 frontend-template/material-dashboard-pro/且沒有另引其他 UI 框架、tasks.md 與程式是否一致。
 ```
 
 ---
@@ -387,7 +387,7 @@ python docs/speckit-progress.py
 - [ ] 步驟 1：`.specify/memory/constitution.md` 沒有範本佔位，原則可檢查，並寫明前端套件與後端堆疊
 - [ ] 步驟 2：`spec.md` 有可獨立測試的使用者故事與 Given/When/Then，且沒有技術細節
 - [ ] 步驟 3：`spec.md` 有 `## Clarifications`，沒有剩下 `[NEEDS CLARIFICATION]`
-- [ ] 步驟 4：`plan.md`／`research.md`／`data-model.md`／`quickstart.md` 都在；Constitution Check 有結論；已指定 `frontend-template/material-dashboard-pro/`（實際路徑以 repo 為準）且不得另引其他 UI 框架
+- [ ] 步驟 4：`plan.md`／`research.md`／`data-model.md`／`quickstart.md` 都在；Constitution Check 有結論；已指定 `frontend-template/material-dashboard-pro/`且不得另引其他 UI 框架
 - [ ] 步驟 5（若有做）：檢查表已由你勾選，缺漏已補回規格
 - [ ] 步驟 6：`tasks.md` 有分階段、檔案路徑，畫面任務有用到指定樣式套件
 - [ ] 步驟 7：analyze 報告沒有未處理的 CRITICAL
