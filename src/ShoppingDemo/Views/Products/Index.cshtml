@@ -1,0 +1,33 @@
+@model IEnumerable<Product>
+@{
+    ViewData["Title"] = "商品列表";
+}
+
+<h1>商品列表</h1>
+
+<div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-3 mt-1">
+    @foreach (var item in Model)
+    {
+        <div class="col">
+            <div class="card h-100">
+                <div class="card-body">
+                    <span class="badge text-bg-secondary mb-2">@item.Category</span>
+                    <h2 class="h5 card-title">
+                        <a asp-action="Details" asp-route-id="@item.Id" class="text-decoration-none">@item.Name</a>
+                    </h2>
+                    <p class="card-text text-muted">@item.Description</p>
+                    <p class="card-text fw-bold fs-5">NT$ @item.Price.ToString("N0")</p>
+                    <p class="card-text small text-muted">庫存：@item.Stock</p>
+                </div>
+                <div class="card-footer bg-white border-0">
+                    <form asp-controller="Cart" asp-action="Add" method="post" class="d-inline">
+                        <input type="hidden" name="productId" value="@item.Id" />
+                        <input type="hidden" name="quantity" value="1" />
+                        <button type="submit" class="btn btn-primary btn-sm">加入購物車</button>
+                    </form>
+                    <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-outline-secondary btn-sm">詳情</a>
+                </div>
+            </div>
+        </div>
+    }
+</div>

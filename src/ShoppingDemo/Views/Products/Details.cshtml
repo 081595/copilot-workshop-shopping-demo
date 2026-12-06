@@ -1,0 +1,34 @@
+@model Product
+@{
+    ViewData["Title"] = Model.Name;
+}
+
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a asp-action="Index">商品列表</a></li>
+        <li class="breadcrumb-item active" aria-current="page">@Model.Name</li>
+    </ol>
+</nav>
+
+<div class="row">
+    <div class="col-md-8">
+        <span class="badge text-bg-secondary mb-2">@Model.Category</span>
+        <h1>@Model.Name</h1>
+        <p class="lead">@Model.Description</p>
+        <p class="fs-3 fw-bold">NT$ @Model.Price.ToString("N0")</p>
+        <p class="text-muted">庫存：@Model.Stock</p>
+
+        <form asp-controller="Cart" asp-action="Add" method="post" class="row g-2 align-items-center">
+            <input type="hidden" name="productId" value="@Model.Id" />
+            <div class="col-auto">
+                <label for="quantity" class="col-form-label">數量</label>
+            </div>
+            <div class="col-auto">
+                <input type="number" id="quantity" name="quantity" value="1" min="1" max="99" class="form-control" style="width: 6rem" />
+            </div>
+            <div class="col-auto">
+                <button type="submit" class="btn btn-primary">加入購物車</button>
+            </div>
+        </form>
+    </div>
+</div>
