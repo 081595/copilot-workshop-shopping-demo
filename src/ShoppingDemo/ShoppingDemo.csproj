@@ -11,4 +11,15 @@
     需要資料庫時，由 /speckit-plan 與 /speckit-implement 依 constitution（EF Core 10.0.15、SQL Server）加入。
   -->
 
+  <!--
+    把 UI 範本 assets 帶進發佈目錄的 mdp-assets/（不是 wwwroot，開發時仍走原始碼樹）。
+    Program.cs 會在發佈後從這個目錄提供 /mdp/。
+  -->
+  <ItemGroup>
+    <Content Include="..\..\frontend-template\material-dashboard-pro\assets\**\*"
+             Link="mdp-assets\%(RecursiveDir)%(Filename)%(Extension)"
+             CopyToPublishDirectory="PreserveNewest"
+             CopyToOutputDirectory="Never" />
+  </ItemGroup>
+
 </Project>
