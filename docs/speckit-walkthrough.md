@@ -9,6 +9,7 @@
 - **在哪裡執行**：這些指令要輸入在 **VS Code 的 Copilot Chat（Agent 模式）**，不是終端機。`specify` 這個命令列工具只負責初始化專案與升級。
 - **`specs/001-shopping-site/` 是怎麼來的**：這份是購物網站的「完成品」。它依照 Spec Kit 實際安裝的範本與指令定義（`.specify/templates/`、`.github/skills/`）撰寫，並與 `src/ShoppingDemo/` 的程式碼逐項對照。實際在 Copilot 裡執行時，每個人產出的措辭會不同，但**檔案與章節結構一致**，這也是你檢查的重點。
 - 這個 repo 已經執行過 `specify init --here --integration copilot`，所以 `.specify/` 與 `.github/skills/` 已存在，clone 下來就能直接使用 `/speckit-*` 指令。
+- **沒想法、不知道每一步要提供什麼資訊時**：請打開 [`docs/SPEC_KIT_GUIDE.md`](SPEC_KIT_GUIDE.md)，直接複製該步驟的提示詞再改。本導覽著重「產出與檢查」；那份範本著重「可以提供哪些網購系統資訊」。
 
 ## 進度檢查工具
 

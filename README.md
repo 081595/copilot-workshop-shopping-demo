@@ -17,6 +17,7 @@ GitHub 位置：<https://github.com/jeff1121/copilot-workshop-shopping-demo>
 
 - **工作坊講義**：[`docs/lecture/day1-12-08-講義與講稿.md`](docs/lecture/day1-12-08-講義與講稿.md)（第一場 12/8 的時間表、講稿、示範步驟與提示詞）
 - **Spec Kit 逐步導覽**：[`docs/speckit-walkthrough.md`](docs/speckit-walkthrough.md)（每一步的指令、產出、檢查清單與進度清單）
+- **Spec Kit 提示詞範本**：[`docs/SPEC_KIT_GUIDE.md`](docs/SPEC_KIT_GUIDE.md)（沒想法時可直接複製修改，逐步說明能提供哪些網購系統資訊）
 
 ## 專案結構
 
@@ -45,6 +46,7 @@ GitHub 位置：<https://github.com/jeff1121/copilot-workshop-shopping-demo>
 │       ├── checklists/requirements.md# 規格品質檢查表
 │       └── tasks.md                  # 分階段任務（含 [P] 平行標記、已勾選）
 ├── docs/
+│   ├── SPEC_KIT_GUIDE.md             # 學員可複製修改的逐步提示詞範本
 │   ├── speckit-walkthrough.md        # Spec Kit 逐步導覽（繁中）
 │   ├── speckit-progress.py           # 進度檢查工具（只讀）
 │   └── lecture/day1-12-08-講義與講稿.md
@@ -114,6 +116,7 @@ dotnet run --launch-profile http     # 開啟 http://localhost:5259
 5. `tasks.md`：任務清單，分階段、可平行（`[P]`）、每項連回檔案與使用者故事
 6. `src/ShoppingDemo/`：依任務實作出來的程式碼
 7. `docs/speckit-walkthrough.md`：每一步實際輸入的指令、Copilot 產生什麼、移到下一步前要檢查什麼
+8. `docs/SPEC_KIT_GUIDE.md`：沒想法時可直接複製修改的逐步提示詞（每個步驟能提供哪些網購系統資訊）
 
 > `specs/001-shopping-site/` 是依 Spec Kit 實際安裝的範本與指令定義整理出來的完成品，並與程式碼逐項對照；你在 Copilot 裡自己執行時，措辭會不同，但檔案與章節結構一致。
 
