@@ -4,7 +4,7 @@ ASP.NET Core MVC + SQL Server 的購物網站範例，用來示範 **GitHub Spec
 用一連串指令（`/speckit-constitution` → `/speckit-specify` → … → `/speckit-implement`）讓 Copilot 一步步產生原則、規格、計畫與任務，再依任務實作。
 每一步都會在 repo 裡多出看得見的檔案，所以隨時知道自己做到哪裡。
 
-> 功能：商品列表／詳情、後台商品管理、購物車、免註冊結帳、訂單列表／詳情。介面為繁體中文，沒有登入機制，使用預設 Bootstrap。
+> 功能：商品列表／詳情、後台商品管理、購物車、免註冊結帳、訂單列表／詳情。介面為繁體中文，沒有登入機制，UI 範本為 Material Dashboard PRO（`frontend-template/`，constitution 原則 VII 規定前端必須使用，且不得另引其他 UI 框架）。
 
 ## 取得專案
 
@@ -27,6 +27,8 @@ GitHub 位置：<https://github.com/jeff1121/copilot-workshop-shopping-demo>
 ├── .config/dotnet-tools.json         # dotnet-ef 10.0.15（local tool）
 ├── .env.example                      # SQL Server 密碼範例（複製成 .env）
 ├── docker-compose.yml                # SQL Server 2022
+├── frontend-template/
+│   └── material-dashboard-pro/       # UI 範本（Material Dashboard PRO v3.1.0）：assets/ 與參考頁 pages/；網站以 /mdp/ 提供
 ├── .github/
 │   ├── copilot-instructions.md       # Copilot 每次對話自動載入的精簡規範（與 constitution 一致）
 │   └── skills/speckit-*/             # Spec Kit 的 Copilot 指令（/speckit-specify 等，由 specify init 產生）
