@@ -11,7 +11,7 @@
 
 ## 技術堆疊
 
-- ASP.NET Core MVC（.NET 10）、EF Core 10.0.15（SQL Server）、Razor Views、預設 Bootstrap
+- ASP.NET Core MVC（.NET 10）、EF Core 10.0.15（SQL Server）、Razor Views、Material Dashboard PRO（UI 範本，內含 Bootstrap 5.3.3）
 - 不使用 Identity / 登入驗證（示範專案刻意省略）；專案位置：`src/ShoppingDemo/`
 
 ## 程式碼慣例
@@ -32,7 +32,10 @@
 ## UI 與文字
 
 - 介面文字、驗證訊息、文件使用繁體中文（台灣用語）；欄位名稱用 `[Display(Name = "...")]`
-- 保持預設 Bootstrap 樣式，不引入額外前端框架
+- **前端 UI MUST 使用 Material Dashboard PRO 範本**（`frontend-template/material-dashboard-pro/`；原則 VII）：先看 `pages/` 的參考頁，重用其 HTML 結構、元件與 CSS class
+- 在 `_Layout.cshtml` 以 `~/mdp/css/material-dashboard.min.css`、`~/mdp/js/core/bootstrap.min.js` 這類路徑引用（`Program.cs` 已把範本 assets 對應到 `/mdp/`）；不要複製進 `wwwroot`、不要修改範本檔
+- **不得新增任何其他 UI 框架或樣式庫**（Tailwind、MUI、其他 Bootstrap 佈景、其他圖示庫等）；補充樣式只寫在 `wwwroot/css/site.css`
+- English: Frontend UI MUST use the Material Dashboard PRO template; reuse its components/classes; MUST NOT add any other UI framework or style library.
 
 ## 完成標準
 
