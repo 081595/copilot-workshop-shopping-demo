@@ -3,35 +3,49 @@
     ViewData["Title"] = "訂單列表";
 }
 
-<h1>訂單列表</h1>
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header pb-0">
+                <h5 class="mb-0">訂單列表</h5>
+            </div>
 
-@if (!Model.Any())
-{
-    <div class="alert alert-info">目前沒有訂單。</div>
-}
-else
-{
-    <table class="table">
-        <thead>
-            <tr>
-                <th>訂單編號</th>
-                <th>@Html.DisplayNameFor(m => m.CreatedAt)</th>
-                <th>@Html.DisplayNameFor(m => m.CustomerName)</th>
-                <th class="text-end">@Html.DisplayNameFor(m => m.TotalAmount)</th>
-                <th></th>
-            </tr>
-        </thead>
-        <tbody>
-            @foreach (var item in Model)
+            @if (!Model.Any())
             {
-                <tr>
-                    <td>#@item.Id</td>
-                    <td>@item.CreatedAt.ToString("yyyy/MM/dd HH:mm")</td>
-                    <td>@item.CustomerName</td>
-                    <td class="text-end">NT$ @item.TotalAmount.ToString("N0")</td>
-                    <td class="text-end"><a asp-action="Details" asp-route-id="@item.Id">明細</a></td>
-                </tr>
+                <div class="card-body">
+                    <div class="alert alert-info text-white mb-0" role="alert">目前沒有訂單。</div>
+                </div>
             }
-        </tbody>
-    </table>
-}
+            else
+            {
+                <div class="card-body px-0 pb-0">
+                    <div class="table-responsive">
+                        <table class="table align-items-center mb-0">
+                            <thead>
+                                <tr>
+                                    <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7 ps-4">訂單編號</th>
+                                    <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">@Html.DisplayNameFor(m => m.CreatedAt)</th>
+                                    <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">@Html.DisplayNameFor(m => m.CustomerName)</th>
+                                    <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7 text-end">@Html.DisplayNameFor(m => m.TotalAmount)</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in Model)
+                                {
+                                    <tr>
+                                        <td class="ps-4"><span class="badge badge-sm bg-gradient-dark">#@item.Id</span></td>
+                                        <td class="text-sm">@item.CreatedAt.ToString("yyyy/MM/dd HH:mm")</td>
+                                        <td class="text-sm">@item.CustomerName</td>
+                                        <td class="text-sm text-end font-weight-bold">NT$ @item.TotalAmount.ToString("N0")</td>
+                                        <td class="text-end pe-4"><a asp-action="Details" asp-route-id="@item.Id" class="btn btn-outline-dark btn-sm mb-0">明細</a></td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>

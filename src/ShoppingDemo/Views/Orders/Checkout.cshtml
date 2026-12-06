@@ -3,58 +3,73 @@
     ViewData["Title"] = "結帳";
 }
 
-<h1>結帳</h1>
-
 <div class="row">
-    <div class="col-md-5">
-        <h2 class="h5">收件資料</h2>
-        <form asp-action="Checkout" method="post">
-            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-            <div class="form-group mb-3">
-                <label asp-for="CustomerName" class="control-label"></label>
-                <input asp-for="CustomerName" class="form-control" />
-                <span asp-validation-for="CustomerName" class="text-danger"></span>
+    <div class="col-lg-5 mb-4">
+        <div class="card h-100">
+            <div class="card-header pb-0">
+                <h5 class="mb-0">收件資料</h5>
             </div>
-            <div class="form-group mb-3">
-                <label asp-for="Phone" class="control-label"></label>
-                <input asp-for="Phone" class="form-control" />
-                <span asp-validation-for="Phone" class="text-danger"></span>
+            <div class="card-body">
+                <form asp-action="Checkout" method="post">
+                    <div asp-validation-summary="ModelOnly" class="text-danger text-sm"></div>
+                    <div class="input-group input-group-static mb-4">
+                        <label asp-for="CustomerName" class="ms-0"></label>
+                        <input asp-for="CustomerName" class="form-control" />
+                    </div>
+                    <span asp-validation-for="CustomerName" class="text-danger text-xs d-block mt-n3 mb-3"></span>
+                    <div class="input-group input-group-static mb-4">
+                        <label asp-for="Phone" class="ms-0"></label>
+                        <input asp-for="Phone" class="form-control" />
+                    </div>
+                    <span asp-validation-for="Phone" class="text-danger text-xs d-block mt-n3 mb-3"></span>
+                    <div class="input-group input-group-static mb-4">
+                        <label asp-for="Address" class="ms-0"></label>
+                        <input asp-for="Address" class="form-control" />
+                    </div>
+                    <span asp-validation-for="Address" class="text-danger text-xs d-block mt-n3 mb-3"></span>
+                    <button type="submit" class="btn bg-gradient-dark mb-0">送出訂單</button>
+                    <a asp-controller="Cart" asp-action="Index" class="btn btn-outline-dark mb-0">回購物車</a>
+                </form>
             </div>
-            <div class="form-group mb-3">
-                <label asp-for="Address" class="control-label"></label>
-                <input asp-for="Address" class="form-control" />
-                <span asp-validation-for="Address" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <button type="submit" class="btn btn-primary">送出訂單</button>
-                <a asp-controller="Cart" asp-action="Index" class="btn btn-link">回購物車</a>
-            </div>
-        </form>
+        </div>
     </div>
-    <div class="col-md-7">
-        <h2 class="h5">訂單內容</h2>
-        <table class="table table-sm">
-            <thead>
-                <tr><th>商品</th><th class="text-end">單價</th><th class="text-end">數量</th><th class="text-end">小計</th></tr>
-            </thead>
-            <tbody>
-                @foreach (var item in Model.Cart!.Items.OrderBy(i => i.Id))
-                {
-                    <tr>
-                        <td>@item.Product!.Name</td>
-                        <td class="text-end">NT$ @item.Product!.Price.ToString("N0")</td>
-                        <td class="text-end">@item.Quantity</td>
-                        <td class="text-end">NT$ @item.Subtotal.ToString("N0")</td>
-                    </tr>
-                }
-            </tbody>
-            <tfoot>
-                <tr>
-                    <th colspan="3" class="text-end">合計</th>
-                    <th class="text-end">NT$ @Model.Cart.TotalAmount.ToString("N0")</th>
-                </tr>
-            </tfoot>
-        </table>
+    <div class="col-lg-7 mb-4">
+        <div class="card h-100">
+            <div class="card-header pb-0">
+                <h5 class="mb-0">訂單內容</h5>
+            </div>
+            <div class="card-body px-0 pb-0">
+                <div class="table-responsive">
+                    <table class="table align-items-center mb-0">
+                        <thead>
+                            <tr>
+                                <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7 ps-4">商品</th>
+                                <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7 text-end">單價</th>
+                                <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7 text-end">數量</th>
+                                <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7 text-end pe-4">小計</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model.Cart!.Items.OrderBy(i => i.Id))
+                            {
+                                <tr>
+                                    <td class="text-sm font-weight-bold ps-4">@item.Product!.Name</td>
+                                    <td class="text-sm text-end">NT$ @item.Product!.Price.ToString("N0")</td>
+                                    <td class="text-sm text-end">@item.Quantity</td>
+                                    <td class="text-sm text-end pe-4">NT$ @item.Subtotal.ToString("N0")</td>
+                                </tr>
+                            }
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                <th colspan="3" class="text-end text-sm">合計</th>
+                                <th class="text-end text-dark pe-4">NT$ @Model.Cart.TotalAmount.ToString("N0")</th>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </div>
+        </div>
     </div>
 </div>
 
