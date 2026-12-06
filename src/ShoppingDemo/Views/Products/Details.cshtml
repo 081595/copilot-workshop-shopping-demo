@@ -3,32 +3,30 @@
     ViewData["Title"] = Model.Name;
 }
 
-<nav aria-label="breadcrumb">
-    <ol class="breadcrumb">
-        <li class="breadcrumb-item"><a asp-action="Index">商品列表</a></li>
-        <li class="breadcrumb-item active" aria-current="page">@Model.Name</li>
-    </ol>
-</nav>
-
 <div class="row">
-    <div class="col-md-8">
-        <span class="badge text-bg-secondary mb-2">@Model.Category</span>
-        <h1>@Model.Name</h1>
-        <p class="lead">@Model.Description</p>
-        <p class="fs-3 fw-bold">NT$ @Model.Price.ToString("N0")</p>
-        <p class="text-muted">庫存：@Model.Stock</p>
+    <div class="col-lg-8 mx-auto">
+        <div class="card">
+            <div class="card-header pb-0">
+                <span class="badge badge-sm bg-gradient-secondary mb-2">@Model.Category</span>
+                <h4 class="mb-0">@Model.Name</h4>
+            </div>
+            <div class="card-body">
+                <p class="text-sm">@Model.Description</p>
+                <p class="text-dark font-weight-bolder fs-3 mb-1">NT$ @Model.Price.ToString("N0")</p>
+                <p class="text-sm text-secondary">庫存：@Model.Stock</p>
 
-        <form asp-controller="Cart" asp-action="Add" method="post" class="row g-2 align-items-center">
-            <input type="hidden" name="productId" value="@Model.Id" />
-            <div class="col-auto">
-                <label for="quantity" class="col-form-label">數量</label>
+                <hr class="horizontal dark my-3">
+
+                <form asp-controller="Cart" asp-action="Add" method="post" class="d-flex align-items-end gap-3">
+                    <input type="hidden" name="productId" value="@Model.Id" />
+                    <div class="input-group input-group-static qty-input">
+                        <label for="quantity" class="ms-0">數量</label>
+                        <input type="number" id="quantity" name="quantity" value="1" min="1" max="99" class="form-control" />
+                    </div>
+                    <button type="submit" class="btn bg-gradient-dark mb-0">加入購物車</button>
+                    <a asp-action="Index" class="btn btn-outline-dark mb-0">回商品列表</a>
+                </form>
             </div>
-            <div class="col-auto">
-                <input type="number" id="quantity" name="quantity" value="1" min="1" max="99" class="form-control" style="width: 6rem" />
-            </div>
-            <div class="col-auto">
-                <button type="submit" class="btn btn-primary">加入購物車</button>
-            </div>
-        </form>
+        </div>
     </div>
 </div>

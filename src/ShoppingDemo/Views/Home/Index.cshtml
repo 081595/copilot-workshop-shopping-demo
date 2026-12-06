@@ -3,28 +3,32 @@
     ViewData["Title"] = "首頁";
 }
 
-<div class="text-center py-4">
-    <h1 class="display-4">購物網站示範</h1>
-    <p class="lead">GitHub Copilot 工作坊：規格驅動開發（SDD）完成品</p>
-    <p>
-        <a asp-controller="Products" asp-action="Index" class="btn btn-primary">逛逛商品</a>
-        <a asp-controller="Cart" asp-action="Index" class="btn btn-outline-primary">購物車</a>
-    </p>
+<div class="row">
+    <div class="col-12">
+        <div class="card bg-gradient-dark mb-4">
+            <div class="card-body p-4 text-center text-lg-start">
+                <h2 class="text-white mb-1">購物網站示範</h2>
+                <p class="text-white opacity-8 mb-3">GitHub Copilot 工作坊：規格驅動開發（SDD）完成品</p>
+                <a asp-controller="Products" asp-action="Index" class="btn btn-white btn-sm mb-0">逛逛商品</a>
+                <a asp-controller="Cart" asp-action="Index" class="btn btn-outline-white btn-sm mb-0">購物車</a>
+            </div>
+        </div>
+    </div>
 </div>
 
-<h2 class="h4 mb-3">最新上架</h2>
-<div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-3">
+<h5 class="mb-3 ms-1">最新上架</h5>
+<div class="row">
     @foreach (var p in Model)
     {
-        <div class="col">
+        <div class="col-xl-3 col-md-6 mb-4">
             <div class="card h-100">
                 <div class="card-body">
-                    <span class="badge text-bg-secondary mb-2">@p.Category</span>
-                    <h3 class="h6 card-title">@p.Name</h3>
-                    <p class="card-text fw-bold">NT$ @p.Price.ToString("N0")</p>
+                    <span class="badge badge-sm bg-gradient-secondary mb-2">@p.Category</span>
+                    <h6 class="mb-1">@p.Name</h6>
+                    <p class="product-price text-dark mb-0">NT$ @p.Price.ToString("N0")</p>
                 </div>
-                <div class="card-footer bg-white border-0">
-                    <a asp-controller="Products" asp-action="Details" asp-route-id="@p.Id" class="btn btn-sm btn-outline-primary">查看詳情</a>
+                <div class="card-footer pt-0">
+                    <a asp-controller="Products" asp-action="Details" asp-route-id="@p.Id" class="btn btn-outline-dark btn-sm mb-0">查看詳情</a>
                 </div>
             </div>
         </div>

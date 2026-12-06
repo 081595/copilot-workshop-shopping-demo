@@ -3,59 +3,74 @@
     ViewData["Title"] = "購物車";
 }
 
-<h1>購物車</h1>
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header pb-0">
+                <h5 class="mb-0">購物車</h5>
+            </div>
 
-@if (Model == null || Model.Items.Count == 0)
-{
-    <div class="alert alert-info">購物車是空的。</div>
-    <a asp-controller="Products" asp-action="Index" class="btn btn-primary">去逛逛商品</a>
-}
-else
-{
-    <table class="table align-middle">
-        <thead>
-            <tr>
-                <th>商品</th>
-                <th class="text-end">單價</th>
-                <th style="width: 14rem">數量</th>
-                <th class="text-end">小計</th>
-                <th></th>
-            </tr>
-        </thead>
-        <tbody>
-            @foreach (var item in Model.Items.OrderBy(i => i.Id))
+            @if (Model == null || Model.Items.Count == 0)
             {
-                <tr>
-                    <td>
-                        <a asp-controller="Products" asp-action="Details" asp-route-id="@item.ProductId">@item.Product!.Name</a>
-                    </td>
-                    <td class="text-end">NT$ @item.Product!.Price.ToString("N0")</td>
-                    <td>
-                        <form asp-action="Update" method="post" class="d-flex gap-2">
-                            <input type="hidden" name="itemId" value="@item.Id" />
-                            <input type="number" name="quantity" value="@item.Quantity" min="1" max="99" class="form-control form-control-sm" />
-                            <button type="submit" class="btn btn-outline-secondary btn-sm text-nowrap">更新</button>
-                        </form>
-                    </td>
-                    <td class="text-end">NT$ @item.Subtotal.ToString("N0")</td>
-                    <td class="text-end">
-                        <form asp-action="Remove" method="post">
-                            <input type="hidden" name="itemId" value="@item.Id" />
-                            <button type="submit" class="btn btn-outline-danger btn-sm">移除</button>
-                        </form>
-                    </td>
-                </tr>
+                <div class="card-body">
+                    <div class="alert alert-info text-white" role="alert">購物車是空的。</div>
+                    <a asp-controller="Products" asp-action="Index" class="btn bg-gradient-dark btn-sm mb-0">去逛逛商品</a>
+                </div>
             }
-        </tbody>
-        <tfoot>
-            <tr>
-                <th colspan="3" class="text-end">合計（@Model.TotalQuantity 件）</th>
-                <th class="text-end">NT$ @Model.TotalAmount.ToString("N0")</th>
-                <th></th>
-            </tr>
-        </tfoot>
-    </table>
-
-    <a asp-controller="Products" asp-action="Index" class="btn btn-outline-secondary">繼續購物</a>
-    <a asp-controller="Orders" asp-action="Checkout" class="btn btn-primary">前往結帳</a>
-}
+            else
+            {
+                <div class="card-body px-0 pb-0">
+                    <div class="table-responsive">
+                        <table class="table align-items-center mb-0">
+                            <thead>
+                                <tr>
+                                    <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7 ps-4">商品</th>
+                                    <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7 text-end">單價</th>
+                                    <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7" style="width: 14rem">數量</th>
+                                    <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7 text-end">小計</th>
+                                    <th class="pe-4"></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in Model.Items.OrderBy(i => i.Id))
+                                {
+                                    <tr>
+                                        <td class="ps-4">
+                                            <a asp-controller="Products" asp-action="Details" asp-route-id="@item.ProductId" class="text-dark text-sm font-weight-bold">@item.Product!.Name</a>
+                                        </td>
+                                        <td class="text-sm text-end">NT$ @item.Product!.Price.ToString("N0")</td>
+                                        <td>
+                                            <form asp-action="Update" method="post" class="d-flex align-items-center gap-2">
+                                                <input type="hidden" name="itemId" value="@item.Id" />
+                                                <input type="number" name="quantity" value="@item.Quantity" min="1" max="99" class="form-control form-control-sm border px-2 qty-input" aria-label="數量" />
+                                                <button type="submit" class="btn btn-outline-dark btn-sm text-nowrap mb-0">更新</button>
+                                            </form>
+                                        </td>
+                                        <td class="text-sm text-end font-weight-bold">NT$ @item.Subtotal.ToString("N0")</td>
+                                        <td class="text-end pe-4">
+                                            <form asp-action="Remove" method="post">
+                                                <input type="hidden" name="itemId" value="@item.Id" />
+                                                <button type="submit" class="btn btn-outline-danger btn-sm mb-0">移除</button>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                            <tfoot>
+                                <tr>
+                                    <th colspan="3" class="text-end text-sm ps-4">合計（@Model.TotalQuantity 件）</th>
+                                    <th class="text-end text-dark">NT$ @Model.TotalAmount.ToString("N0")</th>
+                                    <th></th>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                </div>
+                <div class="card-footer d-flex justify-content-end gap-2">
+                    <a asp-controller="Products" asp-action="Index" class="btn btn-outline-dark btn-sm mb-0">繼續購物</a>
+                    <a asp-controller="Orders" asp-action="Checkout" class="btn bg-gradient-dark btn-sm mb-0">前往結帳</a>
+                </div>
+            }
+        </div>
+    </div>
+</div>
