@@ -129,6 +129,17 @@ description: "Task list for 001-shopping-site"
 
 ---
 
+## Phase 9: UI 範本遷移（Constitution 原則 VII）
+
+> 把初版的預設 Bootstrap 畫面全部換成 Material Dashboard PRO；功能與資料不變。參考頁在 `frontend-template/material-dashboard-pro/pages/`。
+
+- [x] T040 版面：`src/ShoppingDemo/Views/Shared/_Layout.cshtml` 改為範本的 sidenav + navbar，以 `~/mdp/css/material-dashboard.min.css`、`~/mdp/js/…` 引用；`CartBadge` 改用範本 badge；移除 `wwwroot/lib/bootstrap` 與 `_Layout.cshtml.css`（參考頁：`ecommerce/products/products-list.html`）
+- [x] T041 [US1][US2] 首頁、商品列表、商品詳情、購物車：範本的 card、table、badge、`btn bg-gradient-dark`（參考頁：`ecommerce/products/products-list.html`、`product-page.html`）
+- [x] T042 [US3][US4] 結帳、訂單列表、訂單明細：範本的 card、table、`input-group-static` 表單、list-group（參考頁：`ecommerce/orders/list.html`、`details.html`）
+- [x] T043 [US5] 後台商品列表／新增／編輯／刪除：範本的 card、table、表單元件（參考頁：`ecommerce/products/products-list.html`、`new-product.html`、`edit-product.html`）
+
+---
+
 ## Dependencies & Execution Order
 
 - **Phase 1 → Phase 2**：Setup 完成後才能進行 Foundational。

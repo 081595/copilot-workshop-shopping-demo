@@ -33,7 +33,7 @@
 | IV. 資料正確與可追溯 | 只用 Migration；金額 `int`；訂單快照；建單與清購物車同一次 `SaveChanges` | ✅ 通過 |
 | V. 簡單優先 | 無登入、無額外前端框架、套件固定版本、無測試專案（已在 spec 範圍外說明） | ✅ 通過 |
 | VI. 繁體中文介面 | 介面文字、驗證訊息、文件皆為繁體中文 | ✅ 通過 |
-| VII. UI 範本（Material Dashboard PRO） | 畫面一律使用 `frontend-template/material-dashboard-pro/` 的元件與 class；`_Layout` 經 `/mdp/` 引用；不新增其他 UI 框架或樣式庫 | ⏳ 規則已訂；既有畫面（初版為預設 Bootstrap）待以獨立的「UI 範本遷移」功能遷移，見下方 Complexity Tracking |
+| VII. UI 範本（Material Dashboard PRO） | 畫面一律使用 `frontend-template/material-dashboard-pro/` 的元件與 class；`_Layout` 經 `/mdp/` 引用；不新增其他 UI 框架或樣式庫 | ✅ 通過（已遷移）：`_Layout` 以 `~/mdp/…` 引用範本的 sidenav／navbar，所有畫面改用範本的 card、table、badge、btn、form 元件，`wwwroot/lib/bootstrap` 已移除；見 tasks.md Phase 9 |
 
 **Phase 1 設計後再檢查**：data-model、contracts 與上表一致，未新增違反項目 → ✅ 通過。
 
@@ -72,7 +72,7 @@ src/ShoppingDemo/
 │   ├── Controllers/ProductsController.cs
 │   └── Views/Products/             # Index、Create、Edit、Delete
 ├── Views/                          # Home、Products、Cart、Orders、Shared
-└── wwwroot/                        # jQuery 與驗證套件、site.css（補充樣式）；舊的預設 Bootstrap（lib/bootstrap）遷移後移除
+└── wwwroot/                        # jQuery 與驗證套件、site.css（補充樣式）（已移除 lib/bootstrap；範本已內含 Bootstrap 5.3.3）
 
 frontend-template/
 └── material-dashboard-pro/         # UI 範本（原則 VII）：assets/（css、js、fonts、img、scss）與 pages/ 參考頁；以 /mdp/ 提供
@@ -83,8 +83,8 @@ frontend-template/
 
 ## Complexity Tracking
 
-> 原則 VII 已訂定、既有畫面尚未遷移（暫時性不一致），其餘原則沒有違反項目。
+> 原則 VII 的暫時性不一致已解決（UI 範本遷移完成，見 tasks.md Phase 9），目前沒有任何違反項目。
 
 | Violation | Why Needed | Simpler Alternative Rejected Because |
 |-----------|------------|-------------------------------------|
-| 既有畫面暫時仍用預設 Bootstrap（`wwwroot/lib/bootstrap`），與原則 VII 不一致 | 功能 001 完成時尚未訂定 UI 範本規則；為了讓課程能示範「規格 → coding agent 自動套用範本」，保留現況 | 一次改完所有畫面會讓 001 的驗收與 UI 遷移混在一起；改以獨立的「UI 範本遷移」功能（見 `docs/speckit-walkthrough.md` 附錄 C）完成，完成後移除 `lib/bootstrap` 並把本列改為「無」 |
+| 無 | — | — |
