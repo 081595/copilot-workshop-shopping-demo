@@ -1,0 +1,16 @@
+services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: shoppingdemo-sql
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_PID: "Developer"
+      # 密碼從 .env 讀取（請複製 .env.example 為 .env 後修改）
+      MSSQL_SA_PASSWORD: ${MSSQL_SA_PASSWORD:?請先建立 .env 並設定 MSSQL_SA_PASSWORD}
+    ports:
+      - "1433:1433"
+    volumes:
+      - sqlserver-data:/var/opt/mssql
+
+volumes:
+  sqlserver-data:
