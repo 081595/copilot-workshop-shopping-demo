@@ -1,8 +1,8 @@
-# 購物網站示範（GitHub Copilot 工作坊：SDD 完成品）
+# 購物網站示範（GitHub Copilot 工作坊：Spec Kit 完成品）
 
-ASP.NET Core MVC + SQL Server 的購物網站範例，用來示範 **規格驅動開發（Spec-Driven Development, SDD）**：
-從一段客戶需求出發，依序產出系統規格、功能規格、資料模型、任務清單，再由 GitHub Copilot 依規格實作。
-`docs/sdd/` 裡的文件就是產生這份程式碼的實際流程。
+ASP.NET Core MVC + SQL Server 的購物網站範例，用來示範 **GitHub Spec Kit 的規格驅動開發（Spec-Driven Development, SDD）**：
+用一連串指令（`/speckit-constitution` → `/speckit-specify` → … → `/speckit-implement`）讓 Copilot 一步步產生原則、規格、計畫與任務，再依任務實作。
+每一步都會在 repo 裡多出看得見的檔案，所以隨時知道自己做到哪裡。
 
 > 功能：商品列表／詳情、後台商品管理、購物車、免註冊結帳、訂單列表／詳情。介面為繁體中文，沒有登入機制，使用預設 Bootstrap。
 
@@ -15,45 +15,69 @@ cd copilot-workshop-shopping-demo
 
 GitHub 位置：<https://github.com/jeff1121/copilot-workshop-shopping-demo>
 
-**工作坊講義**：[`docs/lecture/day1-12-08-講義與講稿.md`](docs/lecture/day1-12-08-講義與講稿.md)（第一場 12/8 的時間表、講稿、示範步驟與提示詞）
+- **工作坊講義**：[`docs/lecture/day1-12-08-講義與講稿.md`](docs/lecture/day1-12-08-講義與講稿.md)（第一場 12/8 的時間表、講稿、示範步驟與提示詞）
+- **Spec Kit 逐步導覽**：[`docs/speckit-walkthrough.md`](docs/speckit-walkthrough.md)（每一步的指令、產出、檢查清單與進度清單）
 
 ## 專案結構
 
 ```text
 .
 ├── README.md
-├── .config/dotnet-tools.json        # dotnet-ef 10.0.15（local tool）
-├── .env.example                     # SQL Server 密碼範例（複製成 .env）
-├── docker-compose.yml               # SQL Server 2022
-├── .github/copilot-instructions.md  # Copilot 共用開發規範
+├── .config/dotnet-tools.json         # dotnet-ef 10.0.15（local tool）
+├── .env.example                      # SQL Server 密碼範例（複製成 .env）
+├── docker-compose.yml                # SQL Server 2022
+├── .github/
+│   ├── copilot-instructions.md       # Copilot 每次對話自動載入的精簡規範（與 constitution 一致）
+│   └── skills/speckit-*/             # Spec Kit 的 Copilot 指令（/speckit-specify 等，由 specify init 產生）
+├── .specify/                         # Spec Kit 本體（由 specify init 產生）
+│   ├── memory/constitution.md        # 專案原則（Constitution）
+│   ├── templates/                    # spec、plan、tasks、checklist 範本
+│   ├── scripts/bash/                 # 指令用的輔助腳本
+│   └── workflows/、integration.json … # Spec Kit 設定
+├── specs/
+│   └── 001-shopping-site/            # 購物網站的完整規格（Spec Kit 產出物）
+│       ├── spec.md                   # 使用者故事、Acceptance Scenarios、需求、Clarifications
+│       ├── plan.md                   # 技術背景、Constitution Check、專案結構
+│       ├── research.md               # 技術決策（Decision / Rationale / Alternatives）
+│       ├── data-model.md             # 實體與關聯（含 mermaid ER 圖）
+│       ├── quickstart.md             # 可執行的驗證步驟
+│       ├── contracts/routes.md       # HTTP 路由與表單契約
+│       ├── checklists/requirements.md# 規格品質檢查表
+│       └── tasks.md                  # 分階段任務（含 [P] 平行標記、已勾選）
 ├── docs/
-│   ├── conventions.md               # 規範說明（為什麼這樣規定）
-│   ├── lecture/
-│   │   └── day1-12-08-講義與講稿.md  # 12/8 第一場講義與講師講稿
-│   └── sdd/
-│       ├── 00-spec-template.md      # 規格範本
-│       ├── 01-requirement.md        # 客戶原始需求
-│       ├── 02-system-spec.md        # 系統規格（架構、技術、分層）
-│       ├── 03-feature-spec.md       # 功能規格（使用者故事、Given/When/Then）
-│       ├── 04-data-model.md         # 資料模型（含 ER 圖）
-│       ├── 05-tasks.md              # 任務分解（含對應規格與產出檔案）
-│       └── prompts.md               # 每個步驟實際使用的提示詞
+│   ├── speckit-walkthrough.md        # Spec Kit 逐步導覽（繁中）
+│   ├── speckit-progress.py           # 進度檢查工具（只讀）
+│   └── lecture/day1-12-08-講義與講稿.md
 └── src/ShoppingDemo/
-    ├── Models/                      # Product、Cart、CartItem、Order、OrderItem
-    ├── Data/AppDbContext.cs         # 關聯設定與種子資料
+    ├── Models/                       # Product、Cart、CartItem、Order、OrderItem
+    ├── Data/AppDbContext.cs          # 關聯設定與種子資料
     ├── Migrations/
-    ├── Services/                    # CartService、OrderService（商業規則）
-    ├── Controllers/                 # Home、Products、Cart、Orders
-    ├── Areas/Admin/                 # 後台商品管理（/Admin/Products）
-    ├── ViewComponents/              # 導覽列購物車徽章
+    ├── Services/                     # CartService、OrderService（商業規則）
+    ├── Controllers/                  # Home、Products、Cart、Orders
+    ├── Areas/Admin/                  # 後台商品管理（/Admin/Products）
+    ├── ViewComponents/               # 導覽列購物車徽章
     └── Views/
 ```
 
 ## 需要安裝
 
+**執行網站**
+
 - **.NET SDK 10.0**（開發時使用 10.0.404）
 - **Docker Desktop**，映像檔 `mcr.microsoft.com/mssql/server:2022-latest`；或自備 **SQL Server 2019 以上**
-- **VS Code**，安裝 **C# Dev Kit** 與 **GitHub Copilot**（需要 Copilot 授權）
+- **VS Code**，安裝 **C# Dev Kit** 與 **GitHub Copilot**（需要 Copilot 授權；使用 Agent 模式）
+
+**使用 Spec Kit**（第一場工作坊第 4 段）
+
+- **Python 3.11+** 與 [**uv**](https://docs.astral.sh/uv/)
+- 安裝 Specify CLI：`uv tool install specify-cli`（開發時驗證的版本：1.4.8）
+- 本 repo **已經初始化過 Spec Kit**（`specify init --here --integration copilot`），所以不必再執行 `specify init`，clone 後直接在 Copilot Chat 輸入 `/speckit-…` 即可。CLI 主要用於從零建立新專案、升級，以及 **Windows 沒有 bash 時**切換成 PowerShell 腳本：
+
+```bash
+specify init --here --force --integration copilot --script ps   # 不會覆蓋既有的 constitution 與 specs；產生的變更不要提交
+```
+
+> 指令寫法：官方文件寫成 `/speckit.specify`，**GitHub Copilot 預設使用的是連字號 `/speckit-specify`**。指令要輸入在 **Copilot Chat（Agent 模式）**，不是終端機。
 
 ## 如何執行
 
@@ -75,57 +99,52 @@ dotnet tool run dotnet-ef database update
 dotnet run --launch-profile http     # 開啟 http://localhost:5259
 ```
 
-- 前台：`/`、`/Products`、`/Cart`、`/Orders`
-- 後台：`/Admin/Products`
+- 前台：`/`、`/Products`、`/Cart`、`/Orders`；後台：`/Admin/Products`
 - 檔案中的 SA 密碼只是**範例佔位字串**，請改成你自己的；`.env` 已被 `.gitignore` 排除，請勿提交。
+- 逐項驗證步驟見 [`specs/001-shopping-site/quickstart.md`](specs/001-shopping-site/quickstart.md)。
 
-## 如何閱讀 SDD 流程
+## 如何閱讀 Spec Kit 的產出（建議順序）
 
-依編號由上到下讀 `docs/sdd/`，每份文件都是下一份的輸入：
+先執行 `python docs/speckit-progress.py` 看整體進度，然後依序閱讀：
 
-1. `00-spec-template.md`：規格範本，之後自己寫規格時直接複製使用
-2. `01-requirement.md`：客戶的原始需求（保持原樣）
-3. `02-system-spec.md`：把需求變成技術決策與分層架構
-4. `03-feature-spec.md`：功能、使用者故事與 Given/When/Then 驗收條件
-5. `04-data-model.md`：實體、欄位、關聯、刪除行為（含 mermaid ER 圖）
-6. `05-tasks.md`：任務清單，每一項都連回規格項目與實際產出的檔案
-7. `prompts.md`：每一步交給 Copilot 的提示詞，以及每一步的人工檢查點
+1. `.specify/memory/constitution.md`：專案原則（所有後續步驟都以它為準）
+2. `specs/001-shopping-site/spec.md`：**做什麼、為什麼**——使用者故事、Given/When/Then、需求、Clarifications
+3. `plan.md`、`research.md`：**怎麼做**——技術背景、Constitution Check、決策與替代方案
+4. `data-model.md`、`contracts/routes.md`：資料模型（含 ER 圖）與對外路由
+5. `tasks.md`：任務清單，分階段、可平行（`[P]`）、每項連回檔案與使用者故事
+6. `src/ShoppingDemo/`：依任務實作出來的程式碼
+7. `docs/speckit-walkthrough.md`：每一步實際輸入的指令、Copilot 產生什麼、移到下一步前要檢查什麼
 
-共用規範見 `.github/copilot-instructions.md`；Copilot 每次對話都會自動遵守。
+> `specs/001-shopping-site/` 是依 Spec Kit 實際安裝的範本與指令定義整理出來的完成品，並與程式碼逐項對照；你在 Copilot 裡自己執行時，措辭會不同，但檔案與章節結構一致。
 
 ## Agent Mode 練習（看完示範後自己試試）
 
-目前這三項功能**刻意沒有做**（規格的「不在範圍內」）。請先依 SDD 精神：**先改規格文件，再讓 Agent Mode 實作**，
-並遵守 `.github/copilot-instructions.md`。
+目前這三項功能**刻意沒有做**（001 規格的 Assumptions／不在範圍內）。請在 Copilot Chat 的 **Agent 模式**輸入，並遵守 `.specify/memory/constitution.md`。
+練習 2、3 示範用 Spec Kit 的方式「先規格、再實作」：一次只下一個指令，依 `docs/speckit-walkthrough.md` 的步驟前進（`/speckit-clarify`、`/speckit-plan`、`/speckit-tasks`、`/speckit-analyze`、`/speckit-implement`、`/speckit-converge`）。
 
-**練習 1：商品搜尋與分類篩選**
+**練習 1：商品搜尋與分類篩選（直接用 Agent Mode）**
 
 ```text
-請依照 SDD 流程為商品列表新增「關鍵字搜尋與分類篩選」。先更新 docs/sdd/03-feature-spec.md
-（新增功能編號與 Given/When/Then 驗收條件），再修改 ProductsController 與 Views/Products/Index.cshtml：
-上方加搜尋框與分類下拉選單（分類來自資料庫現有的 Category），支援同時搜尋名稱與篩選分類，
-並在沒有結果時顯示提示。完成後執行 dotnet build 並勾選 05-tasks.md。
+請為商品列表（/Products）新增「關鍵字搜尋」與「分類篩選」。先不要修改檔案，先給我計畫。
+需求：上方有搜尋框與分類下拉選單（分類來自資料庫現有商品的 Category）；搜尋比對商品名稱，可與分類篩選同時使用；
+使用 GET 查詢字串；沒有結果時顯示「找不到符合的商品」。
+請遵守 #file:.specify/memory/constitution.md：查詢邏輯放在 ProductsController、View 不查資料庫、不新增套件與 Migration。
+我確認計畫後再實作，完成後執行 dotnet build（零錯誤、零警告）並列出修改的檔案。
 ```
 
-**練習 2：結帳時檢查並扣減庫存**
+**練習 2：結帳時檢查並扣減庫存（Spec Kit）**
 
 ```text
-請依照 SDD 流程在結帳時檢查並扣減庫存。先更新 docs/sdd/03-feature-spec.md 與 02-system-spec.md：
-庫存不足時不可成立訂單，並明確列出哪個商品庫存不足；成立訂單時要在同一個交易內扣減 Product.Stock，
-且要避免兩位顧客同時購買造成庫存變成負數。再修改 Services/OrderService.cs 與相關 View，
-必要時新增 Migration。完成後說明你如何處理併發問題。
+/speckit-specify 結帳時要檢查並扣減庫存：購物車內任何商品的數量超過庫存時，不可成立訂單，並明確告訴顧客是哪個商品、目前剩餘多少件；成立訂單時要扣減庫存；兩位顧客同時購買最後一件時只能有一位成功，庫存不可以變成負數。商品庫存為 0 時，商品列表與詳情要顯示「已售完」且不能加入購物車。這個功能會取代 specs/001-shopping-site 中「庫存只顯示、不檢查也不扣減」的假設，請在規格中明確寫出被取代的規則。
 ```
 
-**練習 3：訂單狀態流程**
+**練習 3：訂單狀態流程（Spec Kit）**
 
 ```text
-請依照 SDD 流程為訂單新增狀態：待處理 → 已出貨 → 已完成，以及可從「待處理」取消。
-先更新 docs/sdd/03-feature-spec.md 與 04-data-model.md（含狀態轉換規則與不允許的轉換），
-再為 Order 新增 Status 欄位（列舉）與 Migration，在訂單列表顯示狀態，
-並在訂單詳情提供合法的狀態切換按鈕（不合法的轉換要被拒絕）。完成後執行 dotnet build 並勾選 05-tasks.md。
+/speckit-specify 訂單要有狀態：待處理、已出貨、已完成，以及已取消。新訂單預設為待處理；待處理可以變成已出貨或已取消；已出貨可以變成已完成；已完成與已取消不能再變更。店主可以在訂單詳情頁切換狀態，不合法的切換要被拒絕並顯示原因；訂單列表要顯示狀態，並可依狀態篩選。這個功能會取代 specs/001-shopping-site 中「訂單沒有狀態」的假設，請在規格中明確寫出被取代的規則。
 ```
 
 ## 備註
 
-- 這個示範專案**沒有單元測試專案**，也沒有登入與權限；訂單頁面會顯示所有訂單。
-- 製作者以 SQLite 的拋棄式副本跑過主要頁面流程，但**尚未實際連接 SQL Server 執行**；請在上課前用上面的步驟完整跑一次。
+- 這個示範專案**沒有單元測試專案**，也沒有登入與權限；訂單與後台頁面對所有人開放（示範用途）。
+- 製作者以 SQLite 的拋棄式副本跑過主要頁面流程，但**尚未實際連接 SQL Server 執行**（`specs/001-shopping-site/tasks.md` 的 T039 因此未勾選）；請在上課前用上面的步驟完整跑一次。
