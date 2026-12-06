@@ -22,6 +22,8 @@
 
 **Primary Dependencies**: [e.g., FastAPI, UIKit, LLVM or NEEDS CLARIFICATION]
 
+**UI Template**: [if the project has a frontend: Material Dashboard PRO in `frontend-template/material-dashboard-pro/` — MUST be used, reuse its components/classes; MUST NOT add any other UI framework or style library (constitution Principle VII). Otherwise N/A]
+
 **Storage**: [if applicable, e.g., PostgreSQL, CoreData, files or N/A]
 
 **Testing**: [e.g., pytest, XCTest, cargo test or NEEDS CLARIFICATION]
@@ -40,7 +42,7 @@
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-[Gates determined based on constitution file]
+[Gates determined based on constitution file — include Principle VII (UI template: Material Dashboard PRO) for any feature that touches the UI]
 
 ## Project Structure
 
