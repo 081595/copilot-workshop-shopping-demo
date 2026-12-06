@@ -1,16 +1,26 @@
-# 購物網站示範（GitHub Copilot 工作坊：Spec Kit 完成品）
+# 購物網站示範（GitHub Copilot 工作坊：Spec Kit 完成版參考實作）
 
 ASP.NET Core MVC + SQL Server 的購物網站範例，用來示範 **GitHub Spec Kit 的規格驅動開發（Spec-Driven Development, SDD）**：
 用一連串指令（`/speckit-constitution` → `/speckit-specify` → … → `/speckit-implement`）讓 Copilot 一步步產生原則、規格、計畫與任務，再依任務實作。
 每一步都會在 repo 裡多出看得見的檔案，所以隨時知道自己做到哪裡。
 
-> 功能：商品列表／詳情、後台商品管理、購物車、免註冊結帳、訂單列表／詳情。介面為繁體中文，沒有登入機制，UI 範本為 Material Dashboard PRO（`frontend-template/`，constitution 原則 VII 規定前端必須使用，且不得另引其他 UI 框架）。
+> 功能：商品列表／詳情、後台商品管理、購物車、免註冊結帳、訂單列表／詳情。介面為繁體中文，沒有登入機制，UI 範本為 Material Dashboard PRO（`frontend-template/`，constitution 原則 VII 規定前端必須使用，且不得另引其他 UI 框架）；**前後台所有畫面都已套用這套範本**（sidenav + navbar 版面、card、table、badge、表單元件，已移除預設 Bootstrap）。
+
+## 分支說明（先看這段）
+
+| 分支 | 用途 | 內容 |
+|---|---|---|
+| **`demo-complete`**（目前這個） | **完成版的參考實作**（課堂示範、做不出來時對照） | 完整的購物網站：`specs/001-shopping-site/` 規格 + `src/ShoppingDemo/` 實作，已套用 Material Dashboard PRO |
+| **`main`／`start`** | **乾淨的起始專案**，學員從這裡開始 | Spec Kit 設定、constitution、UI 範本與文件；`src/ShoppingDemo/` 只有空的 MVC 骨架，沒有 `specs/` |
+
+> 這個 repo 是 **private**，需要先被邀請為 collaborator 才能 clone。學員請從 `main`（或 `start`）開始，`demo-complete` 只用來對照。
 
 ## 取得專案
 
 ```bash
 git clone https://github.com/jeff1121/copilot-workshop-shopping-demo.git
 cd copilot-workshop-shopping-demo
+git switch demo-complete     # 完成版；乾淨的起始專案是 main／start
 ```
 
 GitHub 位置：<https://github.com/jeff1121/copilot-workshop-shopping-demo>
@@ -28,7 +38,7 @@ GitHub 位置：<https://github.com/jeff1121/copilot-workshop-shopping-demo>
 ├── .env.example                      # SQL Server 密碼範例（複製成 .env）
 ├── docker-compose.yml                # SQL Server 2022
 ├── frontend-template/
-│   └── material-dashboard-pro/       # UI 範本（Material Dashboard PRO v3.1.0）：assets/ 與參考頁 pages/；網站以 /mdp/ 提供
+│   └── material-dashboard-pro/       # UI 範本（Material Dashboard PRO v3.1.0）：assets/ 與參考頁 pages/；網站以 /mdp/ 提供（_Layout 與所有畫面已套用）
 ├── .github/
 │   ├── copilot-instructions.md       # Copilot 每次對話自動載入的精簡規範（與 constitution 一致）
 │   └── skills/speckit-*/             # Spec Kit 的 Copilot 指令（/speckit-specify 等，由 specify init 產生）
@@ -60,7 +70,7 @@ GitHub 位置：<https://github.com/jeff1121/copilot-workshop-shopping-demo>
     ├── Controllers/                  # Home、Products、Cart、Orders
     ├── Areas/Admin/                  # 後台商品管理（/Admin/Products）
     ├── ViewComponents/               # 導覽列購物車徽章
-    └── Views/
+    └── Views/                        # 已套用 Material Dashboard PRO：Shared/_Layout（sidenav + navbar）與各頁
 ```
 
 ## 需要安裝
@@ -150,6 +160,8 @@ dotnet run --launch-profile http     # 開啟 http://localhost:5259
 ```
 
 ## 備註
+
+- **UI**：版面與元件取自範本參考頁；圖示與字型使用範本參考頁同樣的 Google Fonts／Material Symbols，**畫面需要網路**。範本內建的 Nucleo 圖示字型檔（`assets/fonts/nucleo*`）在這份範本複本中已損毀，因此沒有使用。
 
 - 這個示範專案**沒有單元測試專案**，也沒有登入與權限；訂單與後台頁面對所有人開放（示範用途）。
 - 製作者以 SQLite 的拋棄式副本跑過主要頁面流程，但**尚未實際連接 SQL Server 執行**（`specs/001-shopping-site/tasks.md` 的 T039 因此未勾選）；請在上課前用上面的步驟完整跑一次。

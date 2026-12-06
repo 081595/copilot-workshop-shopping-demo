@@ -224,7 +224,7 @@ python docs/speckit-progress.py
 - 後台用 MVC Area（`/Admin/Products`）
 - 商業規則放哪裡（`CartService`、`OrderService`）
 - 不做登入、不建立測試專案（若你的範圍如此）
-- 請遵守 constitution；若與舊原則衝突（例如舊文仍寫「預設 Bootstrap」），在 Constitution Check / Complexity Tracking 說明，或先回到步驟 1 修訂原則
+- 請遵守 constitution；若與舊原則衝突（例如舊文仍寫「預設 Bootstrap」，這個 repo 的 constitution 已改為原則 VII），在 Constitution Check / Complexity Tracking 說明，或先回到步驟 1 修訂原則
 
 ### 可複製修改的提示詞
 

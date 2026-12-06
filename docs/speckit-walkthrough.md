@@ -231,7 +231,7 @@ specify init --here --force --integration copilot --script ps
 
 任務格式：`- [ ] T017 [P] [US2] 說明與檔案路徑`——`[P]` 表示可平行（不同檔案、無相依），`[US2]` 表示屬於哪個故事。
 
-**本 repo 的成品**：[`tasks.md`](../specs/001-shopping-site/tasks.md)（39 項任務、8 個 Phase；除了「在真實 SQL Server 上跑 quickstart」之外都已打勾）
+**本 repo 的成品**：[`tasks.md`](../specs/001-shopping-site/tasks.md)（43 項任務、9 個 Phase，Phase 9 是 UI 範本遷移；除了「在真實 SQL Server 上跑 quickstart」之外都已打勾）
 
 **檢查後再往下**
 
@@ -338,7 +338,7 @@ constitution（原則 VII）寫明：UI 必須用這套範本、不得另引其�
 3. 看 Copilot 自己讀 constitution → 改 `_Layout.cshtml` 引用 `/mdp/...` → 商品列表改用範本的 card／table class；`git diff` 確認沒有新增其他框架。
 4. 執行 `dotnet run`，瀏覽器看畫面改變；再問它「請加上 Tailwind」，觀察它因原則 VII 而拒絕或要求先修訂 constitution。
 
-> 現況：001 的既有畫面仍是預設 Bootstrap（plan.md 的 Complexity Tracking 已記錄這是暫時的不一致），遷移就是附錄 C 的練習。
+> 現況：`demo-complete` 分支已完成遷移：`_Layout.cshtml` 是範本的 sidenav + navbar，前後台所有畫面都用範本元件，`wwwroot/lib/bootstrap` 已移除，plan.md 的 Complexity Tracking 為「無」。附錄 C 是同一件事的**練習**版（遷移前的畫面請看 `main`／`start` 的歷史或自己新建功能）。
 
 ---
 
@@ -375,12 +375,12 @@ constitution（原則 VII）寫明：UI 必須用這套範本、不得另引其�
 |---|---|
 | 1 確認規則 | `請閱讀 #file:.specify/memory/constitution.md 原則 VII 與 #file:specs/001-shopping-site/plan.md 的 UI Template，用三句話說明前端 UI 在這個專案要遵守什麼規則。` |
 | 2 specify | `/speckit-specify 把前台與後台所有畫面的外觀統一成同一套設計：版面、導覽列、商品卡片、商品與訂單表格、表單、按鈕與提示訊息都要有一致的視覺風格；功能與資料不變。` |
-| 3 plan | `/speckit-plan 請遵守 constitution 的 UI 範本規則；列出每個畫面要重用範本的哪一張參考頁；完成後 plan.md 的 Complexity Tracking 要能移除「既有畫面仍用預設 Bootstrap」那一列。` |
+| 3 plan | `/speckit-plan 請遵守 constitution 的 UI 範本規則；列出每個畫面要重用範本的哪一張參考頁；沒有例外的話 plan.md 的 Complexity Tracking 寫「無」。` |
 | 4 tasks | `/speckit-tasks`（畫面任務要註明參考頁；最後一項要移除 `wwwroot/lib/bootstrap` 與 `_Layout` 對它的引用） |
 | 5 analyze | `/speckit-analyze 請特別檢查 plan 與 tasks 是否都遵守 constitution 原則 VII，且沒有引入其他 UI 框架。` |
 | 6 implement | `/speckit-implement 先完成 _Layout.cshtml 與商品列表頁，dotnet build 通過後停下來讓我檢查。` → `dotnet run` 看畫面 → `/speckit-implement 完成其餘任務。` |
 
-**檢查**：`git diff` 中 `_Layout.cshtml` 引用的是 `~/mdp/...`；`.csproj` 與 `wwwroot` 沒有新增 Tailwind、MUI 等；`dotnet build` 零錯誤零警告；`plan.md` 的 Complexity Tracking 已改為「無」。
+**檢查**：`git diff` 中 `_Layout.cshtml` 引用的是 `~/mdp/...`；`.csproj` 與 `wwwroot` 沒有新增 Tailwind、MUI 等；`dotnet build` 零錯誤零警告；`plan.md` 的 Complexity Tracking 為「無」。
 
 **反向測試**：輸入「請在商品頁加上 Tailwind CSS 的卡片樣式」，Copilot 應該指出違反原則 VII，並建議改用範本的 class，或先用 `/speckit-constitution` 修訂原則。
 
