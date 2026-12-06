@@ -105,6 +105,8 @@ dotnet run --launch-profile http     # 前台：/、/Products、/Cart、/Orders�
 
 檔案中的 SA 密碼只是**範例佔位字串**，請改成你自己的；`.env` 已被 `.gitignore` 排除，請勿提交。
 
+**部署**：`dotnet publish` 會把範本 `assets/` 一併複製到發佈目錄的 `mdp-assets/`；`Program.cs` 會先找這個目錄，找不到再往上找原始碼樹的 `frontend-template/`。不必再手動複製，發佈後一樣用 `/mdp/...` 引用。
+
 ## 如何開始（學員）
 
 1. 先執行 `python docs/speckit-progress.py` 看目前走到哪一步。
@@ -114,5 +116,6 @@ dotnet run --launch-profile http     # 前台：/、/Products、/Cart、/Orders�
 
 ## 備註
 
+- **UI 圖示**：請用 Material Symbols Rounded（Google Fonts，需要網路）。本份範本的 Nucleo 字型檔（`frontend-template/material-dashboard-pro/assets/fonts/nucleo*`）已損壞，不要引用。詳見 constitution 原則 VII。
 - `main`／`start` 沒有單元測試專案，也沒有登入與權限（示範用途）。
 - 完成版（`demo-complete`）的製作者以 SQLite 的拋棄式副本跑過主要頁面流程，但**尚未實際連接 SQL Server 執行**；請在上課前用上面的步驟完整跑一次。

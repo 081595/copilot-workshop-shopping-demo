@@ -57,8 +57,9 @@
 ### VII. UI 範本：Material Dashboard PRO（UI Template）
 
 - 所有前端 UI（Razor View、`_Layout`、表單、表格、卡片、按鈕、圖表、登入頁、錯誤頁）MUST 使用 **Material Dashboard PRO v3.1.0**（Bootstrap 5.3.3 靜態範本），範本位置：`frontend-template/material-dashboard-pro/`。
-- 開發前端時 MUST 先查閱範本參考頁（`frontend-template/material-dashboard-pro/pages/`：`dashboards/`、`ecommerce/products|orders`、`authentication/`、`account/invoice.html`），**重用**其 HTML 結構、元件與 CSS class（`card`、`navbar`、`table`、`badge`、`btn bg-gradient-*`、`form-control`、`nucleo` 圖示…），MUST NOT 自行發明替代的元件樣式。
-- 範本的 CSS／JS MUST 透過 `/mdp/...` 路徑在 `Views/Shared/_Layout.cshtml` 引用（`Program.cs` 已把 `frontend-template/material-dashboard-pro/assets/` 對應到 `/mdp/`，例如 `~/mdp/css/material-dashboard.min.css`）；MUST NOT 複製第二份到 `wwwroot`，MUST NOT 修改範本原始檔。
+- 開發前端時 MUST 先查閱範本參考頁（`frontend-template/material-dashboard-pro/pages/`：`dashboards/`、`ecommerce/products|orders`、`authentication/`、`account/invoice.html`），**重用**其 HTML 結構、元件與 CSS class（`card`、`navbar`、`table`、`badge`、`btn bg-gradient-*`、`form-control`、Material Symbols Rounded 圖示…），MUST NOT 自行發明替代的元件樣式。
+- 圖示 MUST 使用與範本參考頁相同的 **Material Symbols Rounded**（Google Fonts：`family=Material+Symbols+Rounded`）。本份範本收錄的 Nucleo 字型檔（`assets/fonts/nucleo*`）已損壞，MUST NOT 在 `_Layout` 或其他畫面引用 `nucleo-icons.css`、`nucleo-svg.css` 或這些字型檔；參考頁裡的 Nucleo／Font Awesome markup 僅供對照版面，不要照抄其圖示引用。
+- 範本的 CSS／JS MUST 透過 `/mdp/...` 路徑在 `Views/Shared/_Layout.cshtml` 引用（`Program.cs` 已把範本 `assets/` 對應到 `/mdp/`，例如 `~/mdp/css/material-dashboard.min.css`）；MUST NOT 複製第二份到 `wwwroot`，MUST NOT 修改範本原始檔。`dotnet publish` 會把 `assets/` 複製到發佈目錄的 `mdp-assets/`（不是 `wwwroot`），由 `Program.cs` 提供 `/mdp/`。
 - MUST NOT 新增任何其他 UI 框架或樣式庫：Tailwind、MUI、Bulma、Foundation、其他 Bootstrap 佈景（Bootswatch 等）、獨立的 Bootstrap 套件（範本已內含 Bootstrap 5.3.3，完成遷移後 MUST NOT 再載入 `~/lib/bootstrap`）、其他圖示庫。需要補充樣式時，只能寫在 `wwwroot/css/site.css`，且僅限覆寫範本變數或 class。
 - 範本沒有的元件，MUST 先用範本現有 class 組合；仍不足時，MUST 在 `plan.md` 的「Complexity Tracking」說明理由後才能新增，且不得引入新的框架。
 - 規格的 `plan.md` MUST 在 Technical Context 與 Constitution Check 中寫明「UI 範本：Material Dashboard PRO」；`tasks.md` 中涉及畫面的任務 MUST 註明使用的範本參考頁。
@@ -73,7 +74,7 @@
 - 資料庫：SQL Server 2019 以上；開發以 `mcr.microsoft.com/mssql/server:2022-latest`（Docker Compose）為準。
 - 工具：`dotnet-ef` 以 local tool 管理（`.config/dotnet-tools.json`，版本 10.0.15）。
 - 專案位置：`src/ShoppingDemo/`；功能規格位置：`specs/<編號>-<名稱>/`。
-- 前端：Material Dashboard PRO v3.1.0（Bootstrap 5.3.3、原生 JS），位置 `frontend-template/material-dashboard-pro/`，以 `/mdp/` 路徑提供（見原則 VII）；jQuery 與 jQuery Validation 僅用於表單驗證。
+- 前端：Material Dashboard PRO v3.1.0（Bootstrap 5.3.3、原生 JS），位置 `frontend-template/material-dashboard-pro/`，以 `/mdp/` 路徑提供（見原則 VII）；圖示使用 Material Symbols Rounded（需要網路載入 Google Fonts），不得引用已損壞的 Nucleo 字型；jQuery 與 jQuery Validation 僅用於表單驗證。
 
 ## 開發流程與品質關卡
 
@@ -87,4 +88,6 @@
 本 Constitution 優先於其他開發慣例；`.github/copilot-instructions.md` 是它的精簡版（讓 Copilot 每次對話自動遵守），兩者不得衝突，以本文件為準。
 修訂 MUST 以 `/speckit-constitution` 進行，說明修改理由並調整版本號：新增或移除原則為 MINOR，措辭澄清為 PATCH，原則的根本改變為 MAJOR。
 
-**Version**: 1.1.0 | **Ratified**: 2026-12-06 | **Last Amended**: 2026-12-07
+**Version**: 1.1.1 | **Ratified**: 2026-12-06 | **Last Amended**: 2026-12-06
+
+**1.1.1（2026-12-06）**：原則 VII 措辭澄清（PATCH）——圖示改為 Material Symbols Rounded；註明本份範本的 Nucleo 字型檔已損壞、不得引用；並說明 `dotnet publish` 會把 assets 複製到 `mdp-assets/`。已與 `.github/copilot-instructions.md`、`frontend-template/material-dashboard-pro/README.md` 同步。
