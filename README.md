@@ -116,6 +116,7 @@ dotnet run --launch-profile http     # 開啟 http://localhost:5259
 - 前台：`/`、`/Products`、`/Cart`、`/Orders`；後台：`/Admin/Products`
 - 檔案中的 SA 密碼只是**範例佔位字串**，請改成你自己的；`.env` 已被 `.gitignore` 排除，請勿提交。
 - 逐項驗證步驟見 [`specs/001-shopping-site/quickstart.md`](specs/001-shopping-site/quickstart.md)。
+- **部署**：`dotnet publish` 會把範本 `assets/` 一併複製到發佈目錄的 `mdp-assets/`；`Program.cs` 會先找這個目錄，找不到再往上找原始碼樹的 `frontend-template/`。不必再手動複製，發佈後一樣用 `/mdp/...` 引用。
 
 ## 如何閱讀 Spec Kit 的產出（建議順序）
 
