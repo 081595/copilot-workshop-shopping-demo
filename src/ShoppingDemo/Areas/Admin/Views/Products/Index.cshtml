@@ -3,33 +3,50 @@
     ViewData["Title"] = "商品管理";
 }
 
-<h1>商品管理</h1>
-
-<p><a asp-action="Create" class="btn btn-primary">新增商品</a></p>
-
-<table class="table">
-    <thead>
-        <tr>
-            <th>@Html.DisplayNameFor(m => m.Name)</th>
-            <th>@Html.DisplayNameFor(m => m.Category)</th>
-            <th class="text-end">@Html.DisplayNameFor(m => m.Price)</th>
-            <th class="text-end">@Html.DisplayNameFor(m => m.Stock)</th>
-            <th></th>
-        </tr>
-    </thead>
-    <tbody>
-        @foreach (var item in Model)
-        {
-            <tr>
-                <td>@item.Name</td>
-                <td>@item.Category</td>
-                <td class="text-end">@item.Price.ToString("N0")</td>
-                <td class="text-end">@item.Stock</td>
-                <td class="text-end">
-                    <a asp-action="Edit" asp-route-id="@item.Id">編輯</a> |
-                    <a asp-action="Delete" asp-route-id="@item.Id">刪除</a>
-                </td>
-            </tr>
-        }
-    </tbody>
-</table>
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header pb-0">
+                <div class="d-lg-flex">
+                    <div>
+                        <h5 class="mb-0">商品管理</h5>
+                        <p class="text-sm mb-0">新增、編輯與刪除商品。</p>
+                    </div>
+                    <div class="ms-auto my-auto mt-lg-0 mt-4">
+                        <a asp-action="Create" class="btn bg-gradient-dark btn-sm mb-0">+&nbsp; 新增商品</a>
+                    </div>
+                </div>
+            </div>
+            <div class="card-body px-0 pb-0">
+                <div class="table-responsive">
+                    <table class="table table-flush align-items-center mb-0">
+                        <thead class="thead-light">
+                            <tr>
+                                <th>@Html.DisplayNameFor(m => m.Name)</th>
+                                <th>@Html.DisplayNameFor(m => m.Category)</th>
+                                <th class="text-end">@Html.DisplayNameFor(m => m.Price)</th>
+                                <th class="text-end">@Html.DisplayNameFor(m => m.Stock)</th>
+                                <th class="text-end">操作</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td class="text-sm font-weight-bold">@item.Name</td>
+                                    <td><span class="badge badge-sm bg-gradient-secondary">@item.Category</span></td>
+                                    <td class="text-sm text-end">@item.Price.ToString("N0")</td>
+                                    <td class="text-sm text-end">@item.Stock</td>
+                                    <td class="text-end">
+                                        <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-outline-dark btn-sm mb-0">編輯</a>
+                                        <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-outline-danger btn-sm mb-0">刪除</a>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
