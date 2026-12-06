@@ -42,7 +42,7 @@
 ### V. 簡單優先（Simplicity）
 
 - 示範專案刻意不做：登入／會員、金流、物流、後台權限、商品圖片、測試專案。需要時 MUST 先以規格提出，再決定是否納入。
-- 使用預設 Bootstrap 樣式，MUST NOT 引入額外前端框架；NuGet 套件版本固定（EF Core 10.0.15），新增套件前先說明理由。
+- 前端樣式一律依原則 VII 使用 UI 範本，MUST NOT 引入額外前端框架；NuGet 套件版本固定（EF Core 10.0.15），新增套件前先說明理由。
 - 一次只做一個任務；每個任務完成後 MUST 能 `dotnet build` 通過。
 
 *理由：這個專案要在工作坊內被讀懂；複雜度越低，越能聚焦在「規格驅動」本身。*
@@ -54,18 +54,32 @@
 
 *理由：使用者與學員都是以繁體中文閱讀與溝通。*
 
+### VII. UI 範本：Material Dashboard PRO（UI Template）
+
+- 所有前端 UI（Razor View、`_Layout`、表單、表格、卡片、按鈕、圖表、登入頁、錯誤頁）MUST 使用 **Material Dashboard PRO v3.1.0**（Bootstrap 5.3.3 靜態範本），範本位置：`frontend-template/material-dashboard-pro/`。
+- 開發前端時 MUST 先查閱範本參考頁（`frontend-template/material-dashboard-pro/pages/`：`dashboards/`、`ecommerce/products|orders`、`authentication/`、`account/invoice.html`），**重用**其 HTML 結構、元件與 CSS class（`card`、`navbar`、`table`、`badge`、`btn bg-gradient-*`、`form-control`、`nucleo` 圖示…），MUST NOT 自行發明替代的元件樣式。
+- 範本的 CSS／JS MUST 透過 `/mdp/...` 路徑在 `Views/Shared/_Layout.cshtml` 引用（`Program.cs` 已把 `frontend-template/material-dashboard-pro/assets/` 對應到 `/mdp/`，例如 `~/mdp/css/material-dashboard.min.css`）；MUST NOT 複製第二份到 `wwwroot`，MUST NOT 修改範本原始檔。
+- MUST NOT 新增任何其他 UI 框架或樣式庫：Tailwind、MUI、Bulma、Foundation、其他 Bootstrap 佈景（Bootswatch 等）、獨立的 Bootstrap 套件（範本已內含 Bootstrap 5.3.3，完成遷移後 MUST NOT 再載入 `~/lib/bootstrap`）、其他圖示庫。需要補充樣式時，只能寫在 `wwwroot/css/site.css`，且僅限覆寫範本變數或 class。
+- 範本沒有的元件，MUST 先用範本現有 class 組合；仍不足時，MUST 在 `plan.md` 的「Complexity Tracking」說明理由後才能新增，且不得引入新的框架。
+- 規格的 `plan.md` MUST 在 Technical Context 與 Constitution Check 中寫明「UI 範本：Material Dashboard PRO」；`tasks.md` 中涉及畫面的任務 MUST 註明使用的範本參考頁。
+
+*理由：統一的視覺語言與可重用的元件，讓 coding agent 讀到規格就能直接套用，不必每次重新選型、也避免多套樣式互相衝突。*
+
+> English keywords: Frontend UI MUST be built with the Material Dashboard PRO template in `frontend-template/material-dashboard-pro/`; reuse its components and CSS classes; MUST NOT add Tailwind, MUI, other Bootstrap themes or any other UI framework / style library.
+
 ## 技術限制
 
 - 執行環境：.NET 10（SDK 10.0.404）、ASP.NET Core MVC、EF Core 10.0.15（SQL Server）。
 - 資料庫：SQL Server 2019 以上；開發以 `mcr.microsoft.com/mssql/server:2022-latest`（Docker Compose）為準。
 - 工具：`dotnet-ef` 以 local tool 管理（`.config/dotnet-tools.json`，版本 10.0.15）。
 - 專案位置：`src/ShoppingDemo/`；功能規格位置：`specs/<編號>-<名稱>/`。
+- 前端：Material Dashboard PRO v3.1.0（Bootstrap 5.3.3、原生 JS），位置 `frontend-template/material-dashboard-pro/`，以 `/mdp/` 路徑提供（見原則 VII）；jQuery 與 jQuery Validation 僅用於表單驗證。
 
 ## 開發流程與品質關卡
 
 - 流程：`/speckit-constitution` → `/speckit-specify` → `/speckit-clarify` → `/speckit-plan` → `/speckit-tasks` → `/speckit-analyze` → `/speckit-implement` → `/speckit-converge`。
 - 完成標準：`dotnet build` 零錯誤、零警告；新功能要補上對應的 Controller、View 與導覽連結；`tasks.md` 中對應任務已勾選；規格與程式一致。
-- `plan.md` 的「Constitution Check」MUST 逐條對照本文件；若需違反，MUST 在「Complexity Tracking」說明理由。
+- `plan.md` 的「Constitution Check」MUST 逐條對照本文件（含原則 VII 的 UI 範本）；若需違反，MUST 在「Complexity Tracking」說明理由。
 - Pull Request／審查 MUST 檢查是否符合上述原則。
 
 ## Governance
@@ -73,4 +87,4 @@
 本 Constitution 優先於其他開發慣例；`.github/copilot-instructions.md` 是它的精簡版（讓 Copilot 每次對話自動遵守），兩者不得衝突，以本文件為準。
 修訂 MUST 以 `/speckit-constitution` 進行，說明修改理由並調整版本號：新增或移除原則為 MINOR，措辭澄清為 PATCH，原則的根本改變為 MAJOR。
 
-**Version**: 1.0.0 | **Ratified**: 2026-12-06 | **Last Amended**: 2026-12-06
+**Version**: 1.1.0 | **Ratified**: 2026-12-06 | **Last Amended**: 2026-12-07
