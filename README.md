@@ -84,14 +84,8 @@ GitHub 位置：<https://github.com/jeff1121/copilot-workshop-shopping-demo>
 **使用 Spec Kit**（第一場工作坊第 4 段）
 
 - **Python 3.11+** 與 [**uv**](https://docs.astral.sh/uv/)
-- 安裝 Specify CLI：`uv tool install specify-cli`（開發時驗證的版本：1.4.8）
-- 本 repo **已經初始化過 Spec Kit**（`specify init --here --integration copilot`），所以不必再執行 `specify init`，clone 後直接在 Copilot Chat 輸入 `/speckit-…` 即可。CLI 主要用於從零建立新專案、升級，以及 **Windows 沒有 bash 時**切換成 PowerShell 腳本：
-
-```bash
-specify init --here --force --integration copilot --script ps   # 不會覆蓋既有的 constitution 與 specs；產生的變更不要提交
-```
-
-> 指令寫法：官方文件寫成 `/speckit.specify`，**GitHub Copilot 預設使用的是連字號 `/speckit-specify`**。指令要輸入在 **Copilot Chat（Agent 模式）**，不是終端機。
+- 安裝 Specify CLI：`uv tool install specify-cli`（官方 PyPI 寫法，2026-12 仍然有效；本工作坊驗證的版本是 1.4.8）。完整安裝、釘選版本與 `specify check` 見下方「如何開始（學員）」。
+- 本 repo **已經初始化過 Spec Kit**（`specify init --here --integration copilot`），不必再對這個目錄執行 `specify init`。clone 後依「如何開始（學員）」在 Copilot Chat 輸入 `/speckit-…` 即可。
 
 ## 如何執行
 
@@ -117,6 +111,72 @@ dotnet run --launch-profile http     # 開啟 http://localhost:5259
 - 檔案中的 SA 密碼只是**範例佔位字串**，請改成你自己的；`.env` 已被 `.gitignore` 排除，請勿提交。
 - 逐項驗證步驟見 [`specs/001-shopping-site/quickstart.md`](specs/001-shopping-site/quickstart.md)。
 - **部署**：`dotnet publish` 會把範本 `assets/` 一併複製到發佈目錄的 `mdp-assets/`；`Program.cs` 會先找這個目錄，找不到再往上找原始碼樹的 `frontend-template/`。不必再手動複製，發佈後一樣用 `/mdp/...` 引用。
+
+## 如何開始（學員）
+
+**這個分支是完成版的參考實作**，用來對照規格與已套用 Material Dashboard PRO 的程式。若要從乾淨的起始專案自己走一遍 Spec Kit，請先 `git switch start`（或 `main`，內容相同），再依下面步驟進行；不要直接把這個分支的 `specs/` 或 `src/` 複製過去當作業。
+
+請先完成上方「需要安裝」，再依序做下面三步。
+
+### 1. 安裝 Specify CLI 並確認環境
+
+需要 **Python 3.11+** 與 [**uv**](https://docs.astral.sh/uv/)。Specify CLI（套件名稱 `specify-cli`）有兩條官方安裝途徑，效果相同（2026-12-06 依 [官方 README](https://github.com/github/spec-kit) 與 [安裝說明](https://github.github.io/spec-kit/installation.html) 驗證；PyPI 當時最新版也是 1.4.8）：
+
+```bash
+# 途徑 A：從 PyPI 安裝（官方「Get started」寫法，目前有效，會裝到 PyPI 最新版）
+uv tool install specify-cli
+
+# 途徑 B：從 GitHub 原始碼安裝並釘選發行版（官方建議用來固定版本；注意 tag 要保留開頭的 v）
+uv tool install specify-cli --from git+https://github.com/github/spec-kit.git@v1.4.8
+```
+
+兩種都是官方維護的安裝方式，課堂建議用途徑 B 釘選 1.4.8，與本 repo 驗證過的版本一致。裝好後在**終端機**確認：
+
+```bash
+specify version    # 應顯示 CLI Version 1.4.8（或你釘選的版本）
+specify check      # 檢查必要工具是否已安裝（離線掃描環境，不會升級套件）
+```
+
+若只想知道有沒有更新的發行版，用 `specify self check`（唯讀，不會改動安裝）。
+
+### 2. 這個 repo 不必再執行 `specify init`
+
+本 repo **已經初始化過 Spec Kit**（當時使用 `specify init --here --integration copilot`），`.specify/` 與 `.github/skills/` 都在，clone 下來後直接進下一步即可。**不要再對這個目錄執行 `specify init`**，以免覆蓋 constitution 或產生不該提交的變更。
+
+若你要在別的空目錄從零建立一個新專案，才需要 `specify init`。1.4.8 的寫法是：
+
+```bash
+specify init <專案名稱> --integration copilot
+cd <專案名稱>
+```
+
+- `--integration copilot`：安裝 GitHub Copilot 的 skills（`/speckit-…`）。
+- 初始化「目前這個目錄」可用 `specify init --here --integration copilot`，或 `specify init . --integration copilot`。
+- Windows 沒有 bash 時，加上 `--script ps` 產生 PowerShell 腳本。若必須在本 repo 切換腳本，用 `specify init --here --force --integration copilot --script ps`（`--force` 略過「目錄不是空的」確認）；產生的變更不要提交。
+
+### 3. 回到 VS Code，用 Copilot Agent 逐步執行 skills
+
+在 repo 根目錄打開 VS Code：
+
+```bash
+code .
+```
+
+1. 確認已登入 **GitHub Copilot**，打開 **Copilot Chat**，切到 **Agent 模式**。這些指令要打在 Chat，**不是終端機**。
+2. 官方文件常寫成 `/speckit.specify`（有點）；**GitHub Copilot 預設使用 skills，實際輸入是連字號** `/speckit-specify`。沒反應再試有點的寫法。
+3. 本 repo 的 constitution 已存在，可先打開 `.specify/memory/constitution.md` 讀過。若要走完整流程，再依序下指令。**一次只下一個**，先檢查產出沒問題，再進下一步：
+
+   `/speckit-constitution` → `/speckit-specify` →（建議）`/speckit-clarify` → `/speckit-plan` → `/speckit-tasks` →（建議）`/speckit-analyze` → `/speckit-implement` → `/speckit-converge`
+
+   括號中的 `clarify`、`analyze` 是選擇性但強烈建議；`implement` 之後用 `converge` 收斂，若還有追加任務就再回到 `implement`。
+4. 任何時候在 repo 根目錄看進度：
+
+```bash
+python3 docs/speckit-progress.py     # macOS / Linux，或已把 python3 加到 PATH 的環境
+py docs/speckit-progress.py          # Windows（Python 啟動器）
+```
+
+逐步提示詞可直接從 [`docs/SPEC_KIT_GUIDE.md`](docs/SPEC_KIT_GUIDE.md) 複製修改；每一步會產生什麼、要檢查什麼，見 [`docs/speckit-walkthrough.md`](docs/speckit-walkthrough.md)。
 
 ## 如何閱讀 Spec Kit 的產出（建議順序）
 
