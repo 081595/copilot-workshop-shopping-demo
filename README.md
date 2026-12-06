@@ -1,10 +1,18 @@
-# 購物網站示範（GitHub Copilot 工作坊：Spec Kit 完成品）
+# 購物網站示範（GitHub Copilot 工作坊：Spec Kit 起始專案）
 
 ASP.NET Core MVC + SQL Server 的購物網站範例，用來示範 **GitHub Spec Kit 的規格驅動開發（Spec-Driven Development, SDD）**：
 用一連串指令（`/speckit-constitution` → `/speckit-specify` → … → `/speckit-implement`）讓 Copilot 一步步產生原則、規格、計畫與任務，再依任務實作。
 每一步都會在 repo 裡多出看得見的檔案，所以隨時知道自己做到哪裡。
 
-> 功能：商品列表／詳情、後台商品管理、購物車、免註冊結帳、訂單列表／詳情。介面為繁體中文，沒有登入機制，UI 範本為 Material Dashboard PRO（`frontend-template/`，constitution 原則 VII 規定前端必須使用，且不得另引其他 UI 框架）。
+## 分支說明（先看這段）
+
+| 分支 | 用途 | 內容 |
+|---|---|---|
+| **`main`／`start`**（目前這個） | **乾淨的起始專案**，學員從這裡開始 | Spec Kit 設定（`.specify/`、`.github/`）、constitution、UI 範本、文件；`src/ShoppingDemo/` 只有**空的 MVC 骨架**（可 build、可執行，沒有任何購物功能、沒有資料庫），**沒有 `specs/`** |
+| **`demo-complete`** | **完成版的參考實作**（課堂示範、做不出來時對照） | 完整的購物網站（`specs/001-shopping-site/` 規格 + `src/ShoppingDemo/` 實作），前後台都已套用 Material Dashboard PRO |
+
+> 想看完成版：`git switch demo-complete`（或在 GitHub 切到該分支）。`main` 與 `start` 內容相同。
+> 前端 UI 一律使用 Material Dashboard PRO（`frontend-template/`，constitution 原則 VII 規定，且不得另引其他 UI 框架）。
 
 ## 取得專案
 
@@ -13,20 +21,22 @@ git clone https://github.com/jeff1121/copilot-workshop-shopping-demo.git
 cd copilot-workshop-shopping-demo
 ```
 
+這個 repo 是 **private**，需要先被邀請為 collaborator 才能 clone。
+
 GitHub 位置：<https://github.com/jeff1121/copilot-workshop-shopping-demo>
 
 - **工作坊講義**：[`docs/lecture/day1-12-08-講義與講稿.md`](docs/lecture/day1-12-08-講義與講稿.md)（第一場 12/8 的時間表、講稿、示範步驟與提示詞）
 - **Spec Kit 逐步導覽**：[`docs/speckit-walkthrough.md`](docs/speckit-walkthrough.md)（每一步的指令、產出、檢查清單與進度清單）
 - **Spec Kit 提示詞範本**：[`docs/SPEC_KIT_GUIDE.md`](docs/SPEC_KIT_GUIDE.md)（沒想法時可直接複製修改，逐步說明能提供哪些網購系統資訊）
 
-## 專案結構
+## 專案結構（main／start）
 
 ```text
 .
 ├── README.md
-├── .config/dotnet-tools.json         # dotnet-ef 10.0.15（local tool）
+├── .config/dotnet-tools.json         # dotnet-ef 10.0.15（local tool，實作資料庫時使用）
 ├── .env.example                      # SQL Server 密碼範例（複製成 .env）
-├── docker-compose.yml                # SQL Server 2022
+├── docker-compose.yml                # SQL Server 2022（實作到資料庫時才需要）
 ├── frontend-template/
 │   └── material-dashboard-pro/       # UI 範本（Material Dashboard PRO v3.1.0）：assets/ 與參考頁 pages/；網站以 /mdp/ 提供
 ├── .github/
@@ -37,31 +47,19 @@ GitHub 位置：<https://github.com/jeff1121/copilot-workshop-shopping-demo>
 │   ├── templates/                    # spec、plan、tasks、checklist 範本
 │   ├── scripts/bash/                 # 指令用的輔助腳本
 │   └── workflows/、integration.json … # Spec Kit 設定
-├── specs/
-│   └── 001-shopping-site/            # 購物網站的完整規格（Spec Kit 產出物）
-│       ├── spec.md                   # 使用者故事、Acceptance Scenarios、需求、Clarifications
-│       ├── plan.md                   # 技術背景、Constitution Check、專案結構
-│       ├── research.md               # 技術決策（Decision / Rationale / Alternatives）
-│       ├── data-model.md             # 實體與關聯（含 mermaid ER 圖）
-│       ├── quickstart.md             # 可執行的驗證步驟
-│       ├── contracts/routes.md       # HTTP 路由與表單契約
-│       ├── checklists/requirements.md# 規格品質檢查表
-│       └── tasks.md                  # 分階段任務（含 [P] 平行標記、已勾選）
 ├── docs/
 │   ├── SPEC_KIT_GUIDE.md             # 學員可複製修改的逐步提示詞範本
 │   ├── speckit-walkthrough.md        # Spec Kit 逐步導覽（繁中）
 │   ├── speckit-progress.py           # 進度檢查工具（只讀）
 │   └── lecture/day1-12-08-講義與講稿.md
-└── src/ShoppingDemo/
-    ├── Models/                       # Product、Cart、CartItem、Order、OrderItem
-    ├── Data/AppDbContext.cs          # 關聯設定與種子資料
-    ├── Migrations/
-    ├── Services/                     # CartService、OrderService（商業規則）
-    ├── Controllers/                  # Home、Products、Cart、Orders
-    ├── Areas/Admin/                  # 後台商品管理（/Admin/Products）
-    ├── ViewComponents/               # 導覽列購物車徽章
-    └── Views/
+└── src/ShoppingDemo/                 # 空的 ASP.NET Core MVC 骨架（net10.0）
+    ├── Program.cs                    # 已把範本 assets 對應到 /mdp/；沒有資料庫、沒有 Session
+    ├── Controllers/HomeController.cs # 只有 Index 與 Error
+    ├── Views/                        # _Layout（只引用 /mdp CSS／JS）、Home/Index、Error
+    └── wwwroot/                      # jQuery 與 jQuery Validation（僅供表單驗證）、site.css、site.js
 ```
+
+骨架**刻意沒有**任何 NuGet 套件、Model、DbContext、Migration 與購物功能；這些由你用 Spec Kit 產生（資料庫套件請依 constitution：EF Core 10.0.15、SQL Server）。
 
 ## 需要安裝
 
@@ -85,71 +83,36 @@ specify init --here --force --integration copilot --script ps   # 不會覆蓋�
 
 ## 如何執行
 
+**起始骨架**（不需要資料庫）：
+
 ```bash
-# 1. 建立 .env 並修改密碼（使用 Docker 時），然後啟動 SQL Server
+cd src/ShoppingDemo
+dotnet run --launch-profile http     # 開啟 http://localhost:5259 ，會看到「起始專案」頁
+```
+
+**完成版**（`demo-complete` 分支，需要 SQL Server）：
+
+```bash
+git switch demo-complete
 cp .env.example .env          # 編輯 .env，把 MSSQL_SA_PASSWORD 改成你自己的密碼
 docker compose up -d
-
-# 2. 把 src/ShoppingDemo/appsettings.json 連線字串裡的 Password 改成同一組密碼
-#    （或改用 user-secrets：dotnet user-secrets set "ConnectionStrings:DefaultConnection" "..."）
-#    自備 SQL Server 的話，直接改這個連線字串即可
-
-# 3. 還原工具、建立資料庫與種子資料
+# 把 src/ShoppingDemo/appsettings.json 連線字串裡的 Password 改成同一組密碼
 dotnet tool restore
 cd src/ShoppingDemo
 dotnet tool run dotnet-ef database update
-
-# 4. 執行
-dotnet run --launch-profile http     # 開啟 http://localhost:5259
+dotnet run --launch-profile http     # 前台：/、/Products、/Cart、/Orders；後台：/Admin/Products
 ```
 
-- 前台：`/`、`/Products`、`/Cart`、`/Orders`；後台：`/Admin/Products`
-- 檔案中的 SA 密碼只是**範例佔位字串**，請改成你自己的；`.env` 已被 `.gitignore` 排除，請勿提交。
-- 逐項驗證步驟見 [`specs/001-shopping-site/quickstart.md`](specs/001-shopping-site/quickstart.md)。
+檔案中的 SA 密碼只是**範例佔位字串**，請改成你自己的；`.env` 已被 `.gitignore` 排除，請勿提交。
 
-## 如何閱讀 Spec Kit 的產出（建議順序）
+## 如何開始（學員）
 
-先執行 `python docs/speckit-progress.py` 看整體進度，然後依序閱讀：
-
-1. `.specify/memory/constitution.md`：專案原則（所有後續步驟都以它為準）
-2. `specs/001-shopping-site/spec.md`：**做什麼、為什麼**——使用者故事、Given/When/Then、需求、Clarifications
-3. `plan.md`、`research.md`：**怎麼做**——技術背景、Constitution Check、決策與替代方案
-4. `data-model.md`、`contracts/routes.md`：資料模型（含 ER 圖）與對外路由
-5. `tasks.md`：任務清單，分階段、可平行（`[P]`）、每項連回檔案與使用者故事
-6. `src/ShoppingDemo/`：依任務實作出來的程式碼
-7. `docs/speckit-walkthrough.md`：每一步實際輸入的指令、Copilot 產生什麼、移到下一步前要檢查什麼
-8. `docs/SPEC_KIT_GUIDE.md`：沒想法時可直接複製修改的逐步提示詞（每個步驟能提供哪些網購系統資訊）
-
-> `specs/001-shopping-site/` 是依 Spec Kit 實際安裝的範本與指令定義整理出來的完成品，並與程式碼逐項對照；你在 Copilot 裡自己執行時，措辭會不同，但檔案與章節結構一致。
-
-## Agent Mode 練習（看完示範後自己試試）
-
-目前這三項功能**刻意沒有做**（001 規格的 Assumptions／不在範圍內）。請在 Copilot Chat 的 **Agent 模式**輸入，並遵守 `.specify/memory/constitution.md`。
-練習 2、3 示範用 Spec Kit 的方式「先規格、再實作」：一次只下一個指令，依 `docs/speckit-walkthrough.md` 的步驟前進（`/speckit-clarify`、`/speckit-plan`、`/speckit-tasks`、`/speckit-analyze`、`/speckit-implement`、`/speckit-converge`）。
-
-**練習 1：商品搜尋與分類篩選（直接用 Agent Mode）**
-
-```text
-請為商品列表（/Products）新增「關鍵字搜尋」與「分類篩選」。先不要修改檔案，先給我計畫。
-需求：上方有搜尋框與分類下拉選單（分類來自資料庫現有商品的 Category）；搜尋比對商品名稱，可與分類篩選同時使用；
-使用 GET 查詢字串；沒有結果時顯示「找不到符合的商品」。
-請遵守 #file:.specify/memory/constitution.md：查詢邏輯放在 ProductsController、View 不查資料庫、不新增套件與 Migration。
-我確認計畫後再實作，完成後執行 dotnet build（零錯誤、零警告）並列出修改的檔案。
-```
-
-**練習 2：結帳時檢查並扣減庫存（Spec Kit）**
-
-```text
-/speckit-specify 結帳時要檢查並扣減庫存：購物車內任何商品的數量超過庫存時，不可成立訂單，並明確告訴顧客是哪個商品、目前剩餘多少件；成立訂單時要扣減庫存；兩位顧客同時購買最後一件時只能有一位成功，庫存不可以變成負數。商品庫存為 0 時，商品列表與詳情要顯示「已售完」且不能加入購物車。這個功能會取代 specs/001-shopping-site 中「庫存只顯示、不檢查也不扣減」的假設，請在規格中明確寫出被取代的規則。
-```
-
-**練習 3：訂單狀態流程（Spec Kit）**
-
-```text
-/speckit-specify 訂單要有狀態：待處理、已出貨、已完成，以及已取消。新訂單預設為待處理；待處理可以變成已出貨或已取消；已出貨可以變成已完成；已完成與已取消不能再變更。店主可以在訂單詳情頁切換狀態，不合法的切換要被拒絕並顯示原因；訂單列表要顯示狀態，並可依狀態篩選。這個功能會取代 specs/001-shopping-site 中「訂單沒有狀態」的假設，請在規格中明確寫出被取代的規則。
-```
+1. 先執行 `python docs/speckit-progress.py` 看目前走到哪一步。
+2. 打開 [`docs/SPEC_KIT_GUIDE.md`](docs/SPEC_KIT_GUIDE.md)，依步驟複製提示詞到 Copilot Chat（Agent 模式），一次一個指令：`/speckit-specify` → `/speckit-clarify` → `/speckit-plan` → `/speckit-tasks` → `/speckit-analyze` → `/speckit-implement` → `/speckit-converge`（`constitution` 已有，可直接檢視 `.specify/memory/constitution.md`）。
+3. 每一步的產出與檢查重點見 [`docs/speckit-walkthrough.md`](docs/speckit-walkthrough.md)。
+4. 做不出來或想對照時，切到 `demo-complete` 看完成版的規格（`specs/001-shopping-site/`）與程式。
 
 ## 備註
 
-- 這個示範專案**沒有單元測試專案**，也沒有登入與權限；訂單與後台頁面對所有人開放（示範用途）。
-- 製作者以 SQLite 的拋棄式副本跑過主要頁面流程，但**尚未實際連接 SQL Server 執行**（`specs/001-shopping-site/tasks.md` 的 T039 因此未勾選）；請在上課前用上面的步驟完整跑一次。
+- `main`／`start` 沒有單元測試專案，也沒有登入與權限（示範用途）。
+- 完成版（`demo-complete`）的製作者以 SQLite 的拋棄式副本跑過主要頁面流程，但**尚未實際連接 SQL Server 執行**；請在上課前用上面的步驟完整跑一次。

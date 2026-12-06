@@ -3,11 +3,13 @@
 > 本導覽對應 [GitHub Spec Kit](https://github.com/github/spec-kit)（`specify-cli` **1.4.8**，2026-12-06 依官方 README 與文件驗證）。
 > 你會依序執行一組 Copilot 指令；每一步都會在 repo 裡產生看得見的檔案，所以隨時知道自己做到哪裡、完成了多少。
 
+> **分支說明**：`main`／`start` 是**乾淨的起始專案**（只有 Spec Kit 設定、UI 範本與文件，`src/` 是空的 MVC 骨架，沒有 `specs/`）；完成版的**參考實作**在 `demo-complete` 分支（含 `specs/001-shopping-site/` 與完整的 `src/ShoppingDemo/`，已套用 Material Dashboard PRO）。文中「本 repo 的成品」都是指 `demo-complete` 分支（連結已指向該分支，需要有 repo 的存取權）；附錄 A、C 假設 001 已存在，請在 `demo-complete` 分支上做。
+
 ## 先讀這段：指令名稱與這個 repo 裡的成品
 
 - **指令寫法**：官方文件以 `/speckit.constitution`、`/speckit.specify`…（有點）說明；**GitHub Copilot 預設使用 skills，實際輸入的是 `/speckit-constitution`、`/speckit-specify`…（連字號）**。本文件一律用連字號。若你用的環境輸入連字號沒反應，改試有點的寫法。
 - **在哪裡執行**：這些指令要輸入在 **VS Code 的 Copilot Chat（Agent 模式）**，不是終端機。`specify` 這個命令列工具只負責初始化專案與升級。
-- **`specs/001-shopping-site/` 是怎麼來的**：這份是購物網站的「完成品」。它依照 Spec Kit 實際安裝的範本與指令定義（`.specify/templates/`、`.github/skills/`）撰寫，並與 `src/ShoppingDemo/` 的程式碼逐項對照。實際在 Copilot 裡執行時，每個人產出的措辭會不同，但**檔案與章節結構一致**，這也是你檢查的重點。
+- **`specs/001-shopping-site/` 是怎麼來的**：`demo-complete` 分支上的這份是購物網站的「完成品」（`main`／`start` 沒有，由你用 Spec Kit 自己產生）。它依照 Spec Kit 實際安裝的範本與指令定義（`.specify/templates/`、`.github/skills/`）撰寫，並與 `src/ShoppingDemo/` 的程式碼逐項對照。實際在 Copilot 裡執行時，每個人產出的措辭會不同，但**檔案與章節結構一致**，這也是你檢查的重點。
 - 這個 repo 已經執行過 `specify init --here --integration copilot`，所以 `.specify/` 與 `.github/skills/` 已存在，clone 下來就能直接使用 `/speckit-*` 指令。
 - **沒想法、不知道每一步要提供什麼資訊時**：請打開 [`docs/SPEC_KIT_GUIDE.md`](SPEC_KIT_GUIDE.md)，直接複製該步驟的提示詞再改。本導覽著重「產出與檢查」；那份範本著重「可以提供哪些網購系統資訊」。
 
@@ -20,7 +22,7 @@ python docs/speckit-progress.py                  # 檢查 specs/ 裡編號最大
 python docs/speckit-progress.py 002-stock-check  # 指定功能資料夾
 ```
 
-輸出範例（本 repo 的 001）：每一步顯示 ✅ 完成、🟡 進行中、⬜ 尚未開始，最下面有總進度條。
+輸出範例（`demo-complete` 分支的 001）：每一步顯示 ✅ 完成、🟡 進行中、⬜ 尚未開始，最下面有總進度條。
 
 ## 你的進度清單（請自己打勾）
 
@@ -108,7 +110,7 @@ specify init --here --force --integration copilot --script ps
 
 **Copilot 會產生**：`.specify/memory/constitution.md`——把範本的 `[PRINCIPLE_1_NAME]` 等佔位換成具體原則，加上「技術限制」「開發流程」「Governance」與版本號。
 
-**本 repo 的成品**：[`.specify/memory/constitution.md`](../.specify/memory/constitution.md)（7 條原則，Version 1.1.0；原則 VII 是 UI 範本規則，見下方「UI 範本在流程中的角色」與附錄 C）
+**`demo-complete` 分支的成品**：[`.specify/memory/constitution.md`](../.specify/memory/constitution.md)（7 條原則，Version 1.1.0；原則 VII 是 UI 範本規則，見下方「UI 範本在流程中的角色」與附錄 C）
 
 **檢查後再往下**
 
@@ -137,7 +139,7 @@ specify init --here --force --integration copilot --script ps
 
 > 預設**不會**自動建立 Git 分支。想要分支請自己做：`git switch -c 001-shopping-site`。資料夾名稱由 Copilot 依內容命名，你的可能和這裡不同。
 
-**本 repo 的成品**：[`specs/001-shopping-site/spec.md`](../specs/001-shopping-site/spec.md)、[`checklists/requirements.md`](../specs/001-shopping-site/checklists/requirements.md)
+**`demo-complete` 分支的成品**：[`specs/001-shopping-site/spec.md`](https://github.com/jeff1121/copilot-workshop-shopping-demo/blob/demo-complete/specs/001-shopping-site/spec.md)、[`checklists/requirements.md`](https://github.com/jeff1121/copilot-workshop-shopping-demo/blob/demo-complete/specs/001-shopping-site/checklists/requirements.md)
 
 **檢查後再往下**
 
@@ -159,7 +161,7 @@ specify init --here --force --integration copilot --script ps
 
 **Copilot 會做**：一次問你最多 5 個問題（通常附建議選項），你回答後它把答案寫回 `spec.md` 的 `## Clarifications` 區段，並同步修正對應的需求。
 
-**本 repo 的成品**：`spec.md` 的 Clarifications（5 題）：訂單全部顯示（示範版）、下架先做刪除並保留訂單快照、庫存只顯示不扣減、訂單不做狀態、重複加入累加且上限 99。
+**`demo-complete` 分支的成品**：`spec.md` 的 Clarifications（5 題）：訂單全部顯示（示範版）、下架先做刪除並保留訂單快照、庫存只顯示不扣減、訂單不做狀態、重複加入累加且上限 99。
 
 **檢查後再往下**
 
@@ -190,7 +192,7 @@ specify init --here --force --integration copilot --script ps
 | `contracts/` | 對外介面契約（本專案是 HTTP 路由與表單：`contracts/routes.md`） |
 | `quickstart.md` | 可執行的驗證步驟 |
 
-**本 repo 的成品**：[`plan.md`](../specs/001-shopping-site/plan.md)、[`research.md`](../specs/001-shopping-site/research.md)、[`data-model.md`](../specs/001-shopping-site/data-model.md)、[`contracts/routes.md`](../specs/001-shopping-site/contracts/routes.md)、[`quickstart.md`](../specs/001-shopping-site/quickstart.md)
+**`demo-complete` 分支的成品**：[`plan.md`](https://github.com/jeff1121/copilot-workshop-shopping-demo/blob/demo-complete/specs/001-shopping-site/plan.md)、[`research.md`](https://github.com/jeff1121/copilot-workshop-shopping-demo/blob/demo-complete/specs/001-shopping-site/research.md)、[`data-model.md`](https://github.com/jeff1121/copilot-workshop-shopping-demo/blob/demo-complete/specs/001-shopping-site/data-model.md)、[`contracts/routes.md`](https://github.com/jeff1121/copilot-workshop-shopping-demo/blob/demo-complete/specs/001-shopping-site/contracts/routes.md)、[`quickstart.md`](https://github.com/jeff1121/copilot-workshop-shopping-demo/blob/demo-complete/specs/001-shopping-site/quickstart.md)
 
 **檢查後再往下**
 
@@ -231,7 +233,7 @@ specify init --here --force --integration copilot --script ps
 
 任務格式：`- [ ] T017 [P] [US2] 說明與檔案路徑`——`[P]` 表示可平行（不同檔案、無相依），`[US2]` 表示屬於哪個故事。
 
-**本 repo 的成品**：[`tasks.md`](../specs/001-shopping-site/tasks.md)（39 項任務、8 個 Phase；除了「在真實 SQL Server 上跑 quickstart」之外都已打勾）
+**`demo-complete` 分支的成品**：[`tasks.md`](https://github.com/jeff1121/copilot-workshop-shopping-demo/blob/demo-complete/specs/001-shopping-site/tasks.md)（39 項任務、8 個 Phase；除了「在真實 SQL Server 上跑 quickstart」之外都已打勾）
 
 **檢查後再往下**
 
@@ -279,7 +281,7 @@ specify init --here --force --integration copilot --script ps
 
 **Copilot 會做**：依 `tasks.md` 順序與 `[P]` 標記執行，每完成一項就在 `tasks.md` 打勾；過程中會執行終端機指令（建置、Migration），**請逐一審查**（見講義第 2 段的安全習慣）。
 
-**本 repo 的成品**：`src/ShoppingDemo/`（任務與檔案對應見 `tasks.md`）
+**`demo-complete` 分支的成品**：`src/ShoppingDemo/`（任務與檔案對應見 `tasks.md`）
 
 **檢查後再往下（每一段都做）**
 
@@ -327,7 +329,7 @@ constitution（原則 VII）寫明：UI 必須用這套範本、不得另引其�
 | 角色 | 在哪裡 |
 |---|---|
 | 規則（MUST／MUST NOT） | `.specify/memory/constitution.md` 原則 VII；精簡版在 `.github/copilot-instructions.md` |
-| 規格落地 | `specs/001-shopping-site/plan.md` 的 UI Template 與 Constitution Check；`plan-template.md`、`tasks-template.md` 內有提示，新功能的 plan／tasks 會自動帶出 |
+| 規格落地 | `demo-complete` 分支 `specs/001-shopping-site/plan.md` 的 UI Template 與 Constitution Check；`plan-template.md`、`tasks-template.md` 內有提示，新功能的 plan／tasks 會自動帶出 |
 | 檔案 | `frontend-template/material-dashboard-pro/assets/`（css、js、fonts、img、scss）與 `pages/`（儀表板、商品、訂單、登入的參考頁） |
 | 讓網站讀得到 | `src/ShoppingDemo/Program.cs` 把 `assets/` 對應到 `/mdp/`；`_Layout.cshtml` 以 `~/mdp/css/material-dashboard.min.css`、`~/mdp/js/core/bootstrap.min.js` 引用 |
 
@@ -338,13 +340,14 @@ constitution（原則 VII）寫明：UI 必須用這套範本、不得另引其�
 3. 看 Copilot 自己讀 constitution → 改 `_Layout.cshtml` 引用 `/mdp/...` → 商品列表改用範本的 card／table class；`git diff` 確認沒有新增其他框架。
 4. 執行 `dotnet run`，瀏覽器看畫面改變；再問它「請加上 Tailwind」，觀察它因原則 VII 而拒絕或要求先修訂 constitution。
 
-> 現況：001 的既有畫面仍是預設 Bootstrap（plan.md 的 Complexity Tracking 已記錄這是暫時的不一致），遷移就是附錄 C 的練習。
+> 現況：`main`／`start` 的 `_Layout.cshtml` 只引用 `~/mdp/...` 的 CSS／JS，還沒有 sidenav、navbar 等版面，也沒有任何畫面；範本在你自己產生的功能裡套用。`demo-complete` 分支則已把前後台全部換成範本，可對照。
 
 ---
 
 ## 附錄 A　工作坊練習：功能 002「結帳檢查並扣減庫存」
 
 > 目標：自己從頭走完一次上面的步驟，對象是**已經存在的購物網站**（新功能，不是重做 001）。
+> **本附錄需要 001 已存在：請先 `git switch demo-complete`（`main`／`start` 沒有 001 的程式與規格）。**
 > 建議先 `git switch -c workshop/002-stock-check`。資料夾名稱由 Copilot 自動產生（例如 `specs/002-stock-check/`），以你的實際名稱為準。
 > 重點：**002 會改變 001 的行為**（001 規定庫存只顯示，庫存 0 仍可購買）——新規格必須明確寫出「取代哪一條舊規則」，這正是 `/speckit-analyze` 要幫你抓的東西。
 
@@ -368,19 +371,20 @@ constitution（原則 VII）寫明：UI 必須用這套範本、不得另引其�
 
 ## 附錄 C　示範：讓 coding agent 依 constitution 自動套用 UI 範本
 
-> 目標：體驗「規格寫了 UI 規則 → coding agent 自動照做」。建議先 `git switch -c workshop/mdp-ui`。時間約 10 分鐘（講師示範 3 分鐘，其餘當課後練習）。
+> 目標：體驗「規格寫了 UI 規則 → coding agent 自動照做」。
+> **在 `main`／`start` 分支做時，畫面是你自己用 Spec Kit 新產生的，步驟 1 的 `specs/001-shopping-site/plan.md` 請改成你自己的 `plan.md`；`demo-complete` 已完成遷移，只能對照。**建議先 `git switch -c workshop/mdp-ui`。時間約 10 分鐘（講師示範 3 分鐘，其餘當課後練習）。
 > 前置：repo 內已有 `frontend-template/material-dashboard-pro/`，且 `Program.cs` 已提供 `/mdp/` 路徑；constitution 原則 VII 已訂好。
 
 | 步驟 | 輸入（完整可複製） |
 |---|---|
 | 1 確認規則 | `請閱讀 #file:.specify/memory/constitution.md 原則 VII 與 #file:specs/001-shopping-site/plan.md 的 UI Template，用三句話說明前端 UI 在這個專案要遵守什麼規則。` |
 | 2 specify | `/speckit-specify 把前台與後台所有畫面的外觀統一成同一套設計：版面、導覽列、商品卡片、商品與訂單表格、表單、按鈕與提示訊息都要有一致的視覺風格；功能與資料不變。` |
-| 3 plan | `/speckit-plan 請遵守 constitution 的 UI 範本規則；列出每個畫面要重用範本的哪一張參考頁；完成後 plan.md 的 Complexity Tracking 要能移除「既有畫面仍用預設 Bootstrap」那一列。` |
+| 3 plan | `/speckit-plan 請遵守 constitution 的 UI 範本規則；列出每個畫面要重用範本的哪一張參考頁；沒有例外的話 plan.md 的 Complexity Tracking 寫「無」。` |
 | 4 tasks | `/speckit-tasks`（畫面任務要註明參考頁；最後一項要移除 `wwwroot/lib/bootstrap` 與 `_Layout` 對它的引用） |
 | 5 analyze | `/speckit-analyze 請特別檢查 plan 與 tasks 是否都遵守 constitution 原則 VII，且沒有引入其他 UI 框架。` |
 | 6 implement | `/speckit-implement 先完成 _Layout.cshtml 與商品列表頁，dotnet build 通過後停下來讓我檢查。` → `dotnet run` 看畫面 → `/speckit-implement 完成其餘任務。` |
 
-**檢查**：`git diff` 中 `_Layout.cshtml` 引用的是 `~/mdp/...`；`.csproj` 與 `wwwroot` 沒有新增 Tailwind、MUI 等；`dotnet build` 零錯誤零警告；`plan.md` 的 Complexity Tracking 已改為「無」。
+**檢查**：`git diff` 中 `_Layout.cshtml` 引用的是 `~/mdp/...`；`.csproj` 與 `wwwroot` 沒有新增 Tailwind、MUI 等；`dotnet build` 零錯誤零警告；`plan.md` 的 Complexity Tracking 為「無」（或只列有理由的例外）。
 
 **反向測試**：輸入「請在商品頁加上 Tailwind CSS 的卡片樣式」，Copilot 應該指出違反原則 VII，並建議改用範本的 class，或先用 `/speckit-constitution` 修訂原則。
 

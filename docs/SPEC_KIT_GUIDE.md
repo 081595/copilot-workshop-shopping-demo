@@ -2,6 +2,7 @@
 
 > 對應本 repo 已安裝的 [GitHub Spec Kit](https://github.com/github/spec-kit) **1.4.8**（`specify init --here --integration copilot`，2026-12-06）。
 > **這份是「沒想法時可以提供什麼資訊」的範本**：每個步驟都有可複製的提示詞，改成你的需求再貼進 Copilot Chat。
+> **分支說明**：`main`／`start` 是**乾淨的起始專案**（只有 Spec Kit 設定、UI 範本與文件，`src/` 是空的 MVC 骨架，沒有 `specs/`）；完成版的**參考實作**在 `demo-complete` 分支（含 `specs/001-shopping-site/` 與完整的 `src/ShoppingDemo/`，已套用 Material Dashboard PRO）。
 > 想知道 Copilot 會產生什麼、移到下一步前要檢查什麼，請改看 [speckit-walkthrough.md](speckit-walkthrough.md)；想看進度請執行 `python docs/speckit-progress.py`。
 
 ## 這份文件怎麼用
@@ -23,7 +24,7 @@
 
 因此「前端用 Material Dashboard Pro、後端用 ASP.NET Core MVC + MSSQL」這類話，請放在 **constitution / plan**，不要寫進 specify 的提示詞。
 
-**樣式套件路徑**：建前端時必須使用 `frontend-template/material-dashboard-pro/`（Material Dashboard Pro）。coding agent 只要在 constitution 或 plan 讀到這條，就應自動套用，**不得另外引入其他 UI 框架或樣式庫**。本 repo 已內建這個目錄（見其 `README.md`），網站以 `/mdp/` 路徑提供範本的 CSS／JS，`_Layout.cshtml` 以 `~/mdp/css/material-dashboard.min.css` 這類路徑引用；`.specify/memory/constitution.md` 的原則 VII 已寫成正式規則，你的 constitution 提示詞可以照這條改寫。
+**樣式套件路徑**：建前端時必須使用 `frontend-template/material-dashboard-pro/`（Material Dashboard Pro）。coding agent 只要在 constitution 或 plan 讀到這條，就應自動套用，**不得另外引入其他 UI 框架或樣式庫**。本 repo 已內建這個目錄（見其 `README.md`），網站以 `/mdp/` 路徑提供範本的 CSS／JS（`Program.cs` 已設定好），`_Layout.cshtml`（起始骨架已先引用 CSS／JS；`demo-complete` 有完整版面）以 `~/mdp/css/material-dashboard.min.css` 這類路徑引用；`.specify/memory/constitution.md` 的原則 VII 已寫成正式規則，你的 constitution 提示詞可以照這條改寫。
 
 ## 流程一覽
 
@@ -55,7 +56,7 @@ flowchart LR
     V -->|有追加任務| I
 ```
 
-`constitution` 通常整個專案只訂一次；之後每個新功能重複：specify → clarify → plan → tasks → analyze → implement → converge。本 repo 的完成品在 `specs/001-shopping-site/`。
+`constitution` 通常整個專案只訂一次；之後每個新功能重複：specify → clarify → plan → tasks → analyze → implement → converge。完成品在 `demo-complete` 分支的 `specs/001-shopping-site/`（`main`／`start` 沒有，請自己產生）。
 
 ---
 
@@ -224,7 +225,7 @@ python docs/speckit-progress.py
 - 後台用 MVC Area（`/Admin/Products`）
 - 商業規則放哪裡（`CartService`、`OrderService`）
 - 不做登入、不建立測試專案（若你的範圍如此）
-- 請遵守 constitution；若與舊原則衝突（例如舊文仍寫「預設 Bootstrap」），在 Constitution Check / Complexity Tracking 說明，或先回到步驟 1 修訂原則
+- 請遵守 constitution；若與舊原則衝突（例如舊文仍寫「預設 Bootstrap」，這個 repo 的 constitution 已改為原則 VII），在 Constitution Check / Complexity Tracking 說明，或先回到步驟 1 修訂原則
 
 ### 可複製修改的提示詞
 
