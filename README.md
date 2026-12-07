@@ -7,7 +7,7 @@
 > powershell -ExecutionPolicy Bypass -File docs\lab-env-prepare.ps1
 > ```
 >
-> 腳本會用 winget 安裝 Git、.NET 10 SDK、Node.js LTS、Python 3.13、PowerShell 7、uv、VS Code Insiders 與 GitHub Copilot CLI，並用 uv 安裝 Specify CLI（`specify-cli` 1.4.8）（已安裝的會略過；教室電腦已預裝 SQL Server，不需要 Docker）。完成後重新開啟終端機，執行 `specify version` 確認，再執行 `copilot` 並輸入 `/login` 登入 GitHub。
+> 此腳本與第一段 Python repo（copilot-workshop-command）相同，一次裝好整天課程所需環境。腳本會用 winget 安裝 Git、.NET 10 SDK、Node.js LTS、Python 3.13、PowerShell 7、uv、VS Code Insiders 與 GitHub Copilot CLI，並用 uv 安裝 Specify CLI（`specify-cli` 1.4.8）（已安裝的會略過；教室電腦已預裝 SQL Server，不需要 Docker）。完成後重新開啟終端機，執行 `specify version` 確認，再執行 `copilot` 並輸入 `/login` 登入 GitHub。
 >
 > 接著在 repo 根目錄執行一次 `specify init --here --force --integration copilot --script ps`（講師會先 Live Demo，之後換你自己做），做完用 `git checkout` 還原自訂檔，細節見下方「如何開始（學員）」第 2 步。
 
@@ -74,7 +74,7 @@ GitHub 位置：<https://github.com/jeff1121/copilot-workshop-shopping-demo>
 
 ## 需要安裝
 
-> Windows 學員請先以系統管理員身分在 repo 根目錄執行 `powershell -ExecutionPolicy Bypass -File docs\lab-env-prepare.ps1`（腳本：[`docs/lab-env-prepare.ps1`](docs/lab-env-prepare.ps1)），用 winget 一次安裝 Git、.NET 10 SDK、Node.js LTS、Python 3.13、PowerShell 7、VS Code Insiders 與 GitHub Copilot CLI（已安裝會略過）。
+> Windows 學員請先以系統管理員身分在 repo 根目錄執行 `powershell -ExecutionPolicy Bypass -File docs\lab-env-prepare.ps1`（腳本：[`docs/lab-env-prepare.ps1`](docs/lab-env-prepare.ps1)），用 winget 一次安裝 Git、.NET 10 SDK、Node.js LTS、Python 3.13、PowerShell 7、uv、VS Code Insiders 與 GitHub Copilot CLI，並用 uv 安裝 Specify CLI（`specify-cli` 1.4.8）（已安裝會略過）。
 
 **執行網站**
 

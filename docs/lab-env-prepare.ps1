@@ -1,7 +1,10 @@
 ﻿# lab-env-prepare.ps1
-# 用途：準備 GitHub Copilot 工作坊的 Lab 環境（僅適用 Windows 10／11）。
+# 用途：準備 GitHub Copilot 工作坊整天課程的 Lab 環境（僅適用 Windows 10／11）。
+# 第一段（Python 暖身，copilot-workshop-command）與第二段（購物網站 SDD，copilot-workshop-shopping-demo）
+# 使用同一支腳本，內容完全相同。
 # 會用 winget 安裝下列工具（已安裝的會略過）：
-#   Git（clone 用）、.NET 10 SDK、Node.js LTS、Python 3.13、PowerShell 7、uv、
+#   Git（clone 與 npx skills add 需要）、.NET 10 SDK、Node.js LTS（提供 npx）、
+#   Python 3.13（提供 Windows 的 py 啟動器）、PowerShell 7、uv、
 #   VS Code Insiders、GitHub Copilot CLI
 # 另外用 uv 安裝 Specify CLI（specify-cli 1.4.8，Spec Kit 的命令列工具，已安裝則略過）。
 # 不安裝 Docker：教室電腦有硬碟還原（重開機即還原），而 Docker 需要 Hyper-V／WSL 2、重開機與 BIOS 虛擬化設定，
@@ -16,7 +19,7 @@
 #   Git              https://git-scm.com/download/win
 #   .NET 10 SDK      https://dotnet.microsoft.com/download/dotnet/10.0（請選 SDK，不是 Runtime）
 #   Node.js LTS      https://nodejs.org/
-#   Python 3.13      https://www.python.org/downloads/windows/
+#   Python 3.13      https://www.python.org/downloads/windows/（安裝時請勾選 py 啟動器）
 #   uv               https://docs.astral.sh/uv/getting-started/installation/（或 winget install --id astral-sh.uv -e）
 #   Specify CLI      uv tool install specify-cli==1.4.8（需先裝好 uv；裝完重開終端機，用 specify version 確認）
 #   PowerShell 7     https://aka.ms/powershell-release?tag=stable
@@ -128,6 +131,7 @@ Install-SpecifyCli
 
 Write-Host ''
 Write-Host '全部完成！請重新開啟終端機，讓新的 PATH 生效。' -ForegroundColor Green
-Write-Host '再執行 `specify version` 確認 Specify CLI 可用（應顯示 1.4.8），`copilot` 啟動 Copilot CLI。' -ForegroundColor Green
-Write-Host '第一次啟動時，請在 Copilot CLI 裡輸入 /login，依畫面指示登入你的 GitHub 帳號。' -ForegroundColor Yellow
+Write-Host '第一段（Python 暖身）：在 copilot-workshop-command 執行 `py -m cart_demo`，應印出應付 908 元的收據。' -ForegroundColor Green
+Write-Host '第二段（購物網站）：執行 `specify version` 確認 Specify CLI 可用（應顯示 1.4.8）。' -ForegroundColor Green
+Write-Host '兩邊都請執行 `copilot` 啟動 Copilot CLI。第一次啟動時，請輸入 /login，依畫面指示登入你的 GitHub 帳號。' -ForegroundColor Yellow
 exit 0
