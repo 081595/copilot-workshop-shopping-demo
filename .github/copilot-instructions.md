@@ -21,13 +21,14 @@
 - 跨多個實體的商業規則（購物車、結帳）放在 `Services/`，Controller 保持精簡；View 不查資料庫
 - POST Action 一律 `[ValidateAntiForgeryToken]`、`[Bind]` 白名單，並檢查 `ModelState.IsValid`
 - 啟用 Nullable：可為空用 `?`；避免用 `!` 壓掉警告
-- 金額一律 `int`（新台幣整數元），顯示 `NT$ 1,290`（`ToString("N0")`）
+- 金額一律 `decimal`（新台幣，顯示到元），顯示 `NT$ 1,290`（`ToString("N0")`）；允許商品圖片（只存路徑）與測試專案（TDD、Playwright E2E、覆蓋率目標 100%）
 - 購物車項目操作必須限定在「目前 Session 的購物車」內
 
 ## 資料庫
 
+- 開發以本機 SQL Server 2019 以上為準（教室電腦已預裝）；Docker Compose 只作為自己電腦沒有 SQL Server 時的備案
 - 修改 Model 後用 `dotnet tool run dotnet-ef migrations add <名稱>`，再 `dotnet tool run dotnet-ef database update`；不要手動修改已產生的 Migration
-- 連線字串在 `appsettings.json`（僅範例佔位密碼）；真實密碼放 `.env`，不得提交
+- 連線字串在 `appsettings.json`（依教室電腦實際設定調整；repo 內僅範例佔位字串）。自己電腦改用 Docker 時，真實密碼放 `.env`，不得提交
 
 ## UI 與文字
 

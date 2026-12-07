@@ -1,5 +1,16 @@
 # 「小日子選物」購物網站：SDD 實作步驟（Spec Kit）
 
+> [!IMPORTANT]
+> **開始前先完成環境準備**
+> 1. 以「系統管理員」身分在 PowerShell 執行 `powershell -ExecutionPolicy Bypass -File docs\lab-env-prepare.ps1`（在 repo 根目錄），安裝 Git、.NET 10 SDK、Node.js LTS、Python 3.13、PowerShell 7、VS Code Insiders 與 GitHub Copilot CLI。
+> 2. 啟動 Copilot CLI（`copilot`），輸入 `/login` 登入 GitHub 帳號。
+> 3. 確認已安裝 **.NET 10 SDK**（`dotnet --version`），且 **SQL Server 服務已啟動**（教室電腦已預裝 SQL Server，不需要 Docker）。
+> 4. 確認已安裝 **Git for Windows（含 Git Bash）**（`git --version`；上面的腳本會安裝 `Git.Git`）。每個 `/speckit-*` 指令都會呼叫 `.specify/scripts/bash/*.sh`，沒有 Git Bash（或 WSL）就會失敗。
+> 5. 準備 Playwright（端對端測試用；腳本跑完後**重新開啟終端機**再執行）：
+>    - 安裝 playwright-cli 與它的 skill：`npm install -g @playwright/cli@latest`，再於 repo 根目錄執行 `playwright-cli install --skills=agents`（需要 Node.js 20 以上，腳本已安裝 Node.js LTS）。
+>    - .NET 版 Playwright 的瀏覽器：測試專案建好並 `dotnet build` 後，執行 `pwsh bin/Debug/net10.0/playwright.ps1 install`（需要 PowerShell 7，腳本已安裝 `Microsoft.PowerShell`）。
+>    - 要看到瀏覽器畫面：PowerShell 用 `$env:HEADED="1"; dotnet test`；bash 才是 `HEADED=1 dotnet test`。
+
 > 每一步先寫要在 VS Code Copilot Chat（Agent 模式）輸入的 `/指令`，下面接著貼入的描述。
 > 範圍對齊 `demo-complete`：商品瀏覽、購物車、結帳、訂單、後台商品管理。搜尋、庫存檢查、訂單狀態留給學員 Lab。
 > 開始前：`git switch start`。
@@ -81,7 +92,7 @@ Strong success criteria let you loop independently. Weak criteria ("make it work
 
 Create principles focused on code quality, testing standards, user experience consistency, and performance requirements
 
-use playwright-cli skill to test frontend with a visible browser (playwright-cli open <url> --headed); run .NET E2E tests with HEADED=1 dotnet test so the browser window is shown
+use playwright-cli skill to test frontend with a visible browser (playwright-cli open <url> --headed); run .NET E2E tests with the browser window shown: in PowerShell use $env:HEADED="1"; dotnet test (in bash use HEADED=1 dotnet test)
 
 use MVP，do not overdesign
 
@@ -123,7 +134,7 @@ use SubAgent to execute all test & if error just return important error message
 請依照 constitution 規劃技術實作：
 - 技術：ASP.NET Core MVC（.NET 10）+ Entity Framework Core + SQL Server，前端只使用 docs/frontend-template/material-dashboard-pro/ 的版型與元件，不得另外引入其他 UI 框架。
 - 架構：Controller 只負責接收請求與回傳畫面，商業規則放在 Services，資料存取透過 EF Core DbContext。
-- .NET 10 ASP.NET Core MVC 專案 src/ShoppingDemo，EF Core Code First 加 Migrations，資料庫用 SQL Server（開發環境使用 Docker 容器，連線字串放在 user-secrets）。
+- .NET 10 ASP.NET Core MVC 專案 src/ShoppingDemo，EF Core Code First 加 Migrations，資料庫用 SQL Server（開發環境使用本機已安裝的 SQL Server，教室電腦已預裝，不使用 Docker；連線字串放在 user-secrets）。
 - 資料表：Category、Product、Order、OrderItem。購物車不存資料庫，存在 Session。
 - Services：ProductService、CartService、OrderService，用 DI 注入 Controller。
 - 版面：_Layout 改用 Material Dashboard PRO（~/mdp），前台用卡片列表，後台用表格加表單元件。
@@ -152,7 +163,7 @@ use SubAgent to execute all test & if error just return important error message
 第 1 批：
 
 ```
-只做 Phase 1 基礎建設與 Phase 2 商品瀏覽的任務。完成後執行 dotnet build 與 dotnet ef database update，告訴我要打開哪個網址驗證，然後停下來等我確認。
+只做 Phase 1 基礎建設與 Phase 2 商品瀏覽的任務。完成後執行 dotnet build，再執行 dotnet tool restore 與 dotnet tool run dotnet-ef database update（dotnet-ef 是 local tool，不要用全域的 dotnet ef），告訴我要打開哪個網址驗證，然後停下來等我確認。
 ```
 
 第 2 批：
