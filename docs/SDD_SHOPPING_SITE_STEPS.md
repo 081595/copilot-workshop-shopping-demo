@@ -158,31 +158,15 @@ use SubAgent to execute all test & if error just return important error message
 請檢查 spec、plan、tasks 三份文件是否一致，列出遺漏的需求、互相矛盾的地方，以及沒有對應任務的驗收條件，並依嚴重程度排序。先不要修改任何檔案。
 ```
 
-## 7. `/speckit-implement`（分批執行，每批驗證並 commit 後再進下一批）
+## 7. `/speckit-implement`（Style Improvement with AutoPilot）
 
-第 1 批：
-
-```
-只做 Phase 1 基礎建設與 Phase 2 商品瀏覽的任務。完成後執行 dotnet build，再執行 dotnet tool restore 與 dotnet tool run dotnet-ef database update（dotnet-ef 是 local tool，不要用全域的 dotnet ef），告訴我要打開哪個網址驗證，然後停下來等我確認。
-```
-
-第 2 批：
+先在 Copilot Chat 下方把模式切換到 **AutoPilot**，再用 Style Improvement 的方式，讓 Copilot 依照 `tasks.md` 從第一個任務一路做到最後一個任務，中間不用分批、不用指定任務編號。
 
 ```
-只做 Phase 3 購物車的任務。完成後執行 dotnet build，列出手動驗證步驟，然後停下來。
+/speckit-implement 請用 Style Improvement 的方式，依照 tasks.md 從開頭一路做到結束，完成每個任務就打勾。過程中執行 dotnet build 確認可以編譯，並執行 dotnet tool restore 與 dotnet tool run dotnet-ef database update（dotnet-ef 是 local tool，不要用全域的 dotnet ef）。結帳時建立訂單和清空購物車必須在同一個交易內完成。全部完成後更新 quickstart.md，並列出我要打開哪個網址、手動驗證哪些步驟。
 ```
 
-第 3 批：
-
-```
-只做 Phase 4 結帳與訂單的任務。結帳時建立訂單和清空購物車必須在同一個交易內完成。完成後執行 dotnet build，列出手動驗證步驟，然後停下來。
-```
-
-第 4 批：
-
-```
-完成 Phase 5 後台商品管理與收尾任務，更新 quickstart.md。遇到規格不清楚的地方，先停下來問我，不要自己決定。
-```
+> 提醒：AutoPilot 會自動執行指令與修改檔案，建議先 `git commit` 目前進度，做完再用 `git diff` 檢查變更。
 
 ## 8. 驗收
 
