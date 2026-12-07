@@ -38,43 +38,97 @@ jobs:
           $env:PATH = "$($wg.DirectoryName);$env:PATH"
           winget --version
 
-      - name: 3. 執行完整腳本（-ExecutionPolicy Bypass；預期 Docker Desktop 在 Windows Server 失敗）
-        id: full
-        continue-on-error: true
-        shell: cmd
-        run: |
-          chcp 65001 >NUL
-          powershell -ExecutionPolicy Bypass -File docs\lab-env-prepare.ps1 > full.log 2>&1
-          set RC=%ERRORLEVEL%
-          type full.log
-          echo EXIT CODE: %RC%
-          exit /b %RC%
-
-      - name: 4. 略過 Docker 再跑一次（驗證 VS Code Insiders、Copilot CLI 與 /login 提示）
-        id: nodocker
+      - name: 3. 執行腳本（去掉 .NET 那行，因為 runner 已有 .NET；驗證 uv 與 specify-cli）
+        id: run1
         continue-on-error: true
         shell: powershell
         run: |
           $src = Get-Content docs\lab-env-prepare.ps1 -Raw -Encoding UTF8
-          $ci = ($src -split "`r?`n" | Where-Object { $_ -notmatch "^Install-WingetPackage 'Docker\.DockerDesktop'" }) -join "`r`n"
+          $ci = ($src -split "`r?`n" | Where-Object { $_ -notmatch "^Install-WingetPackage 'Microsoft\.DotNet\.SDK\.10'" }) -join "`r`n"
           [System.IO.File]::WriteAllText("$env:RUNNER_TEMP\ci-lab-env.ps1", $ci, (New-Object System.Text.UTF8Encoding($true)))
-          cmd /c "chcp 65001 >NUL & powershell -ExecutionPolicy Bypass -File $env:RUNNER_TEMP\ci-lab-env.ps1 > nodocker.log 2>&1"
+          cmd /c "chcp 65001 >NUL & powershell -ExecutionPolicy Bypass -File $env:RUNNER_TEMP\ci-lab-env.ps1 > run1.log 2>&1"
           $rc = $LASTEXITCODE
-          Get-Content nodocker.log -Encoding UTF8
+          Get-Content run1.log -Encoding UTF8
           Write-Host "EXIT CODE: $rc"
           exit $rc
 
-      - name: 5. 驗證結果摘要
+      - name: 4. 再跑一次（驗證 uv 與 specify 已安裝時會略過）
+        id: run2
+        continue-on-error: true
+        shell: powershell
+        run: |
+          # 模擬「重開終端機」：重新讀取機器與使用者 PATH
+          $env:Path = [Environment]::GetEnvironmentVariable('Path','Machine') + ';' + [Environment]::GetEnvironmentVariable('Path','User')
+          cmd /c "chcp 65001 >NUL & powershell -ExecutionPolicy Bypass -File $env:RUNNER_TEMP\ci-lab-env.ps1 > run2.log 2>&1"
+          $rc = $LASTEXITCODE
+          Get-Content run2.log -Encoding UTF8 | Select-String -Pattern 'uv|Specify|specify'
+          Write-Host "EXIT CODE: $rc"
+          exit $rc
+
+      - name: 5. 新終端機：specify version
+        id: ver
+        shell: powershell
+        run: |
+          $env:Path = [Environment]::GetEnvironmentVariable('Path','Machine') + ';' + [Environment]::GetEnvironmentVariable('Path','User')
+          Get-Command uv, specify | Format-Table Name, Source
+          uv --version
+          specify version
+
+      - name: 6. 在 repo 複本執行 specify init（文件寫的指令）
+        id: init
+        shell: powershell
+        run: |
+          $env:Path = [Environment]::GetEnvironmentVariable('Path','Machine') + ';' + [Environment]::GetEnvironmentVariable('Path','User')
+          $env:PYTHONIOENCODING = 'utf-8'
+          $work = Join-Path $env:RUNNER_TEMP 'repo-copy'
+          Copy-Item -Recurse -Force $PWD $work
+          Set-Location $work
+          git config --global --add safe.directory '*'
+          Write-Host "autocrlf = $(git config core.autocrlf)"
+          Write-Host '--- git status BEFORE init (應為乾淨) ---'
+          git status --short
+          Write-Host '--- constitution 版本行 BEFORE ---'
+          Select-String -Path .specify\memory\constitution.md -Pattern '\*\*Version\*\*|版本' | Select-Object -First 3
+          $before = (Get-FileHash .specify\memory\constitution.md).Hash
+          $beforeCI = (Get-FileHash .github\copilot-instructions.md).Hash
+          Write-Host '--- specify init ---'
+          $ErrorActionPreference = 'Continue'
+          specify init --here --force --integration copilot --script ps --ignore-agent-tools --non-interactive 2>&1 | Out-String -Width 200 | Write-Host
+          Write-Host "init exit code: $LASTEXITCODE"
+          Write-Host '--- git status AFTER init ---'
+          git status --short
+          Write-Host '--- constitution 是否被改 ---'
+          Write-Host ("constitution unchanged: " + ($before -eq (Get-FileHash .specify\memory\constitution.md).Hash))
+          Write-Host ("copilot-instructions unchanged: " + ($beforeCI -eq (Get-FileHash .github\copilot-instructions.md).Hash))
+          Select-String -Path .specify\memory\constitution.md -Pattern '1\.2\.1' | Select-Object -First 2
+          Write-Host '--- .specify\scripts\powershell ---'
+          Get-ChildItem .specify\scripts\powershell | Select-Object Name
+          Write-Host '--- skill 呼叫的腳本 ---'
+          Select-String -Path .github\skills\*\SKILL.md -Pattern 'specify/scripts' | ForEach-Object { "{0}: {1}" -f $_.Filename, $_.Line.Trim().Substring(0, [Math]::Min(120, $_.Line.Trim().Length)) }
+          Write-Host '--- init-options.json ---'
+          Get-Content .specify\init-options.json
+          Write-Host '--- 被 init 改到的自訂檔（templates）diff ---'
+          git diff --stat -- .specify/templates
+          Write-Host '--- 還原：git checkout -- .specify/memory/constitution.md .github/copilot-instructions.md .specify/templates ---'
+          git checkout -- .specify/memory/constitution.md .github/copilot-instructions.md .specify/templates
+          git status --short
+          Write-Host ("Principle VII still in plan-template? " + ((Get-Content .specify\templates\plan-template.md -Raw) -match 'Material Dashboard'))
+
+      - name: 7. 實際執行 ps1 腳本（Windows PowerShell 5.1 與 pwsh）
+        shell: powershell
+        run: |
+          Set-Location (Join-Path $env:RUNNER_TEMP 'repo-copy')
+          Write-Host '--- Windows PowerShell 5.1 ---'
+          powershell -ExecutionPolicy Bypass -File .specify\scripts\powershell\check-prerequisites.ps1 -PathsOnly -Json
+          Write-Host "exit: $LASTEXITCODE"
+          Write-Host '--- pwsh ---'
+          pwsh -NoProfile -File .specify\scripts\powershell\check-prerequisites.ps1 -PathsOnly -Json
+          Write-Host "exit: $LASTEXITCODE"
+          Write-Host '--- bash 版 skill 前的狀態：Git Bash 是否存在 ---'
+          Get-Command bash -ErrorAction SilentlyContinue | Format-Table Source
+
+      - name: 8. 摘要
         if: always()
         shell: powershell
         run: |
-          $log = Get-Content nodocker.log -Raw -Encoding UTF8 -ErrorAction SilentlyContinue
-          $full = Get-Content full.log -Raw -Encoding UTF8 -ErrorAction SilentlyContinue
-          Write-Host "--- full run outcome: ${{ steps.full.outcome }} ; no-docker run outcome: ${{ steps.nodocker.outcome }}"
-          Write-Host ("Bypass not blocked: " + -not ($full -match 'running scripts is disabled|UnauthorizedAccess'))
-          Write-Host ("/login reminder printed: " + ($log -match '/login'))
-          foreach ($c in 'git','dotnet','node','python','code-insiders','copilot') {
-            $p = Get-Command $c -ErrorAction SilentlyContinue
-            Write-Host ("{0,-14} {1}" -f $c, $(if ($p) { $p.Source } else { 'NOT ON PATH (new terminal may be needed)' }))
-          }
-          winget list --accept-source-agreements | Select-String 'Git.Git|DotNet.SDK.10|NodeJS|Python.Python.3.13|Docker|VisualStudioCode.Insiders|GitHub.Copilot'
+          Write-Host "run1=${{ steps.run1.outcome }} run2=${{ steps.run2.outcome }} ver=${{ steps.ver.outcome }} init=${{ steps.init.outcome }}"
