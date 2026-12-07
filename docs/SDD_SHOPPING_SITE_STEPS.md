@@ -1,5 +1,11 @@
 # 「小日子選物」購物網站：SDD 實作步驟（Spec Kit）
 
+> [!IMPORTANT]
+> **開始前先完成環境準備**
+> 1. 以「系統管理員」身分在 PowerShell 執行 `docs\lab-env-prepare.ps1`，安裝 VS Code Insiders 與 GitHub Copilot CLI。
+> 2. 啟動 Copilot CLI（`copilot`），輸入 `/login` 登入 GitHub 帳號。
+> 3. 確認已安裝 **.NET 10 SDK**（`dotnet --version`），且 **SQL Server 服務已啟動**。
+
 > 每一步先寫要在 VS Code Copilot Chat（Agent 模式）輸入的 `/指令`，下面接著貼入的描述。
 > 範圍對齊 `demo-complete`：商品瀏覽、購物車、結帳、訂單、後台商品管理。搜尋、庫存檢查、訂單狀態留給學員 Lab。
 > 開始前：`git switch start`。
