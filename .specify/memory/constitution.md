@@ -43,7 +43,7 @@
 
 - 示範專案刻意不做：登入／會員、金流、物流、後台權限。需要時 MUST 先以規格提出，再決定是否納入。
 - 商品圖片允許，但只存圖片路徑字串，使用 UI 範本內建的示範圖，不做上傳功能。
-- 允許建立測試專案：採測試驅動開發（TDD），端對端測試使用 Playwright，測試覆蓋率目標 100%。
+- 允許建立測試專案：核心 Services 要有單元測試，另以 Playwright 撰寫一條端對端主流程測試；覆蓋率 100% 與 TDD 為課後挑戰，課堂不強制。
 - 前端樣式一律依原則 VII 使用 UI 範本，MUST NOT 引入額外前端框架；NuGet 套件版本固定（EF Core 10.0.15），新增套件前先說明理由。
 - 一次只做一個任務；每個任務完成後 MUST 能 `dotnet build` 通過。
 
@@ -90,7 +90,9 @@
 本 Constitution 優先於其他開發慣例；`.github/copilot-instructions.md` 是它的精簡版（讓 Copilot 每次對話自動遵守），兩者不得衝突，以本文件為準。
 修訂 MUST 以 `/speckit-constitution` 進行，說明修改理由並調整版本號：新增或移除原則為 MINOR，措辭澄清為 PATCH，原則的根本改變為 MAJOR。
 
-**Version**: 1.2.1 | **Ratified**: 2026-12-06 | **Last Amended**: 2026-12-07
+**Version**: 1.2.2 | **Ratified**: 2026-12-06 | **Last Amended**: 2026-12-08
+
+**1.2.2（2026-12-08）**：原則 V 測試要求措辭調整（PATCH）——課堂只要求核心 Services 單元測試加一條 Playwright 主流程；覆蓋率 100% 與 TDD 改為課後挑戰，與 `docs/SDD_SHOPPING_SITE_STEPS.md` 一致。已同步 `.github/copilot-instructions.md`。
 
 **1.2.1（2026-12-07）**：開發基準改為本機 SQL Server 2019 以上（教室電腦預裝）；Docker Compose 只作為自己電腦的備案（PATCH）。已同步 `.github/copilot-instructions.md`。
 

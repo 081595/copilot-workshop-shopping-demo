@@ -139,10 +139,9 @@ use SubAgent to execute all test & if error just return important error message
 - Services：ProductService、CartService、OrderService，用 DI 注入 Controller。
 - 版面：_Layout 改用 Material Dashboard PRO（~/mdp），前台用卡片列表，後台用表格加表單元件。
 - 種子資料：3 個分類、每類 4 件商品。
-- 端對端測試：必須撰寫端對端（end-to-end）測試，涵蓋從瀏覽商品、加入購物車到完成結帳的完整顧客流程。
-- 端對端測試工具：端對端測試必須使用 Playwright 撰寫與執行。
-- 測試覆蓋率：測試覆蓋率必須達到 100%。
-- 測試開發模式：必須採用測試驅動開發（TDD），新功能先寫測試、測試失敗後再寫實作，禁止先寫實作再補測試。
+- 單元測試：核心 Services（ProductService、CartService、OrderService）要有單元測試，涵蓋主要情境與錯誤情境。
+- 端對端測試：用 Playwright 寫一條主流程測試，涵蓋從瀏覽商品、加入購物車到完成結帳。
+- 課後挑戰（課堂不要求）：測試覆蓋率 100%、全程採用測試驅動開發（TDD）。
 - 請產出 research.md、data-model.md、quickstart.md，quickstart 要寫清楚怎麼啟動資料庫、執行 migration、跑起網站。
 ```
 

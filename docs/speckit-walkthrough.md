@@ -112,7 +112,7 @@ git checkout -- .specify/memory/constitution.md .github/copilot-instructions.md 
 
 **Copilot 會產生**：`.specify/memory/constitution.md`——把範本的 `[PRINCIPLE_1_NAME]` 等佔位換成具體原則，加上「技術限制」「開發流程」「Governance」與版本號。
 
-**`demo-complete` 分支的成品**：[`.specify/memory/constitution.md`](../.specify/memory/constitution.md)（7 條原則，Version 1.2.1；原則 VII 是 UI 範本規則，見下方「UI 範本在流程中的角色」與附錄 C）
+**`demo-complete` 分支的成品**：[`.specify/memory/constitution.md`](../.specify/memory/constitution.md)（7 條原則，Version 1.2.2；原則 VII 是 UI 範本規則，見下方「UI 範本在流程中的角色」與附錄 C）
 
 **檢查後再往下**
 

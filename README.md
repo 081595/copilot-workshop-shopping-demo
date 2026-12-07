@@ -180,7 +180,7 @@ git status
 
 **實測結果（Windows，Spec Kit 1.4.8，2026-12-07，GitHub Actions `windows-2022`）：**
 
-- **不會被覆蓋**：`.specify/memory/constitution.md`（版本仍是 1.2.1，畫面會顯示 `Constitution setup (existing file preserved)`）、`.github/copilot-instructions.md`、`specs/`、`src/`。
+- **不會被覆蓋**：`.specify/memory/constitution.md`（版本仍是 1.2.2，畫面會顯示 `Constitution setup (existing file preserved)`）、`.github/copilot-instructions.md`、`specs/`、`src/`。
 - **會被覆蓋，需要還原**：`.specify/templates/`。init 會用預設範本蓋掉我們在 `plan-template.md`、`tasks-template.md` 加的 UI 範本（原則 VII）提示；所以第 4 步要 `git checkout` 還原。（即使沒還原，constitution 本身的原則 VII 仍然有效，只是範本少了提醒。）
 - **會被改，需要保留**：`.github/skills/speckit-*/SKILL.md`（改成呼叫 `.specify/scripts/powershell/*.ps1`）、`.specify/init-options.json` 與 `integration.json`（`script` 改成 `ps`）、`.specify/integrations/*.manifest.json`，以及新增的 `.specify/scripts/powershell/`。這些就是換成 PowerShell 版的結果，請留著。
 - 在 Windows 上可能還會看到 `.specify/.gitignore` 顯示為已修改，只是換行字元（LF／CRLF）不同，可以忽略。
@@ -217,5 +217,5 @@ py docs/speckit-progress.py          # Windows（Python 啟動器）
 ## 備註
 
 - **UI 圖示**：請用 Material Symbols Rounded（Google Fonts，需要網路）。本份範本的 Nucleo 字型檔（`docs/frontend-template/material-dashboard-pro/assets/fonts/nucleo*`）已損壞，不要引用。詳見 constitution 原則 VII。
-- 依 constitution 1.2.0，允許建立測試專案：採測試驅動開發（TDD），端對端測試使用 Playwright，覆蓋率目標 100%（`main`／`start` 起始專案尚未包含測試，會在 SDD 流程中建立）。示範專案仍不做登入與權限。
+- 依 constitution 1.2.2，允許建立測試專案：核心 Services 寫單元測試，另用 Playwright 寫一條端對端主流程；覆蓋率 100% 與 TDD 為課後挑戰（`main`／`start` 起始專案尚未包含測試，會在 SDD 流程中建立）。示範專案仍不做登入與權限。
 - 完成版（`demo-complete`）的製作者以 SQLite 的拋棄式副本跑過主要頁面流程，但**尚未實際連接 SQL Server 執行**；請在上課前用上面的步驟完整跑一次。
