@@ -170,5 +170,5 @@ py docs/speckit-progress.py          # Windows（Python 啟動器）
 ## 備註
 
 - **UI 圖示**：請用 Material Symbols Rounded（Google Fonts，需要網路）。本份範本的 Nucleo 字型檔（`docs/frontend-template/material-dashboard-pro/assets/fonts/nucleo*`）已損壞，不要引用。詳見 constitution 原則 VII。
-- `main`／`start` 沒有單元測試專案，也沒有登入與權限（示範用途）。
+- 依 constitution 1.2.0，允許建立測試專案：採測試驅動開發（TDD），端對端測試使用 Playwright，覆蓋率目標 100%（`main`／`start` 起始專案尚未包含測試，會在 SDD 流程中建立）。示範專案仍不做登入與權限。
 - 完成版（`demo-complete`）的製作者以 SQLite 的拋棄式副本跑過主要頁面流程，但**尚未實際連接 SQL Server 執行**；請在上課前用上面的步驟完整跑一次。
