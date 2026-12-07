@@ -1,0 +1,80 @@
+name: lab-env-prepare 測試（Windows）
+
+on:
+  push:
+    branches: [test/lab-env-ci]
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: windows-2022
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 1. BOM 與中文解析檢查（Windows PowerShell 5.1）
+        shell: powershell
+        run: |
+          $bytes = [System.IO.File]::ReadAllBytes("docs\lab-env-prepare.ps1")
+          $bom = ($bytes[0] -eq 0xEF -and $bytes[1] -eq 0xBB -and $bytes[2] -eq 0xBF)
+          Write-Host "PSVersion: $($PSVersionTable.PSVersion)"
+          Write-Host "BOM present: $bom"
+          $tokens = $null; $errors = $null
+          $ast = [System.Management.Automation.Language.Parser]::ParseFile((Resolve-Path "docs\lab-env-prepare.ps1"), [ref]$tokens, [ref]$errors)
+          Write-Host "Parse errors: $($errors.Count)"
+          $hasChinese = $ast.Extent.Text.Contains([string][char]0x5168 + [char]0x90E8 + [char]0x5B8C + [char]0x6210)
+          Write-Host "Chinese text intact (全部完成 found after PS 5.1 parse): $hasChinese"
+          if (-not $bom -or $errors.Count -gt 0 -or -not $hasChinese) { exit 1 }
+
+      - name: 2. 安裝 winget（Actions 映像預設沒有）
+        shell: powershell
+        run: |
+          [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+          Install-PackageProvider -Name NuGet -Force | Out-Null
+          Install-Module -Name Microsoft.WinGet.Client -Force -Repository PSGallery -Scope AllUsers | Out-Null
+          Repair-WinGetPackageManager -AllUsers -Latest
+          $wg = Get-ChildItem "$env:ProgramFiles\WindowsApps" -Recurse -Filter winget.exe -ErrorAction SilentlyContinue | Select-Object -First 1
+          if ($wg) { Add-Content $env:GITHUB_PATH $wg.DirectoryName; Write-Host "winget at $($wg.FullName)" }
+          $env:PATH = "$($wg.DirectoryName);$env:PATH"
+          winget --version
+
+      - name: 3. 執行完整腳本（-ExecutionPolicy Bypass；預期 Docker Desktop 在 Windows Server 失敗）
+        id: full
+        continue-on-error: true
+        shell: cmd
+        run: |
+          chcp 65001 >NUL
+          powershell -ExecutionPolicy Bypass -File docs\lab-env-prepare.ps1 > full.log 2>&1
+          set RC=%ERRORLEVEL%
+          type full.log
+          echo EXIT CODE: %RC%
+          exit /b %RC%
+
+      - name: 4. 略過 Docker 再跑一次（驗證 VS Code Insiders、Copilot CLI 與 /login 提示）
+        id: nodocker
+        continue-on-error: true
+        shell: powershell
+        run: |
+          $src = Get-Content docs\lab-env-prepare.ps1 -Raw -Encoding UTF8
+          $ci = ($src -split "`r?`n" | Where-Object { $_ -notmatch "^Install-WingetPackage 'Docker\.DockerDesktop'" }) -join "`r`n"
+          [System.IO.File]::WriteAllText("$env:RUNNER_TEMP\ci-lab-env.ps1", $ci, (New-Object System.Text.UTF8Encoding($true)))
+          cmd /c "chcp 65001 >NUL & powershell -ExecutionPolicy Bypass -File $env:RUNNER_TEMP\ci-lab-env.ps1 > nodocker.log 2>&1"
+          $rc = $LASTEXITCODE
+          Get-Content nodocker.log -Encoding UTF8
+          Write-Host "EXIT CODE: $rc"
+          exit $rc
+
+      - name: 5. 驗證結果摘要
+        if: always()
+        shell: powershell
+        run: |
+          $log = Get-Content nodocker.log -Raw -Encoding UTF8 -ErrorAction SilentlyContinue
+          $full = Get-Content full.log -Raw -Encoding UTF8 -ErrorAction SilentlyContinue
+          Write-Host "--- full run outcome: ${{ steps.full.outcome }} ; no-docker run outcome: ${{ steps.nodocker.outcome }}"
+          Write-Host ("Bypass not blocked: " + -not ($full -match 'running scripts is disabled|UnauthorizedAccess'))
+          Write-Host ("/login reminder printed: " + ($log -match '/login'))
+          foreach ($c in 'git','dotnet','node','python','code-insiders','copilot') {
+            $p = Get-Command $c -ErrorAction SilentlyContinue
+            Write-Host ("{0,-14} {1}" -f $c, $(if ($p) { $p.Source } else { 'NOT ON PATH (new terminal may be needed)' }))
+          }
+          winget list --accept-source-agreements | Select-String 'Git.Git|DotNet.SDK.10|NodeJS|Python.Python.3.13|Docker|VisualStudioCode.Insiders|GitHub.Copilot'
