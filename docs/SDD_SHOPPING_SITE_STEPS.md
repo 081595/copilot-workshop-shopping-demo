@@ -159,7 +159,7 @@ use SubAgent to execute all test & if error just return important error message
 第 1 批：
 
 ```
-只做 Phase 1 基礎建設與 Phase 2 商品瀏覽的任務。完成後執行 dotnet build 與 dotnet ef database update，告訴我要打開哪個網址驗證，然後停下來等我確認。
+只做 Phase 1 基礎建設與 Phase 2 商品瀏覽的任務。完成後執行 dotnet build，再執行 dotnet tool restore 與 dotnet tool run dotnet-ef database update（dotnet-ef 是 local tool，不要用全域的 dotnet ef），告訴我要打開哪個網址驗證，然後停下來等我確認。
 ```
 
 第 2 批：
