@@ -32,7 +32,12 @@ git clone https://github.com/jeff1121/copilot-workshop-shopping-demo.git
 cd copilot-workshop-shopping-demo
 ```
 
-這個 repo 是 **private**，需要先被邀請為 collaborator 才能 clone。
+這個 repo 是 **private**，需要先被邀請為 collaborator 才能 clone：
+
+1. 課前把你的 GitHub 帳號告訴講師，講師會把你加成 collaborator。
+2. 到 Email 或 <https://github.com/notifications> 按 **Accept invitation** 接受邀請。
+3. 第一次 `git clone` 時，Windows 的 Git 會跳出 **Git Credential Manager** 視窗，選 **Sign in with your browser**，用同一個 GitHub 帳號登入並授權，之後就會記住。
+4. 出現 `Repository not found` 或 `403`：代表還沒接受邀請，或登入的是別的帳號。到「認證管理員 → Windows 認證」刪除 `git:https://github.com` 後再 clone 一次。
 
 GitHub 位置：<https://github.com/jeff1121/copilot-workshop-shopping-demo>
 
