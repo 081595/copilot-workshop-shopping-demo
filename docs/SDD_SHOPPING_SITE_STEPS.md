@@ -170,4 +170,8 @@ use SubAgent to execute all test & if error just return important error message
 
 ## 8. 驗收
 
-`dotnet run` 後依序走一遍：逛商品 → 加入購物車 → 改數量 → 結帳 → 看訂單 → 到後台新增商品。最後切到 `demo-complete` 分支比對畫面與規格。
+`dotnet run` 後依序走一遍：逛商品 → 加入購物車 → 改數量 → 結帳 → 看訂單 → 到後台新增商品。
+
+做完後，自己切換 `start`（你的成品）與 `demo-complete`（講師完成版）兩個分支，各自把程式跑起來（`dotnet run`），用瀏覽器目視比較兩邊的畫面與功能即可。
+
+> 註：`demo-complete` 分支的 UI 範本放在根目錄的 `frontend-template/`，`start` 分支則在 `docs/frontend-template/`，兩邊路徑不同屬正常，不需要搬移。
