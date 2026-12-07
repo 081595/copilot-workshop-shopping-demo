@@ -16,7 +16,7 @@
     Program.cs 會在發佈後從這個目錄提供 /mdp/。
   -->
   <ItemGroup>
-    <Content Include="..\..\frontend-template\material-dashboard-pro\assets\**\*"
+    <Content Include="..\..\docs\frontend-template\material-dashboard-pro\assets\**\*"
              Link="mdp-assets\%(RecursiveDir)%(Filename)%(Extension)"
              CopyToPublishDirectory="PreserveNewest"
              CopyToOutputDirectory="Never" />

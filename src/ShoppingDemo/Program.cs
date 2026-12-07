@@ -24,7 +24,7 @@ app.UseAuthorization();
 app.MapStaticAssets();
 
 // UI 範本：把範本 assets 對應成 /mdp/...（CSS、JS、字型、圖片）。
-// 開發時往上找 frontend-template/；dotnet publish 後改讀發佈目錄的 mdp-assets/（見 csproj）。
+// 開發時往上找 docs/frontend-template/；dotnet publish 後改讀發佈目錄的 mdp-assets/（見 csproj）。
 // 規則見 .specify/memory/constitution.md 原則 VII；Razor 中以 ~/mdp/css/material-dashboard.min.css 這類路徑引用。
 var mdpAssets = ResolveMdpAssets(app.Environment);
 if (mdpAssets is not null)
@@ -56,7 +56,7 @@ static string? ResolveMdpAssets(IWebHostEnvironment env)
     }
 
     return FindUp(env.ContentRootPath,
-        Path.Combine("frontend-template", "material-dashboard-pro", "assets"));
+        Path.Combine("docs", "frontend-template", "material-dashboard-pro", "assets"));
 }
 
 static string? FindUp(string startDir, string relativePath)

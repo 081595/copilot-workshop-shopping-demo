@@ -32,7 +32,7 @@
 ## UI 與文字
 
 - 介面文字、驗證訊息、文件使用繁體中文（台灣用語）；欄位名稱用 `[Display(Name = "...")]`
-- **前端 UI MUST 使用 Material Dashboard PRO 範本**（`frontend-template/material-dashboard-pro/`；原則 VII）：先看 `pages/` 的參考頁，重用其 HTML 結構、元件與 CSS class
+- **前端 UI MUST 使用 Material Dashboard PRO 範本**（`docs/frontend-template/material-dashboard-pro/`；原則 VII）：先看 `pages/` 的參考頁，重用其 HTML 結構、元件與 CSS class
 - 在 `_Layout.cshtml` 以 `~/mdp/css/material-dashboard.min.css`、`~/mdp/js/core/bootstrap.min.js` 這類路徑引用（`Program.cs` 已把範本 assets 對應到 `/mdp/`；`dotnet publish` 會帶上 `mdp-assets/`）；不要複製進 `wwwroot`、不要修改範本檔
 - **圖示使用 Material Symbols Rounded**（與範本參考頁相同，需載入 Google Fonts）。本份範本的 Nucleo 字型檔（`assets/fonts/nucleo*`）已損壞，不要引用 `nucleo-icons.css`、`nucleo-svg.css` 或這些字型檔
 - **不得新增任何其他 UI 框架或樣式庫**（Tailwind、MUI、其他 Bootstrap 佈景、其他圖示庫等）；補充樣式只寫在 `wwwroot/css/site.css`

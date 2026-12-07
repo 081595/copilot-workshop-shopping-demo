@@ -12,7 +12,7 @@ ASP.NET Core MVC + SQL Server 的購物網站範例，用來示範 **GitHub Spec
 | **`demo-complete`** | **完成版的參考實作**（課堂示範、做不出來時對照） | 完整的購物網站（`specs/001-shopping-site/` 規格 + `src/ShoppingDemo/` 實作），前後台都已套用 Material Dashboard PRO |
 
 > 想看完成版：`git switch demo-complete`（或在 GitHub 切到該分支）。`main` 與 `start` 內容相同。
-> 前端 UI 一律使用 Material Dashboard PRO（`frontend-template/`，constitution 原則 VII 規定，且不得另引其他 UI 框架）。
+> 前端 UI 一律使用 Material Dashboard PRO（`docs/frontend-template/`，constitution 原則 VII 規定，且不得另引其他 UI 框架）。
 
 ## 取得專案
 
@@ -37,7 +37,7 @@ GitHub 位置：<https://github.com/jeff1121/copilot-workshop-shopping-demo>
 ├── .config/dotnet-tools.json         # dotnet-ef 10.0.15（local tool，實作資料庫時使用）
 ├── .env.example                      # SQL Server 密碼範例（複製成 .env）
 ├── docker-compose.yml                # SQL Server 2022（實作到資料庫時才需要）
-├── frontend-template/
+├── docs/frontend-template/
 │   └── material-dashboard-pro/       # UI 範本（Material Dashboard PRO v3.1.0）：assets/ 與參考頁 pages/；網站以 /mdp/ 提供
 ├── .github/
 │   ├── copilot-instructions.md       # Copilot 每次對話自動載入的精簡規範（與 constitution 一致）
@@ -99,7 +99,7 @@ dotnet run --launch-profile http     # 前台：/、/Products、/Cart、/Orders�
 
 檔案中的 SA 密碼只是**範例佔位字串**，請改成你自己的；`.env` 已被 `.gitignore` 排除，請勿提交。
 
-**部署**：`dotnet publish` 會把範本 `assets/` 一併複製到發佈目錄的 `mdp-assets/`；`Program.cs` 會先找這個目錄，找不到再往上找原始碼樹的 `frontend-template/`。不必再手動複製，發佈後一樣用 `/mdp/...` 引用。
+**部署**：`dotnet publish` 會把範本 `assets/` 一併複製到發佈目錄的 `mdp-assets/`；`Program.cs` 會先找這個目錄，找不到再往上找原始碼樹的 `docs/frontend-template/`。不必再手動複製，發佈後一樣用 `/mdp/...` 引用。
 
 ## 如何開始（學員）
 
@@ -167,6 +167,6 @@ py docs/speckit-progress.py          # Windows（Python 啟動器）
 
 ## 備註
 
-- **UI 圖示**：請用 Material Symbols Rounded（Google Fonts，需要網路）。本份範本的 Nucleo 字型檔（`frontend-template/material-dashboard-pro/assets/fonts/nucleo*`）已損壞，不要引用。詳見 constitution 原則 VII。
+- **UI 圖示**：請用 Material Symbols Rounded（Google Fonts，需要網路）。本份範本的 Nucleo 字型檔（`docs/frontend-template/material-dashboard-pro/assets/fonts/nucleo*`）已損壞，不要引用。詳見 constitution 原則 VII。
 - `main`／`start` 沒有單元測試專案，也沒有登入與權限（示範用途）。
 - 完成版（`demo-complete`）的製作者以 SQLite 的拋棄式副本跑過主要頁面流程，但**尚未實際連接 SQL Server 執行**；請在上課前用上面的步驟完整跑一次。

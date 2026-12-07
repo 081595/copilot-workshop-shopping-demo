@@ -22,7 +22,7 @@
 
 **Primary Dependencies**: [e.g., FastAPI, UIKit, LLVM or NEEDS CLARIFICATION]
 
-**UI Template**: [if the project has a frontend: Material Dashboard PRO in `frontend-template/material-dashboard-pro/` — MUST be used, reuse its components/classes; MUST NOT add any other UI framework or style library (constitution Principle VII). Otherwise N/A]
+**UI Template**: [if the project has a frontend: Material Dashboard PRO in `docs/frontend-template/material-dashboard-pro/` — MUST be used, reuse its components/classes; MUST NOT add any other UI framework or style library (constitution Principle VII). Otherwise N/A]
 
 **Storage**: [if applicable, e.g., PostgreSQL, CoreData, files or N/A]
 
