@@ -33,7 +33,7 @@
 ### IV. 資料正確與可追溯
 
 - 資料庫結構的變更 MUST 透過 EF Core Migration（`dotnet tool run dotnet-ef migrations add <名稱>`），MUST NOT 手動修改已產生的 Migration。
-- 金額一律使用 `int`（新台幣整數元），顯示格式為 `NT$ 1,290`（`ToString("N0")`）。
+- 金額一律使用 `decimal`（新台幣，顯示到元），顯示格式為 `NT$ 1,290`（`ToString("N0")`）；不得使用 `float`／`double`。
 - 訂單 MUST 保存下單當下的商品名稱與單價（快照），商品之後被修改或刪除，歷史訂單仍須正確。
 - 「建立訂單、複製快照、清除購物車」MUST 在同一個交易（單次 `SaveChanges`）內完成。
 
@@ -41,7 +41,9 @@
 
 ### V. 簡單優先（Simplicity）
 
-- 示範專案刻意不做：登入／會員、金流、物流、後台權限、商品圖片、測試專案。需要時 MUST 先以規格提出，再決定是否納入。
+- 示範專案刻意不做：登入／會員、金流、物流、後台權限。需要時 MUST 先以規格提出，再決定是否納入。
+- 商品圖片允許，但只存圖片路徑字串，使用 UI 範本內建的示範圖，不做上傳功能。
+- 允許建立測試專案：採測試驅動開發（TDD），端對端測試使用 Playwright，測試覆蓋率目標 100%。
 - 前端樣式一律依原則 VII 使用 UI 範本，MUST NOT 引入額外前端框架；NuGet 套件版本固定（EF Core 10.0.15），新增套件前先說明理由。
 - 一次只做一個任務；每個任務完成後 MUST 能 `dotnet build` 通過。
 
@@ -88,6 +90,8 @@
 本 Constitution 優先於其他開發慣例；`.github/copilot-instructions.md` 是它的精簡版（讓 Copilot 每次對話自動遵守），兩者不得衝突，以本文件為準。
 修訂 MUST 以 `/speckit-constitution` 進行，說明修改理由並調整版本號：新增或移除原則為 MINOR，措辭澄清為 PATCH，原則的根本改變為 MAJOR。
 
-**Version**: 1.1.1 | **Ratified**: 2026-12-06 | **Last Amended**: 2026-12-06
+**Version**: 1.2.0 | **Ratified**: 2026-12-06 | **Last Amended**: 2026-12-07
+
+**1.2.0（2026-12-07）**：放寬原則 IV、V（MINOR），與 `docs/SDD_SHOPPING_SITE_STEPS.md` 一致——金額改用 `decimal`；允許商品圖片（僅存路徑）；允許測試專案（TDD、Playwright 端對端測試、覆蓋率目標 100%）。已同步 `.github/copilot-instructions.md`。
 
 **1.1.1（2026-12-06）**：原則 VII 措辭澄清（PATCH）——圖示改為 Material Symbols Rounded；註明本份範本的 Nucleo 字型檔已損壞、不得引用；並說明 `dotnet publish` 會把 assets 複製到 `mdp-assets/`。已與 `.github/copilot-instructions.md`、`docs/frontend-template/material-dashboard-pro/README.md` 同步。
