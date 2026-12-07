@@ -1,5 +1,14 @@
 # 購物網站示範（GitHub Copilot 工作坊：Spec Kit 起始專案）
 
+> [!IMPORTANT]
+> **開始之前，請先執行環境準備腳本**：以「系統管理員」身分開啟 PowerShell，在 repo 根目錄執行：
+>
+> ```powershell
+> powershell -ExecutionPolicy Bypass -File docs\lab-env-prepare.ps1
+> ```
+>
+> 腳本會用 winget 安裝 Git、.NET 10 SDK、Node.js LTS、Python 3.13、VS Code Insiders 與 GitHub Copilot CLI（已安裝的會略過；教室電腦已預裝 SQL Server，不需要 Docker）。完成後重新開啟終端機，執行 `copilot` 並輸入 `/login` 登入 GitHub。
+
 ASP.NET Core MVC + SQL Server 的購物網站範例，用來示範 **GitHub Spec Kit 的規格驅動開發（Spec-Driven Development, SDD）**：
 用一連串指令（`/speckit-constitution` → `/speckit-specify` → … → `/speckit-implement`）讓 Copilot 一步步產生原則、規格、計畫與任務，再依任務實作。
 每一步都會在 repo 裡多出看得見的檔案，所以隨時知道自己做到哪裡。
