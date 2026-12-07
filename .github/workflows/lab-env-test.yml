@@ -85,10 +85,10 @@ jobs:
           Set-Location $work
           git config --global --add safe.directory '*'
           Write-Host "autocrlf = $(git config core.autocrlf)"
-          Write-Host '--- git status BEFORE init (應為乾淨) ---'
+          Write-Host '--- git status BEFORE init (should be clean) ---'
           git status --short
-          Write-Host '--- constitution 版本行 BEFORE ---'
-          Select-String -Path .specify\memory\constitution.md -Pattern '\*\*Version\*\*|版本' | Select-Object -First 3
+          Write-Host '--- constitution version line BEFORE ---'
+          Select-String -Path .specify\memory\constitution.md -Pattern 'Version' | Select-Object -First 3
           $before = (Get-FileHash .specify\memory\constitution.md).Hash
           $beforeCI = (Get-FileHash .github\copilot-instructions.md).Hash
           Write-Host '--- specify init ---'
@@ -97,19 +97,19 @@ jobs:
           Write-Host "init exit code: $LASTEXITCODE"
           Write-Host '--- git status AFTER init ---'
           git status --short
-          Write-Host '--- constitution 是否被改 ---'
+          Write-Host '--- constitution changed? ---'
           Write-Host ("constitution unchanged: " + ($before -eq (Get-FileHash .specify\memory\constitution.md).Hash))
           Write-Host ("copilot-instructions unchanged: " + ($beforeCI -eq (Get-FileHash .github\copilot-instructions.md).Hash))
           Select-String -Path .specify\memory\constitution.md -Pattern '1\.2\.1' | Select-Object -First 2
           Write-Host '--- .specify\scripts\powershell ---'
           Get-ChildItem .specify\scripts\powershell | Select-Object Name
-          Write-Host '--- skill 呼叫的腳本 ---'
+          Write-Host '--- scripts called by skills ---'
           Select-String -Path .github\skills\*\SKILL.md -Pattern 'specify/scripts' | ForEach-Object { "{0}: {1}" -f $_.Filename, $_.Line.Trim().Substring(0, [Math]::Min(120, $_.Line.Trim().Length)) }
           Write-Host '--- init-options.json ---'
           Get-Content .specify\init-options.json
-          Write-Host '--- 被 init 改到的自訂檔（templates）diff ---'
+          Write-Host '--- templates diff ---'
           git diff --stat -- .specify/templates
-          Write-Host '--- 還原：git checkout -- .specify/memory/constitution.md .github/copilot-instructions.md .specify/templates ---'
+          Write-Host '--- restore step ---'
           git checkout -- .specify/memory/constitution.md .github/copilot-instructions.md .specify/templates
           git status --short
           Write-Host ("Principle VII still in plan-template? " + ((Get-Content .specify\templates\plan-template.md -Raw) -match 'Material Dashboard'))
@@ -124,7 +124,7 @@ jobs:
           Write-Host '--- pwsh ---'
           pwsh -NoProfile -File .specify\scripts\powershell\check-prerequisites.ps1 -PathsOnly -Json
           Write-Host "exit: $LASTEXITCODE"
-          Write-Host '--- bash 版 skill 前的狀態：Git Bash 是否存在 ---'
+          Write-Host '--- is bash on PATH? ---'
           Get-Command bash -ErrorAction SilentlyContinue | Format-Table Source
 
       - name: 8. 摘要
