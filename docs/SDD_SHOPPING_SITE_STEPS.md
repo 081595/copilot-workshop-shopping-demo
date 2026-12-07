@@ -12,7 +12,7 @@
 >    - 要看到瀏覽器畫面：PowerShell 用 `$env:HEADED="1"; dotnet test`；bash 才是 `HEADED=1 dotnet test`。
 
 > 每一步先寫要在 VS Code Copilot Chat（Agent 模式）輸入的 `/指令`，下面接著貼入的描述。
-> 範圍對齊 `demo-complete`：商品瀏覽、購物車、結帳、訂單、後台商品管理。搜尋、庫存檢查、訂單狀態留給學員 Lab。
+> 範圍對齊 `demo-complete`：商品瀏覽、購物車、結帳、訂單、後台商品管理。搜尋、庫存檢查、訂單狀態留給課後練習（庫存檢查見講義第 4 段 4.9 與 `docs/speckit-walkthrough.md` 附錄 A）。
 > 開始前：`git switch start`。
 
 ## 1. `/speckit-constitution`
