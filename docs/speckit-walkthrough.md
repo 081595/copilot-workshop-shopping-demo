@@ -267,18 +267,12 @@ git checkout -- .specify/memory/constitution.md .github/copilot-instructions.md 
 
 ## 步驟 8　`/speckit-implement`：依任務實作
 
-**輸入**（建議分段，每段完成都檢查）
+**輸入**（Style Improvement with AutoPilot：先在 Copilot Chat 把模式切換到 **AutoPilot**，再照 `tasks.md` 從頭做到尾）
+
+> 提醒：AutoPilot 會自動執行指令與修改檔案，執行前請先 `git commit` 目前進度，做完再用 `git diff` 檢查變更。
 
 ```text
-/speckit-implement 只做 Phase 1 Setup 與 Phase 2 Foundational，完成後執行 dotnet build 並停下來讓我檢查。
-```
-
-```text
-/speckit-implement 接著做 Phase 3 到 Phase 5（US1～US3），完成後執行 dotnet build，並依 quickstart.md 說明我要手動驗證什麼。
-```
-
-```text
-/speckit-implement 完成剩下的 Phase（US4、US5 與 Polish）。遇到規格不明確時請停下來問我，不要自行決定。
+/speckit-implement 請用 Style Improvement 的方式，依照 tasks.md 從開頭一路做到結束，完成每個任務就打勾。過程中執行 dotnet build 確認可以編譯，並執行 dotnet tool restore 與 dotnet tool run dotnet-ef database update（dotnet-ef 是 local tool，不要用全域的 dotnet ef）。結帳時建立訂單和清空購物車必須在同一個交易內完成。全部完成後依 quickstart.md 說明我要手動驗證什麼。遇到規格不明確時請停下來問我，不要自行決定。
 ```
 
 **Copilot 會做**：依 `tasks.md` 順序與 `[P]` 標記執行，每完成一項就在 `tasks.md` 打勾；過程中會執行終端機指令（建置、Migration），**請逐一審查**（見講義第 2 段的安全習慣）。
