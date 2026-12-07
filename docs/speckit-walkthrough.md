@@ -112,7 +112,7 @@ git checkout -- .specify/memory/constitution.md .github/copilot-instructions.md 
 
 **Copilot 會產生**：`.specify/memory/constitution.md`——把範本的 `[PRINCIPLE_1_NAME]` 等佔位換成具體原則，加上「技術限制」「開發流程」「Governance」與版本號。
 
-**`demo-complete` 分支的成品**：[`.specify/memory/constitution.md`](../.specify/memory/constitution.md)（7 條原則，Version 1.1.0；原則 VII 是 UI 範本規則，見下方「UI 範本在流程中的角色」與附錄 C）
+**`demo-complete` 分支的成品**：[`.specify/memory/constitution.md`](../.specify/memory/constitution.md)（7 條原則，Version 1.2.1；原則 VII 是 UI 範本規則，見下方「UI 範本在流程中的角色」與附錄 C）
 
 **檢查後再往下**
 
@@ -243,7 +243,7 @@ git checkout -- .specify/memory/constitution.md .github/copilot-instructions.md 
 - [ ] 每項任務都有明確的檔案路徑，小到一次能完成
 - [ ] `[P]` 只標在真的互不相干的任務（同一個檔案的任務不可標 `[P]`）
 - [ ] 任務順序符合相依：先資料層與前置工作，再各故事
-- [ ] `python docs/speckit-progress.py` 的步驟 5 ✅（會顯示任務總數）
+- [ ] `python docs/speckit-progress.py` 的步驟 6 ✅（會顯示任務總數）
 
 ---
 
