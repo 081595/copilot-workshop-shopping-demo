@@ -121,7 +121,7 @@ use SubAgent to execute all test & if error just return important error message
 
 ```
 請依照 constitution 規劃技術實作：
-- 技術：ASP.NET Core MVC（.NET 10）+ Entity Framework Core + SQL Server，前端只使用 frontend-template/material-dashboard-pro/ 的版型與元件，不得另外引入其他 UI 框架。
+- 技術：ASP.NET Core MVC（.NET 10）+ Entity Framework Core + SQL Server，前端只使用 docs/frontend-template/material-dashboard-pro/ 的版型與元件，不得另外引入其他 UI 框架。
 - 架構：Controller 只負責接收請求與回傳畫面，商業規則放在 Services，資料存取透過 EF Core DbContext。
 - .NET 10 ASP.NET Core MVC 專案 src/ShoppingDemo，EF Core Code First 加 Migrations，資料庫用 SQL Server（開發環境使用 Docker 容器，連線字串放在 user-secrets）。
 - 資料表：Category、Product、Order、OrderItem。購物車不存資料庫，存在 Session。

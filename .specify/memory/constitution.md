@@ -56,8 +56,8 @@
 
 ### VII. UI 範本：Material Dashboard PRO（UI Template）
 
-- 所有前端 UI（Razor View、`_Layout`、表單、表格、卡片、按鈕、圖表、登入頁、錯誤頁）MUST 使用 **Material Dashboard PRO v3.1.0**（Bootstrap 5.3.3 靜態範本），範本位置：`frontend-template/material-dashboard-pro/`。
-- 開發前端時 MUST 先查閱範本參考頁（`frontend-template/material-dashboard-pro/pages/`：`dashboards/`、`ecommerce/products|orders`、`authentication/`、`account/invoice.html`），**重用**其 HTML 結構、元件與 CSS class（`card`、`navbar`、`table`、`badge`、`btn bg-gradient-*`、`form-control`、Material Symbols Rounded 圖示…），MUST NOT 自行發明替代的元件樣式。
+- 所有前端 UI（Razor View、`_Layout`、表單、表格、卡片、按鈕、圖表、登入頁、錯誤頁）MUST 使用 **Material Dashboard PRO v3.1.0**（Bootstrap 5.3.3 靜態範本），範本位置：`docs/frontend-template/material-dashboard-pro/`。
+- 開發前端時 MUST 先查閱範本參考頁（`docs/frontend-template/material-dashboard-pro/pages/`：`dashboards/`、`ecommerce/products|orders`、`authentication/`、`account/invoice.html`），**重用**其 HTML 結構、元件與 CSS class（`card`、`navbar`、`table`、`badge`、`btn bg-gradient-*`、`form-control`、Material Symbols Rounded 圖示…），MUST NOT 自行發明替代的元件樣式。
 - 圖示 MUST 使用與範本參考頁相同的 **Material Symbols Rounded**（Google Fonts：`family=Material+Symbols+Rounded`）。本份範本收錄的 Nucleo 字型檔（`assets/fonts/nucleo*`）已損壞，MUST NOT 在 `_Layout` 或其他畫面引用 `nucleo-icons.css`、`nucleo-svg.css` 或這些字型檔；參考頁裡的 Nucleo／Font Awesome markup 僅供對照版面，不要照抄其圖示引用。
 - 範本的 CSS／JS MUST 透過 `/mdp/...` 路徑在 `Views/Shared/_Layout.cshtml` 引用（`Program.cs` 已把範本 `assets/` 對應到 `/mdp/`，例如 `~/mdp/css/material-dashboard.min.css`）；MUST NOT 複製第二份到 `wwwroot`，MUST NOT 修改範本原始檔。`dotnet publish` 會把 `assets/` 複製到發佈目錄的 `mdp-assets/`（不是 `wwwroot`），由 `Program.cs` 提供 `/mdp/`。
 - MUST NOT 新增任何其他 UI 框架或樣式庫：Tailwind、MUI、Bulma、Foundation、其他 Bootstrap 佈景（Bootswatch 等）、獨立的 Bootstrap 套件（範本已內含 Bootstrap 5.3.3，完成遷移後 MUST NOT 再載入 `~/lib/bootstrap`）、其他圖示庫。需要補充樣式時，只能寫在 `wwwroot/css/site.css`，且僅限覆寫範本變數或 class。
@@ -66,7 +66,7 @@
 
 *理由：統一的視覺語言與可重用的元件，讓 coding agent 讀到規格就能直接套用，不必每次重新選型、也避免多套樣式互相衝突。*
 
-> English keywords: Frontend UI MUST be built with the Material Dashboard PRO template in `frontend-template/material-dashboard-pro/`; reuse its components and CSS classes; MUST NOT add Tailwind, MUI, other Bootstrap themes or any other UI framework / style library.
+> English keywords: Frontend UI MUST be built with the Material Dashboard PRO template in `docs/frontend-template/material-dashboard-pro/`; reuse its components and CSS classes; MUST NOT add Tailwind, MUI, other Bootstrap themes or any other UI framework / style library.
 
 ## 技術限制
 
@@ -74,7 +74,7 @@
 - 資料庫：SQL Server 2019 以上；開發以 `mcr.microsoft.com/mssql/server:2022-latest`（Docker Compose）為準。
 - 工具：`dotnet-ef` 以 local tool 管理（`.config/dotnet-tools.json`，版本 10.0.15）。
 - 專案位置：`src/ShoppingDemo/`；功能規格位置：`specs/<編號>-<名稱>/`。
-- 前端：Material Dashboard PRO v3.1.0（Bootstrap 5.3.3、原生 JS），位置 `frontend-template/material-dashboard-pro/`，以 `/mdp/` 路徑提供（見原則 VII）；圖示使用 Material Symbols Rounded（需要網路載入 Google Fonts），不得引用已損壞的 Nucleo 字型；jQuery 與 jQuery Validation 僅用於表單驗證。
+- 前端：Material Dashboard PRO v3.1.0（Bootstrap 5.3.3、原生 JS），位置 `docs/frontend-template/material-dashboard-pro/`，以 `/mdp/` 路徑提供（見原則 VII）；圖示使用 Material Symbols Rounded（需要網路載入 Google Fonts），不得引用已損壞的 Nucleo 字型；jQuery 與 jQuery Validation 僅用於表單驗證。
 
 ## 開發流程與品質關卡
 
@@ -90,4 +90,4 @@
 
 **Version**: 1.1.1 | **Ratified**: 2026-12-06 | **Last Amended**: 2026-12-06
 
-**1.1.1（2026-12-06）**：原則 VII 措辭澄清（PATCH）——圖示改為 Material Symbols Rounded；註明本份範本的 Nucleo 字型檔已損壞、不得引用；並說明 `dotnet publish` 會把 assets 複製到 `mdp-assets/`。已與 `.github/copilot-instructions.md`、`frontend-template/material-dashboard-pro/README.md` 同步。
+**1.1.1（2026-12-06）**：原則 VII 措辭澄清（PATCH）——圖示改為 Material Symbols Rounded；註明本份範本的 Nucleo 字型檔已損壞、不得引用；並說明 `dotnet publish` 會把 assets 複製到 `mdp-assets/`。已與 `.github/copilot-instructions.md`、`docs/frontend-template/material-dashboard-pro/README.md` 同步。

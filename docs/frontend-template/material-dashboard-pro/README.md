@@ -19,7 +19,7 @@ MUST NOT 另外引入其他 UI 框架或樣式庫（Tailwind、MUI、其他 Boot
 ## 收錄內容（為了精簡，只留購物網站會用到的部分）
 
 ```text
-frontend-template/material-dashboard-pro/
+docs/frontend-template/material-dashboard-pro/
 ├── README.md                 # 本檔
 ├── package.json              # 範本版本資訊
 ├── assets/
@@ -51,7 +51,7 @@ frontend-template/material-dashboard-pro/
 ## 在 ASP.NET 專案中引用
 
 `src/ShoppingDemo/Program.cs` 把範本 `assets/` 對應到網址 `/mdp/`（不必把檔案複製進 `wwwroot`，也不會有兩份來源）。
-開發時（`dotnet run`）從原始碼樹的 `frontend-template/` 提供；`dotnet publish` 會把 `assets/` 複製到發佈目錄的 `mdp-assets/`，發佈後的程式會改讀這個目錄，不必再手動複製。
+開發時（`dotnet run`）從原始碼樹的 `docs/frontend-template/` 提供；`dotnet publish` 會把 `assets/` 複製到發佈目錄的 `mdp-assets/`，發佈後的程式會改讀這個目錄，不必再手動複製。
 在 `Views/Shared/_Layout.cshtml` 這樣引用：
 
 ```html

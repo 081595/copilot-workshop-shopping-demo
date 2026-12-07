@@ -104,7 +104,7 @@ specify init --here --force --integration copilot --script ps
 4) 資料正確：只用 EF Core Migration、金額用 int（新台幣整數元）、訂單保存商品名稱與單價快照、結帳在同一個交易；
 5) 簡單優先：無登入、不加額外前端框架、NuGet 套件版本固定；
 6) 介面與文件使用繁體中文；
-7) UI 範本：前端 UI 必須使用 frontend-template/material-dashboard-pro/ 的 Material Dashboard PRO（重用其元件與 CSS class，經 /mdp/ 路徑引用）；MUST NOT 新增任何其他 UI 框架或樣式庫（Tailwind、MUI、其他 Bootstrap 佈景等）。
+7) UI 範本：前端 UI 必須使用 docs/frontend-template/material-dashboard-pro/ 的 Material Dashboard PRO（重用其元件與 CSS class，經 /mdp/ 路徑引用）；MUST NOT 新增任何其他 UI 框架或樣式庫（Tailwind、MUI、其他 Bootstrap 佈景等）。
 技術限制：.NET 10、EF Core 10.0.15、SQL Server。完成標準：dotnet build 零錯誤、零警告。
 ```
 
@@ -179,7 +179,7 @@ specify init --here --force --integration copilot --script ps
 ```text
 /speckit-plan 使用 ASP.NET Core MVC（.NET 10）與 EF Core 10.0.15 + SQL Server（Docker Compose，映像 mcr.microsoft.com/mssql/server:2022-latest）。
 購物車存在資料庫，用 Session 只記住購物車編號；店主後台使用 MVC Area（/Admin/Products）；
-購物車與結帳規則放在 Services（CartService、OrderService）；前端使用 frontend-template/material-dashboard-pro/（Material Dashboard PRO，依 constitution 原則 VII）；不做登入、不建立測試專案。請遵守 constitution。
+購物車與結帳規則放在 Services（CartService、OrderService）；前端使用 docs/frontend-template/material-dashboard-pro/（Material Dashboard PRO，依 constitution 原則 VII）；不做登入、不建立測試專案。請遵守 constitution。
 ```
 
 **Copilot 會產生**（都在 `specs/001-shopping-site/`）
@@ -315,7 +315,7 @@ specify init --here --force --integration copilot --script ps
 
 ## UI 範本在流程中的角色（Material Dashboard PRO）
 
-這個 repo 內建一套前端 UI 範本：[`frontend-template/material-dashboard-pro/`](../frontend-template/material-dashboard-pro/README.md)（Material Dashboard PRO v3.1.0，Bootstrap 5.3.3 靜態範本，含 CSS／JS／圖示字型與購物網站會用到的參考頁）。
+這個 repo 內建一套前端 UI 範本：[`docs/frontend-template/material-dashboard-pro/`](frontend-template/material-dashboard-pro/README.md)（Material Dashboard PRO v3.1.0，Bootstrap 5.3.3 靜態範本，含 CSS／JS／圖示字型與購物網站會用到的參考頁）。
 它的用途是讓「畫面長相」也變成規格的一部分，而不是每次請 AI 自由發揮：
 
 ```text
@@ -330,12 +330,12 @@ constitution（原則 VII）寫明：UI 必須用這套範本、不得另引其�
 |---|---|
 | 規則（MUST／MUST NOT） | `.specify/memory/constitution.md` 原則 VII；精簡版在 `.github/copilot-instructions.md` |
 | 規格落地 | `demo-complete` 分支 `specs/001-shopping-site/plan.md` 的 UI Template 與 Constitution Check；`plan-template.md`、`tasks-template.md` 內有提示，新功能的 plan／tasks 會自動帶出 |
-| 檔案 | `frontend-template/material-dashboard-pro/assets/`（css、js、fonts、img、scss）與 `pages/`（儀表板、商品、訂單、登入的參考頁） |
+| 檔案 | `docs/frontend-template/material-dashboard-pro/assets/`（css、js、fonts、img、scss）與 `pages/`（儀表板、商品、訂單、登入的參考頁） |
 | 讓網站讀得到 | `src/ShoppingDemo/Program.cs` 把 `assets/` 對應到 `/mdp/`；`_Layout.cshtml` 以 `~/mdp/css/material-dashboard.min.css`、`~/mdp/js/core/bootstrap.min.js` 引用 |
 
 **學員示範（約 3 分鐘，附錄 C 有完整提示詞）**
 
-1. 打開 `constitution.md` 的原則 VII，唸出 MUST／MUST NOT；再開 `frontend-template/material-dashboard-pro/pages/ecommerce/products/products-list.html` 用瀏覽器預覽，看「它長這樣」。
+1. 打開 `constitution.md` 的原則 VII，唸出 MUST／MUST NOT；再開 `docs/frontend-template/material-dashboard-pro/pages/ecommerce/products/products-list.html` 用瀏覽器預覽，看「它長這樣」。
 2. 在 Copilot Chat 輸入附錄 C 的提示詞，**不要**在提示詞裡教它怎麼引用範本，只說「依 constitution 改畫面」。
 3. 看 Copilot 自己讀 constitution → 改 `_Layout.cshtml` 引用 `/mdp/...` → 商品列表改用範本的 card／table class；`git diff` 確認沒有新增其他框架。
 4. 執行 `dotnet run`，瀏覽器看畫面改變；再問它「請加上 Tailwind」，觀察它因原則 VII 而拒絕或要求先修訂 constitution。
@@ -373,7 +373,7 @@ constitution（原則 VII）寫明：UI 必須用這套範本、不得另引其�
 
 > 目標：體驗「規格寫了 UI 規則 → coding agent 自動照做」。
 > **在 `main`／`start` 分支做時，畫面是你自己用 Spec Kit 新產生的，步驟 1 的 `specs/001-shopping-site/plan.md` 請改成你自己的 `plan.md`；`demo-complete` 已完成遷移，只能對照。**建議先 `git switch -c workshop/mdp-ui`。時間約 10 分鐘（講師示範 3 分鐘，其餘當課後練習）。
-> 前置：repo 內已有 `frontend-template/material-dashboard-pro/`，且 `Program.cs` 已提供 `/mdp/` 路徑；constitution 原則 VII 已訂好。
+> 前置：repo 內已有 `docs/frontend-template/material-dashboard-pro/`，且 `Program.cs` 已提供 `/mdp/` 路徑；constitution 原則 VII 已訂好。
 
 | 步驟 | 輸入（完整可複製） |
 |---|---|

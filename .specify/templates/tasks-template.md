@@ -89,7 +89,7 @@ Examples of foundational tasks (adjust based on your project):
 
 ### Implementation for User Story 1
 
-> UI tasks (views/layout/forms/tables) MUST name the Material Dashboard PRO reference page they reuse (e.g. `frontend-template/material-dashboard-pro/pages/ecommerce/products/products-list.html`) and MUST NOT add any other UI framework (constitution Principle VII).
+> UI tasks (views/layout/forms/tables) MUST name the Material Dashboard PRO reference page they reuse (e.g. `docs/frontend-template/material-dashboard-pro/pages/ecommerce/products/products-list.html`) and MUST NOT add any other UI framework (constitution Principle VII).
 
 - [ ] T012 [P] [US1] Create [Entity1] model in src/models/[entity1].py
 - [ ] T013 [P] [US1] Create [Entity2] model in src/models/[entity2].py
