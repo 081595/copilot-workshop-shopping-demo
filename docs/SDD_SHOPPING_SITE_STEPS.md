@@ -2,7 +2,7 @@
 
 > [!IMPORTANT]
 > **開始前先完成環境準備**
-> 1. 以「系統管理員」身分在 PowerShell 執行 `docs\lab-env-prepare.ps1`，安裝 VS Code Insiders 與 GitHub Copilot CLI。
+> 1. 以「系統管理員」身分在 PowerShell 執行 `powershell -ExecutionPolicy Bypass -File docs\lab-env-prepare.ps1`（在 repo 根目錄），安裝 Git、.NET 10 SDK、Node.js LTS、Python 3.13、VS Code Insiders 與 GitHub Copilot CLI。
 > 2. 啟動 Copilot CLI（`copilot`），輸入 `/login` 登入 GitHub 帳號。
 > 3. 確認已安裝 **.NET 10 SDK**（`dotnet --version`），且 **SQL Server 服務已啟動**（教室電腦已預裝 SQL Server，不需要 Docker）。
 

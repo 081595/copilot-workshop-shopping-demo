@@ -72,7 +72,7 @@ GitHub 位置：<https://github.com/jeff1121/copilot-workshop-shopping-demo>
 
 ## 需要安裝
 
-> Windows 學員可先執行 [`docs/lab-env-prepare.ps1`](docs/lab-env-prepare.ps1)，用 winget 一次安裝 VS Code Insiders 與 GitHub Copilot CLI（已安裝會略過）。
+> Windows 學員請先以系統管理員身分在 repo 根目錄執行 `powershell -ExecutionPolicy Bypass -File docs\lab-env-prepare.ps1`（腳本：[`docs/lab-env-prepare.ps1`](docs/lab-env-prepare.ps1)），用 winget 一次安裝 Git、.NET 10 SDK、Node.js LTS、Python 3.13、VS Code Insiders 與 GitHub Copilot CLI（已安裝會略過）。
 
 **執行網站**
 
