@@ -177,7 +177,7 @@ specify init --here --force --integration copilot --script ps
 **輸入**（這一步才談技術）
 
 ```text
-/speckit-plan 使用 ASP.NET Core MVC（.NET 10）與 EF Core 10.0.15 + SQL Server（Docker Compose，映像 mcr.microsoft.com/mssql/server:2022-latest）。
+/speckit-plan 使用 ASP.NET Core MVC（.NET 10）與 EF Core 10.0.15 + SQL Server（本機 SQL Server 2019 以上，教室電腦已預裝；Docker Compose 只作為自己電腦的備案）。
 購物車存在資料庫，用 Session 只記住購物車編號；店主後台使用 MVC Area（/Admin/Products）；
 購物車與結帳規則放在 Services（CartService、OrderService）；前端使用 docs/frontend-template/material-dashboard-pro/（Material Dashboard PRO，依 constitution 原則 VII）；不做登入、不建立測試專案。請遵守 constitution。
 ```

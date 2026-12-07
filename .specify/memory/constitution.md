@@ -73,7 +73,7 @@
 ## 技術限制
 
 - 執行環境：.NET 10（SDK 10.0.404）、ASP.NET Core MVC、EF Core 10.0.15（SQL Server）。
-- 資料庫：SQL Server 2019 以上；開發以 `mcr.microsoft.com/mssql/server:2022-latest`（Docker Compose）為準。
+- 資料庫：本機 SQL Server 2019 以上（教室電腦預裝）；Docker Compose 只作為自己電腦的備案。
 - 工具：`dotnet-ef` 以 local tool 管理（`.config/dotnet-tools.json`，版本 10.0.15）。
 - 專案位置：`src/ShoppingDemo/`；功能規格位置：`specs/<編號>-<名稱>/`。
 - 前端：Material Dashboard PRO v3.1.0（Bootstrap 5.3.3、原生 JS），位置 `docs/frontend-template/material-dashboard-pro/`，以 `/mdp/` 路徑提供（見原則 VII）；圖示使用 Material Symbols Rounded（需要網路載入 Google Fonts），不得引用已損壞的 Nucleo 字型；jQuery 與 jQuery Validation 僅用於表單驗證。
@@ -90,7 +90,9 @@
 本 Constitution 優先於其他開發慣例；`.github/copilot-instructions.md` 是它的精簡版（讓 Copilot 每次對話自動遵守），兩者不得衝突，以本文件為準。
 修訂 MUST 以 `/speckit-constitution` 進行，說明修改理由並調整版本號：新增或移除原則為 MINOR，措辭澄清為 PATCH，原則的根本改變為 MAJOR。
 
-**Version**: 1.2.0 | **Ratified**: 2026-12-06 | **Last Amended**: 2026-12-07
+**Version**: 1.2.1 | **Ratified**: 2026-12-06 | **Last Amended**: 2026-12-07
+
+**1.2.1（2026-12-07）**：開發基準改為本機 SQL Server 2019 以上（教室電腦預裝）；Docker Compose 只作為自己電腦的備案（PATCH）。已同步 `.github/copilot-instructions.md`。
 
 **1.2.0（2026-12-07）**：放寬原則 IV、V（MINOR），與 `docs/SDD_SHOPPING_SITE_STEPS.md` 一致——金額改用 `decimal`；允許商品圖片（僅存路徑）；允許測試專案（TDD、Playwright 端對端測試、覆蓋率目標 100%）。已同步 `.github/copilot-instructions.md`。
 

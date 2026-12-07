@@ -1,5 +1,14 @@
 # 購物網站示範（GitHub Copilot 工作坊：Spec Kit 起始專案）
 
+> [!IMPORTANT]
+> **開始之前，請先執行環境準備腳本**：以「系統管理員」身分開啟 PowerShell，在 repo 根目錄執行：
+>
+> ```powershell
+> powershell -ExecutionPolicy Bypass -File docs\lab-env-prepare.ps1
+> ```
+>
+> 腳本會用 winget 安裝 Git、.NET 10 SDK、Node.js LTS、Python 3.13、PowerShell 7、VS Code Insiders 與 GitHub Copilot CLI（已安裝的會略過；教室電腦已預裝 SQL Server，不需要 Docker）。完成後重新開啟終端機，執行 `copilot` 並輸入 `/login` 登入 GitHub。
+
 ASP.NET Core MVC + SQL Server 的購物網站範例，用來示範 **GitHub Spec Kit 的規格驅動開發（Spec-Driven Development, SDD）**：
 用一連串指令（`/speckit-constitution` → `/speckit-specify` → … → `/speckit-implement`）讓 Copilot 一步步產生原則、規格、計畫與任務，再依任務實作。
 每一步都會在 repo 裡多出看得見的檔案，所以隨時知道自己做到哪裡。
@@ -35,8 +44,8 @@ GitHub 位置：<https://github.com/jeff1121/copilot-workshop-shopping-demo>
 .
 ├── README.md
 ├── .config/dotnet-tools.json         # dotnet-ef 10.0.15（local tool，實作資料庫時使用）
-├── .env.example                      # SQL Server 密碼範例（複製成 .env）
-├── docker-compose.yml                # SQL Server 2022（實作到資料庫時才需要）
+├── .env.example                      # SQL Server 密碼範例（備案：自己電腦改用 Docker 時複製成 .env）
+├── docker-compose.yml                # SQL Server 2022（備案：自己電腦沒有本機 SQL Server 時）
 ├── docs/frontend-template/
 │   └── material-dashboard-pro/       # UI 範本（Material Dashboard PRO v3.1.0）：assets/ 與參考頁 pages/；網站以 /mdp/ 提供
 ├── .github/
@@ -63,12 +72,12 @@ GitHub 位置：<https://github.com/jeff1121/copilot-workshop-shopping-demo>
 
 ## 需要安裝
 
-> Windows 學員可先執行 [`docs/lab-env-prepare.ps1`](docs/lab-env-prepare.ps1)，用 winget 一次安裝 VS Code Insiders 與 GitHub Copilot CLI（已安裝會略過）。
+> Windows 學員請先以系統管理員身分在 repo 根目錄執行 `powershell -ExecutionPolicy Bypass -File docs\lab-env-prepare.ps1`（腳本：[`docs/lab-env-prepare.ps1`](docs/lab-env-prepare.ps1)），用 winget 一次安裝 Git、.NET 10 SDK、Node.js LTS、Python 3.13、PowerShell 7、VS Code Insiders 與 GitHub Copilot CLI（已安裝會略過）。
 
 **執行網站**
 
 - **.NET SDK 10.0**（開發時使用 10.0.404）
-- **Docker Desktop**，映像檔 `mcr.microsoft.com/mssql/server:2022-latest`；或自備 **SQL Server 2019 以上**
+- **SQL Server 2019 以上**：教室電腦已預裝 SQL Server（Windows 原生版），**不需要 Docker**（教室電腦有硬碟還原，無法安裝需要 Hyper-V 與重開機的 Docker Desktop）。自己的電腦可另用 Docker Desktop（映像檔 `mcr.microsoft.com/mssql/server:2022-latest`）
 - **VS Code**，安裝 **C# Dev Kit** 與 **GitHub Copilot**（需要 Copilot 授權；使用 Agent 模式）
 
 **使用 Spec Kit**（第一場工作坊第 4 段）
@@ -88,18 +97,35 @@ dotnet run --launch-profile http     # 開啟 http://localhost:5259 ，會看到
 
 **完成版**（`demo-complete` 分支，需要 SQL Server）：
 
+教室與已安裝 SQL Server 的電腦，請先確認 **SQL Server 服務已啟動**，再修改連線字串並建立資料庫：
+
 ```bash
 git switch demo-complete
-cp .env.example .env          # 編輯 .env，把 MSSQL_SA_PASSWORD 改成你自己的密碼
-docker compose up -d
-# 把 src/ShoppingDemo/appsettings.json 連線字串裡的 Password 改成同一組密碼
+# 編輯 src/ShoppingDemo/appsettings.json 的連線字串（依教室電腦實際設定調整），例如：
+# Server=localhost;Database=ShoppingDemoDb;Trusted_Connection=True;TrustServerCertificate=True
+# Express 版：Server=localhost\SQLEXPRESS;Database=ShoppingDemoDb;Trusted_Connection=True;TrustServerCertificate=True
 dotnet tool restore
 cd src/ShoppingDemo
 dotnet tool run dotnet-ef database update
 dotnet run --launch-profile http     # 前台：/、/Products、/Cart、/Orders；後台：/Admin/Products
 ```
 
-檔案中的 SA 密碼只是**範例佔位字串**，請改成你自己的；`.env` 已被 `.gitignore` 排除，請勿提交。
+`appsettings.json` 裡現有的連線字串是 Docker 備案用的範例（`localhost,1433` + `sa`），課堂上請改成本機設定。repo 內的密碼只是**範例佔位字串**，請勿把真實密碼提交進版本控制。
+
+**自己電腦沒有 SQL Server 時**（備案，教室電腦請不要用）：
+
+```bash
+cp .env.example .env          # 編輯 .env，把 MSSQL_SA_PASSWORD 改成你自己的密碼
+docker compose up -d
+# 把 src/ShoppingDemo/appsettings.json 連線字串裡的 Password 改成同一組密碼
+# （預設為 Server=localhost,1433;Database=ShoppingDemoDb;User Id=sa;Password=...;TrustServerCertificate=True）
+dotnet tool restore
+cd src/ShoppingDemo
+dotnet tool run dotnet-ef database update
+dotnet run --launch-profile http
+```
+
+`.env` 已被 `.gitignore` 排除，請勿提交。
 
 **部署**：`dotnet publish` 會把範本 `assets/` 一併複製到發佈目錄的 `mdp-assets/`；`Program.cs` 會先找這個目錄，找不到再往上找原始碼樹的 `docs/frontend-template/`。不必再手動複製，發佈後一樣用 `/mdp/...` 引用。
 
