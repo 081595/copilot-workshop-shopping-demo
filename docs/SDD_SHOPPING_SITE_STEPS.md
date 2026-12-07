@@ -125,7 +125,7 @@ use SubAgent to execute all test & if error just return important error message
 直接執行，它會一題一題問。建議回答（數字為範例，可自行調整）：
 
 ```
-購物車用 Session 加 Cookie 保存；訂單編號格式為 yyyyMMdd 加 4 碼流水號；運費固定 NT$80，滿 NT$1,000 免運；不需要發票欄位；每頁顯示 12 件商品；圖片使用範本內建的示範圖。
+購物車內容存在持久 Cookie（保存 7 天，HttpOnly），關掉瀏覽器再回來仍在；訂單編號格式為 yyyyMMdd 加 4 碼流水號；運費固定 NT$80，滿 NT$1,000 免運；不需要發票欄位；每頁顯示 12 件商品；圖片使用範本內建的示範圖。
 ```
 
 ## 4. `/speckit-plan`
@@ -135,7 +135,7 @@ use SubAgent to execute all test & if error just return important error message
 - 技術：ASP.NET Core MVC（.NET 10）+ Entity Framework Core + SQL Server，前端只使用 docs/frontend-template/material-dashboard-pro/ 的版型與元件，不得另外引入其他 UI 框架。
 - 架構：Controller 只負責接收請求與回傳畫面，商業規則放在 Services，資料存取透過 EF Core DbContext。
 - .NET 10 ASP.NET Core MVC 專案 src/ShoppingDemo，EF Core Code First 加 Migrations，資料庫用 SQL Server（開發環境使用本機已安裝的 SQL Server，教室電腦已預裝，不使用 Docker）。
-- 資料表：Category、Product、Order、OrderItem。購物車不存資料庫，存在 Session。
+- 資料表：Category、Product、Order、OrderItem。購物車不存資料庫，存在持久 Cookie（保存 7 天，HttpOnly），不使用 Session。
 - Services：ProductService、CartService、OrderService，用 DI 注入 Controller。
 - 版面：_Layout 改用 Material Dashboard PRO（~/mdp），前台用卡片列表，後台用表格加表單元件。
 - 種子資料：3 個分類、每類 4 件商品。
