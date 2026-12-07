@@ -40,5 +40,6 @@ Install-WingetPackage 'Microsoft.VisualStudioCode.Insiders' 'VS Code Insiders'
 Install-WingetPackage 'GitHub.Copilot' 'GitHub Copilot CLI'
 
 Write-Host ''
-Write-Host '全部完成！請重新開啟終端機，再執行 `copilot` 並依指示登入 GitHub。' -ForegroundColor Green
+Write-Host '全部完成！請重新開啟終端機，再執行 `copilot` 啟動 Copilot CLI。' -ForegroundColor Green
+Write-Host '第一次啟動時，請在 Copilot CLI 裡輸入 /login，依畫面指示登入你的 GitHub 帳號。' -ForegroundColor Yellow
 exit 0
