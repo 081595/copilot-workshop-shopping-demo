@@ -2,10 +2,14 @@
 
 > [!IMPORTANT]
 > **開始前先完成環境準備**
-> 1. 以「系統管理員」身分在 PowerShell 執行 `powershell -ExecutionPolicy Bypass -File docs\lab-env-prepare.ps1`（在 repo 根目錄），安裝 Git、.NET 10 SDK、Node.js LTS、Python 3.13、VS Code Insiders 與 GitHub Copilot CLI。
+> 1. 以「系統管理員」身分在 PowerShell 執行 `powershell -ExecutionPolicy Bypass -File docs\lab-env-prepare.ps1`（在 repo 根目錄），安裝 Git、.NET 10 SDK、Node.js LTS、Python 3.13、PowerShell 7、VS Code Insiders 與 GitHub Copilot CLI。
 > 2. 啟動 Copilot CLI（`copilot`），輸入 `/login` 登入 GitHub 帳號。
 > 3. 確認已安裝 **.NET 10 SDK**（`dotnet --version`），且 **SQL Server 服務已啟動**（教室電腦已預裝 SQL Server，不需要 Docker）。
 > 4. 確認已安裝 **Git for Windows（含 Git Bash）**（`git --version`；上面的腳本會安裝 `Git.Git`）。每個 `/speckit-*` 指令都會呼叫 `.specify/scripts/bash/*.sh`，沒有 Git Bash（或 WSL）就會失敗。
+> 5. 準備 Playwright（端對端測試用；腳本跑完後**重新開啟終端機**再執行）：
+>    - 安裝 playwright-cli 與它的 skill：`npm install -g @playwright/cli@latest`，再於 repo 根目錄執行 `playwright-cli install --skills=agents`（需要 Node.js 20 以上，腳本已安裝 Node.js LTS）。
+>    - .NET 版 Playwright 的瀏覽器：測試專案建好並 `dotnet build` 後，執行 `pwsh bin/Debug/net10.0/playwright.ps1 install`（需要 PowerShell 7，腳本已安裝 `Microsoft.PowerShell`）。
+>    - 要看到瀏覽器畫面：PowerShell 用 `$env:HEADED="1"; dotnet test`；bash 才是 `HEADED=1 dotnet test`。
 
 > 每一步先寫要在 VS Code Copilot Chat（Agent 模式）輸入的 `/指令`，下面接著貼入的描述。
 > 範圍對齊 `demo-complete`：商品瀏覽、購物車、結帳、訂單、後台商品管理。搜尋、庫存檢查、訂單狀態留給學員 Lab。
@@ -88,7 +92,7 @@ Strong success criteria let you loop independently. Weak criteria ("make it work
 
 Create principles focused on code quality, testing standards, user experience consistency, and performance requirements
 
-use playwright-cli skill to test frontend with a visible browser (playwright-cli open <url> --headed); run .NET E2E tests with HEADED=1 dotnet test so the browser window is shown
+use playwright-cli skill to test frontend with a visible browser (playwright-cli open <url> --headed); run .NET E2E tests with the browser window shown: in PowerShell use $env:HEADED="1"; dotnet test (in bash use HEADED=1 dotnet test)
 
 use MVP，do not overdesign
 

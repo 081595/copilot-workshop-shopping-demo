@@ -1,7 +1,7 @@
 ﻿# lab-env-prepare.ps1
 # 用途：準備 GitHub Copilot 工作坊的 Lab 環境（僅適用 Windows 10／11）。
 # 會用 winget 安裝下列工具（已安裝的會略過）：
-#   Git（含 Git Bash，Spec Kit 指令需要）、.NET 10 SDK、Node.js LTS、Python 3.13、
+#   Git（含 Git Bash，Spec Kit 指令需要）、.NET 10 SDK、Node.js LTS、Python 3.13、PowerShell 7、
 #   VS Code Insiders、GitHub Copilot CLI
 # 不安裝 Docker：教室電腦有硬碟還原（重開機即還原），而 Docker 需要 Hyper-V／WSL 2、重開機與 BIOS 虛擬化設定，
 # 無法在教室環境安裝；教室電腦已預裝 SQL Server（Windows 原生版），直接使用即可。
@@ -16,6 +16,7 @@
 #   .NET 10 SDK      https://dotnet.microsoft.com/download/dotnet/10.0（請選 SDK，不是 Runtime）
 #   Node.js LTS      https://nodejs.org/
 #   Python 3.13      https://www.python.org/downloads/windows/
+#   PowerShell 7     https://aka.ms/powershell-release?tag=stable
 #   VS Code Insiders https://code.visualstudio.com/insiders/
 #   Copilot CLI      npm install -g @github/copilot（需要 Node.js 22 以上）
 
@@ -63,6 +64,7 @@ Install-WingetPackage 'Git.Git'                              'Git（含 Git Bash
 Install-WingetPackage 'Microsoft.DotNet.SDK.10'              '.NET 10 SDK'
 Install-WingetPackage 'OpenJS.NodeJS.LTS'                    'Node.js LTS'
 Install-WingetPackage 'Python.Python.3.13'                   'Python 3.13'
+Install-WingetPackage 'Microsoft.PowerShell'                 'PowerShell 7（Playwright 瀏覽器安裝需要 pwsh）' 'pwsh'
 Install-WingetPackage 'Microsoft.VisualStudioCode.Insiders'  'VS Code Insiders'
 Install-WingetPackage 'GitHub.Copilot'                       'GitHub Copilot CLI' 'copilot'
 

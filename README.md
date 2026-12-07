@@ -7,7 +7,7 @@
 > powershell -ExecutionPolicy Bypass -File docs\lab-env-prepare.ps1
 > ```
 >
-> 腳本會用 winget 安裝 Git、.NET 10 SDK、Node.js LTS、Python 3.13、VS Code Insiders 與 GitHub Copilot CLI（已安裝的會略過；教室電腦已預裝 SQL Server，不需要 Docker）。完成後重新開啟終端機，執行 `copilot` 並輸入 `/login` 登入 GitHub。
+> 腳本會用 winget 安裝 Git、.NET 10 SDK、Node.js LTS、Python 3.13、PowerShell 7、VS Code Insiders 與 GitHub Copilot CLI（已安裝的會略過；教室電腦已預裝 SQL Server，不需要 Docker）。完成後重新開啟終端機，執行 `copilot` 並輸入 `/login` 登入 GitHub。
 
 ASP.NET Core MVC + SQL Server 的購物網站範例，用來示範 **GitHub Spec Kit 的規格驅動開發（Spec-Driven Development, SDD）**：
 用一連串指令（`/speckit-constitution` → `/speckit-specify` → … → `/speckit-implement`）讓 Copilot 一步步產生原則、規格、計畫與任務，再依任務實作。
@@ -72,7 +72,7 @@ GitHub 位置：<https://github.com/jeff1121/copilot-workshop-shopping-demo>
 
 ## 需要安裝
 
-> Windows 學員請先以系統管理員身分在 repo 根目錄執行 `powershell -ExecutionPolicy Bypass -File docs\lab-env-prepare.ps1`（腳本：[`docs/lab-env-prepare.ps1`](docs/lab-env-prepare.ps1)），用 winget 一次安裝 Git、.NET 10 SDK、Node.js LTS、Python 3.13、VS Code Insiders 與 GitHub Copilot CLI（已安裝會略過）。
+> Windows 學員請先以系統管理員身分在 repo 根目錄執行 `powershell -ExecutionPolicy Bypass -File docs\lab-env-prepare.ps1`（腳本：[`docs/lab-env-prepare.ps1`](docs/lab-env-prepare.ps1)），用 winget 一次安裝 Git、.NET 10 SDK、Node.js LTS、Python 3.13、PowerShell 7、VS Code Insiders 與 GitHub Copilot CLI（已安裝會略過）。
 
 **執行網站**
 
