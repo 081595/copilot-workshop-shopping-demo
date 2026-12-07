@@ -27,7 +27,7 @@ GitHub 位置：<https://github.com/jeff1121/copilot-workshop-shopping-demo>
 
 - **工作坊講義**：[`docs/lecture/day1-12-08-講義與講稿.md`](docs/lecture/day1-12-08-講義與講稿.md)（第一場 12/8 的時間表、講稿、示範步驟與提示詞）
 - **Spec Kit 逐步導覽**：[`docs/speckit-walkthrough.md`](docs/speckit-walkthrough.md)（每一步的指令、產出、檢查清單與進度清單）
-- **Spec Kit 提示詞範本**：[`docs/SPEC_KIT_GUIDE.md`](docs/SPEC_KIT_GUIDE.md)（沒想法時可直接複製修改，逐步說明能提供哪些網購系統資訊）
+- **SDD 實作步驟**：[`docs/SDD_SHOPPING_SITE_STEPS.md`](docs/SDD_SHOPPING_SITE_STEPS.md)（每一步的 /指令與要貼入的描述）
 
 ## 專案結構（main／start）
 
@@ -48,7 +48,7 @@ GitHub 位置：<https://github.com/jeff1121/copilot-workshop-shopping-demo>
 │   ├── scripts/bash/                 # 指令用的輔助腳本
 │   └── workflows/、integration.json … # Spec Kit 設定
 ├── docs/
-│   ├── SPEC_KIT_GUIDE.md             # 學員可複製修改的逐步提示詞範本
+│   ├── SDD_SHOPPING_SITE_STEPS.md    # SDD 實作步驟：/指令與要貼入的描述
 │   ├── speckit-walkthrough.md        # Spec Kit 逐步導覽（繁中）
 │   ├── speckit-progress.py           # 進度檢查工具（只讀）
 │   └── lecture/day1-12-08-講義與講稿.md
@@ -163,7 +163,7 @@ python3 docs/speckit-progress.py     # macOS / Linux，或已把 python3 加到 
 py docs/speckit-progress.py          # Windows（Python 啟動器）
 ```
 
-逐步提示詞可直接從 [`docs/SPEC_KIT_GUIDE.md`](docs/SPEC_KIT_GUIDE.md) 複製修改；每一步會產生什麼、要檢查什麼，見 [`docs/speckit-walkthrough.md`](docs/speckit-walkthrough.md)。做不出來或想對照時，切到 `demo-complete` 看完成版的規格（`specs/001-shopping-site/`）與程式，不要直接把完成品複製過來當自己的作業。
+逐步提示詞可直接從 [`docs/SDD_SHOPPING_SITE_STEPS.md`](docs/SDD_SHOPPING_SITE_STEPS.md) 複製修改；每一步會產生什麼、要檢查什麼，見 [`docs/speckit-walkthrough.md`](docs/speckit-walkthrough.md)。做不出來或想對照時，切到 `demo-complete` 看完成版的規格（`specs/001-shopping-site/`）與程式，不要直接把完成品複製過來當自己的作業。
 
 ## 備註
 
