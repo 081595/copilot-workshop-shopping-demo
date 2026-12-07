@@ -89,7 +89,7 @@ git checkout -- .specify/memory/constitution.md .github/copilot-instructions.md 
 **檢查後再往下**
 
 - [ ] `python docs/speckit-progress.py` 的步驟 0 顯示 ✅
-- [ ] 在 Copilot Chat 輸入 `/speckit` 會看到 `speckit-constitution`、`speckit-specify`… 等指令（沒看到：確認 VS Code 與 Copilot 擴充套件已更新，且已啟用 Agent Skills 相關設定，並重新載入視窗）
+- [ ] 在 Copilot Chat 輸入 `/speckit` 會看到 `speckit-constitution`、`speckit-specify`… 等指令（沒看到：確認 VS Code Insiders 已更新並登入 GitHub Copilot，且已啟用 Agent Skills 相關設定，並重新載入視窗）
 
 ---
 

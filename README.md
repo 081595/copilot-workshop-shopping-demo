@@ -80,7 +80,7 @@ GitHub 位置：<https://github.com/jeff1121/copilot-workshop-shopping-demo>
 
 - **.NET SDK 10.0**（開發時使用 10.0.404）
 - **SQL Server 2019 以上**：教室電腦已預裝 SQL Server（Windows 原生版），**不需要 Docker**（教室電腦有硬碟還原，無法安裝需要 Hyper-V 與重開機的 Docker Desktop）。自己的電腦可另用 Docker Desktop（映像檔 `mcr.microsoft.com/mssql/server:2022-latest`）
-- **VS Code**，安裝 **C# Dev Kit** 與 **GitHub Copilot**（需要 Copilot 授權；使用 Agent 模式）
+- **VS Code Insiders**（Copilot 內建，用 GitHub 帳號登入即可；需要 Copilot 授權；使用 Agent 模式），再加裝 **C# Dev Kit**
 
 **使用 Spec Kit**（第一場工作坊第 4 段）
 
