@@ -103,7 +103,7 @@ git checkout -- .specify/memory/constitution.md .github/copilot-instructions.md 
 1) 規格先於程式，不明確就先釐清；
 2) 分層清楚：Controller 精簡、跨實體的商業規則放 Services、View 不查資料庫；
 3) 安全預設：POST 一律防偽權杖與 [Bind] 白名單、購物車操作限定在自己的購物車、密碼不進版本控制；
-4) 資料正確：只用 EF Core Migration、金額用 int（新台幣整數元）、訂單保存商品名稱與單價快照、結帳在同一個交易；
+4) 資料正確：只用 EF Core Migration、金額用 decimal（新台幣，顯示到元）、訂單保存商品名稱與單價快照、結帳在同一個交易；
 5) 簡單優先：無登入、不加額外前端框架、NuGet 套件版本固定；
 6) 介面與文件使用繁體中文；
 7) UI 範本：前端 UI 必須使用 docs/frontend-template/material-dashboard-pro/ 的 Material Dashboard PRO（重用其元件與 CSS class，經 /mdp/ 路徑引用）；MUST NOT 新增任何其他 UI 框架或樣式庫（Tailwind、MUI、其他 Bootstrap 佈景等）。
@@ -130,7 +130,7 @@ git checkout -- .specify/memory/constitution.md .github/copilot-instructions.md 
 /speckit-specify 小店老闆目前用 LINE 接單，訂單常漏、金額要手算。我們要做一個免註冊的中文購物網站：
 顧客可以瀏覽商品並查看價格與介紹；可以把商品放進購物車，修改數量或移除；結帳只需留下收件人姓名、電話、地址，結帳成功後成立訂單。
 店主可以看到所有訂單與每張訂單買了什麼，也可以自己新增、修改、刪除商品。
-最陽春即可：會員、金流、物流都不在這次範圍。介面全部使用繁體中文，金額為新台幣整數元。
+最陽春即可：會員、金流、物流都不在這次範圍。介面全部使用繁體中文，金額為新台幣、顯示到元。
 ```
 
 **Copilot 會產生**
