@@ -36,7 +36,7 @@ def main() -> int:
     # 0. 環境
     ok_env = (ROOT / ".specify").is_dir() and (ROOT / ".github/skills/speckit-specify/SKILL.md").exists()
     steps.append(("0 環境就緒（.specify/ 與 Copilot skills）", "done" if ok_env else "todo",
-                  "" if ok_env else "請先執行 specify init --here --integration copilot"))
+                  "" if ok_env else "請先執行 specify init --here --force --integration copilot（Windows 加 --script ps）"))
 
     # 1. constitution
     c = read(ROOT / ".specify/memory/constitution.md")

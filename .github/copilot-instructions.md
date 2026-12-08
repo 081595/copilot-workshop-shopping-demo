@@ -21,7 +21,7 @@
 - 跨多個實體的商業規則（購物車、結帳）放在 `Services/`，Controller 保持精簡；View 不查資料庫
 - POST Action 一律 `[ValidateAntiForgeryToken]`、`[Bind]` 白名單，並檢查 `ModelState.IsValid`
 - 啟用 Nullable：可為空用 `?`；避免用 `!` 壓掉警告
-- 金額一律 `decimal`（新台幣，顯示到元），顯示 `NT$ 1,290`（`ToString("N0")`）；允許商品圖片（只存路徑）與測試專案（TDD、Playwright E2E、覆蓋率目標 100%）
+- 金額一律 `decimal`（新台幣，顯示到元），顯示 `NT$ 1,290`（`ToString("N0")`）；允許商品圖片（只存路徑）與測試專案（核心 Services 單元測試＋一條 Playwright E2E 主流程；100% 覆蓋率與 TDD 為課後挑戰）
 - 購物車項目操作必須限定在「目前 Session 的購物車」內
 
 ## 資料庫

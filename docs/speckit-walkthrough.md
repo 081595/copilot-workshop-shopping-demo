@@ -10,7 +10,7 @@
 - **指令寫法**：官方文件以 `/speckit.constitution`、`/speckit.specify`…（有點）說明；**GitHub Copilot 預設使用 skills，實際輸入的是 `/speckit-constitution`、`/speckit-specify`…（連字號）**。本文件一律用連字號。若你用的環境輸入連字號沒反應，改試有點的寫法。
 - **在哪裡執行**：這些指令要輸入在 **VS Code 的 Copilot Chat（Agent 模式）**，不是終端機。`specify` 這個命令列工具只負責初始化專案與升級。
 - **`specs/001-shopping-site/` 是怎麼來的**：`demo-complete` 分支上的這份是購物網站的「完成品」（`main`／`start` 沒有，由你用 Spec Kit 自己產生）。它依照 Spec Kit 實際安裝的範本與指令定義（`.specify/templates/`、`.github/skills/`）撰寫，並與 `src/ShoppingDemo/` 的程式碼逐項對照。實際在 Copilot 裡執行時，每個人產出的措辭會不同，但**檔案與章節結構一致**，這也是你檢查的重點。
-- 這個 repo 已經執行過 `specify init --here --integration copilot`，所以 `.specify/` 與 `.github/skills/` 已存在，clone 下來就能直接使用 `/speckit-*` 指令。
+- 這個 repo 已經執行過 `specify init --here --integration copilot`（腳本類型 `sh`），所以 `.specify/` 與 `.github/skills/` 已存在。**Windows 要再執行一次 `specify init --here --force --integration copilot --script ps`**（見下方步驟 0），`/speckit-*` 才會改呼叫 PowerShell 腳本、不需要 Git Bash。
 - **沒想法、不知道每一步要提供什麼資訊時**：請打開 [`docs/SDD_SHOPPING_SITE_STEPS.md`](SDD_SHOPPING_SITE_STEPS.md)，直接複製該步驟的描述再改。本導覽著重「產出與檢查」；那份著重「每一步要貼什麼」。
 
 ## 進度檢查工具
@@ -69,25 +69,27 @@ git switch -c workshop/<你的名字>
 python docs/speckit-progress.py
 ```
 
-- 需要：Python 3.11+、[uv](https://docs.astral.sh/uv/)、VS Code + GitHub Copilot。
-- 安裝命令列工具（想自己從零初始化專案、或 Windows 要換腳本類型時才需要）：
+- 需要：Python 3.11+、[uv](https://docs.astral.sh/uv/)、VS Code + GitHub Copilot。環境準備腳本（`docs\lab-env-prepare.ps1`）已安裝 uv 與 Specify CLI；重開終端機後確認：
 
 ```bash
-uv tool install specify-cli
-specify version                                   # 應顯示 CLI Version 1.4.x
+specify version                                   # 應顯示 CLI Version 1.4.8
 ```
 
-- **想從空資料夾自己建立一個 Spec Kit 專案**（示範用）：`specify init my-project --integration copilot`（舊版文件的 `--ai copilot` 已改為 `--integration copilot`）。
-- **Windows 使用者**：repo 內建的腳本是 bash 版（`.specify/scripts/bash/`）。若你的電腦沒有 Git Bash／WSL，請在 repo 根目錄執行下面這行改成 PowerShell 腳本；它會保留你已有的 constitution 與 specs（不要把產生的變更提交）：
+  沒有 `specify` 時手動安裝：`uv tool install specify-cli==1.4.8`。
+- **Windows 使用者（課堂上自己做）**：在 repo 根目錄執行下面的指令，把 Spec Kit 腳本從 bash 版換成 PowerShell 版（之後不需要 Git Bash）。先 `git status` 確認乾淨，init 完再 `git status`，並還原我們自訂的檔案；其餘變更保留、不要提交：
 
 ```bash
 specify init --here --force --integration copilot --script ps
+git checkout -- .specify/memory/constitution.md .github/copilot-instructions.md .specify/templates
 ```
+
+  實測（Windows、1.4.8）：constitution 與 `copilot-instructions.md` 不會被覆蓋；`.specify/templates/` 會被預設範本覆蓋（失去原則 VII 的 UI 範本提示），所以要還原；`.github/skills/`、`.specify/init-options.json`、新增的 `.specify/scripts/powershell/` 是換成 ps 版的結果，要保留。完整說明見 [README](../README.md) 的「如何開始（學員）」第 2 步。
+- **想從空資料夾自己建立一個 Spec Kit 專案**（示範用）：`specify init my-project --integration copilot`（舊版文件的 `--ai copilot` 已改為 `--integration copilot`；Windows 加 `--script ps`）。
 
 **檢查後再往下**
 
 - [ ] `python docs/speckit-progress.py` 的步驟 0 顯示 ✅
-- [ ] 在 Copilot Chat 輸入 `/speckit` 會看到 `speckit-constitution`、`speckit-specify`… 等指令（沒看到：確認 VS Code 與 Copilot 擴充套件已更新，且已啟用 Agent Skills 相關設定，並重新載入視窗）
+- [ ] 在 Copilot Chat 輸入 `/speckit` 會看到 `speckit-constitution`、`speckit-specify`… 等指令（沒看到：確認 VS Code Insiders 已更新並登入 GitHub Copilot，且已啟用 Agent Skills 相關設定，並重新載入視窗）
 
 ---
 
@@ -101,7 +103,7 @@ specify init --here --force --integration copilot --script ps
 1) 規格先於程式，不明確就先釐清；
 2) 分層清楚：Controller 精簡、跨實體的商業規則放 Services、View 不查資料庫；
 3) 安全預設：POST 一律防偽權杖與 [Bind] 白名單、購物車操作限定在自己的購物車、密碼不進版本控制；
-4) 資料正確：只用 EF Core Migration、金額用 int（新台幣整數元）、訂單保存商品名稱與單價快照、結帳在同一個交易；
+4) 資料正確：只用 EF Core Migration、金額用 decimal（新台幣，顯示到元）、訂單保存商品名稱與單價快照、結帳在同一個交易；
 5) 簡單優先：無登入、不加額外前端框架、NuGet 套件版本固定；
 6) 介面與文件使用繁體中文；
 7) UI 範本：前端 UI 必須使用 docs/frontend-template/material-dashboard-pro/ 的 Material Dashboard PRO（重用其元件與 CSS class，經 /mdp/ 路徑引用）；MUST NOT 新增任何其他 UI 框架或樣式庫（Tailwind、MUI、其他 Bootstrap 佈景等）。
@@ -110,7 +112,7 @@ specify init --here --force --integration copilot --script ps
 
 **Copilot 會產生**：`.specify/memory/constitution.md`——把範本的 `[PRINCIPLE_1_NAME]` 等佔位換成具體原則，加上「技術限制」「開發流程」「Governance」與版本號。
 
-**`demo-complete` 分支的成品**：[`.specify/memory/constitution.md`](../.specify/memory/constitution.md)（7 條原則，Version 1.1.0；原則 VII 是 UI 範本規則，見下方「UI 範本在流程中的角色」與附錄 C）
+**`demo-complete` 分支的成品**：[`.specify/memory/constitution.md`](../.specify/memory/constitution.md)（7 條原則，Version 1.2.2；原則 VII 是 UI 範本規則，見下方「UI 範本在流程中的角色」與附錄 C）
 
 **檢查後再往下**
 
@@ -128,7 +130,7 @@ specify init --here --force --integration copilot --script ps
 /speckit-specify 小店老闆目前用 LINE 接單，訂單常漏、金額要手算。我們要做一個免註冊的中文購物網站：
 顧客可以瀏覽商品並查看價格與介紹；可以把商品放進購物車，修改數量或移除；結帳只需留下收件人姓名、電話、地址，結帳成功後成立訂單。
 店主可以看到所有訂單與每張訂單買了什麼，也可以自己新增、修改、刪除商品。
-最陽春即可：會員、金流、物流都不在這次範圍。介面全部使用繁體中文，金額為新台幣整數元。
+最陽春即可：會員、金流、物流都不在這次範圍。介面全部使用繁體中文，金額為新台幣、顯示到元。
 ```
 
 **Copilot 會產生**
@@ -241,7 +243,7 @@ specify init --here --force --integration copilot --script ps
 - [ ] 每項任務都有明確的檔案路徑，小到一次能完成
 - [ ] `[P]` 只標在真的互不相干的任務（同一個檔案的任務不可標 `[P]`）
 - [ ] 任務順序符合相依：先資料層與前置工作，再各故事
-- [ ] `python docs/speckit-progress.py` 的步驟 5 ✅（會顯示任務總數）
+- [ ] `python docs/speckit-progress.py` 的步驟 6 ✅（會顯示任務總數）
 
 ---
 
@@ -265,18 +267,12 @@ specify init --here --force --integration copilot --script ps
 
 ## 步驟 8　`/speckit-implement`：依任務實作
 
-**輸入**（建議分段，每段完成都檢查）
+**輸入**（Style Improvement with AutoPilot：先在 Copilot Chat 把模式切換到 **AutoPilot**，再照 `tasks.md` 從頭做到尾）
+
+> 提醒：AutoPilot 會自動執行指令與修改檔案，執行前請先 `git commit` 目前進度，做完再用 `git diff` 檢查變更。
 
 ```text
-/speckit-implement 只做 Phase 1 Setup 與 Phase 2 Foundational，完成後執行 dotnet build 並停下來讓我檢查。
-```
-
-```text
-/speckit-implement 接著做 Phase 3 到 Phase 5（US1～US3），完成後執行 dotnet build，並依 quickstart.md 說明我要手動驗證什麼。
-```
-
-```text
-/speckit-implement 完成剩下的 Phase（US4、US5 與 Polish）。遇到規格不明確時請停下來問我，不要自行決定。
+/speckit-implement 請用 Style Improvement 的方式，依照 tasks.md 從開頭一路做到結束，完成每個任務就打勾。過程中執行 dotnet build 確認可以編譯，並執行 dotnet tool restore 與 dotnet tool run dotnet-ef database update（dotnet-ef 是 local tool，不要用全域的 dotnet ef）。結帳時建立訂單和清空購物車必須在同一個交易內完成。全部完成後依 quickstart.md 說明我要手動驗證什麼。遇到規格不明確時請停下來問我，不要自行決定。
 ```
 
 **Copilot 會做**：依 `tasks.md` 順序與 `[P]` 標記執行，每完成一項就在 `tasks.md` 打勾；過程中會執行終端機指令（建置、Migration），**請逐一審查**（見講義第 2 段的安全習慣）。
@@ -398,7 +394,7 @@ constitution（原則 VII）寫明：UI 必須用這套範本、不得另引其�
 | Copilot 一次做太多（把 plan、tasks 都做完） | 每次只下一個指令；用 `Ctrl+Z`／`git restore` 還原多做的檔案 |
 | `spec.md` 裡寫了很多技術細節 | 要求「移除實作細節，只留使用者價值與可驗證的需求」，技術放進 `/speckit-plan` |
 | `/speckit-plan` 說找不到 spec | 先確認 `.specify/feature.json` 指向正確的功能資料夾，或先 `git switch` 到對應功能分支再試 |
-| Windows 執行腳本失敗（找不到 bash／sh） | 執行 `specify init --here --force --integration copilot --script ps`（見步驟 0） |
+| Windows 執行腳本失敗（找不到 bash／sh） | 還沒換成 PowerShell 版：執行 `specify init --here --force --integration copilot --script ps`，再 `git checkout -- .specify/memory/constitution.md .github/copilot-instructions.md .specify/templates`（見步驟 0） |
 | `/speckit-implement` 要跑的指令不對 | 拒絕該指令並說明正確做法；不要設定「永遠允許」 |
 | `/speckit-analyze` 報了一堆問題 | 先處理 CRITICAL；回到負責的步驟修正，再重跑 |
 | 規格與程式不一致 | 以規格為準：先改規格，再用 `/speckit-implement` 或 `/speckit-converge` 補齊 |
