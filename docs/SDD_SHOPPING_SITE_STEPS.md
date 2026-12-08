@@ -28,7 +28,7 @@
 - 精準修改：只改和需求相關的程式碼，不順手重構或改格式，只清掉自己造成的無用程式碼。
 - 目標導向：每項工作先定可驗證的完成標準（建置、測試或手動走流程），驗證通過才算完成。
 - 測試：核心 Services 寫單元測試，加一條 Playwright 主流程；用 playwright-cli 開有畫面的瀏覽器測前端（`playwright-cli open <url> --headed`），.NET E2E 在 PowerShell 用 `$env:HEADED="1"; dotnet test`。
-use SubAgent to execute all test & if error just return important error message
+- 測試一律交給 SubAgent 執行，失敗時只回報重要的錯誤訊息。
 ````
 
 ## 2. `/speckit-specify`
