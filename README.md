@@ -1,7 +1,7 @@
 # 購物網站示範（GitHub Copilot 工作坊：Spec Kit 起始專案）
 
 > [!IMPORTANT]
-> **開始之前，請先執行環境準備腳本**：以「系統管理員」身分開啟 PowerShell，在 repo 根目錄執行：
+> **開始之前，請先執行環境準備腳本**：開啟 PowerShell，在 repo 根目錄執行：
 >
 > ```powershell
 > powershell -ExecutionPolicy Bypass -File docs\lab-env-prepare.ps1
@@ -79,7 +79,7 @@ GitHub 位置：<https://github.com/jeff1121/copilot-workshop-shopping-demo>
 
 ## 需要安裝
 
-> Windows 學員請先以系統管理員身分在 repo 根目錄執行 `powershell -ExecutionPolicy Bypass -File docs\lab-env-prepare.ps1`（腳本：[`docs/lab-env-prepare.ps1`](docs/lab-env-prepare.ps1)），用 winget 一次安裝 Git、.NET 10 SDK、Node.js LTS、Python 3.13、PowerShell 7、uv、VS Code Insiders 與 GitHub Copilot CLI，並用 uv 安裝 Specify CLI（`specify-cli` 1.4.8）（已安裝會略過）。
+> Windows 學員請先在 repo 根目錄執行 `powershell -ExecutionPolicy Bypass -File docs\lab-env-prepare.ps1`（腳本：[`docs/lab-env-prepare.ps1`](docs/lab-env-prepare.ps1)），用 winget 一次安裝 Git、.NET 10 SDK、Node.js LTS、Python 3.13、PowerShell 7、uv、VS Code Insiders 與 GitHub Copilot CLI，並用 uv 安裝 Specify CLI（`specify-cli` 1.4.8）（已安裝會略過）。
 
 **執行網站**
 

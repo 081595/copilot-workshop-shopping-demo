@@ -2,7 +2,7 @@
 
 > [!IMPORTANT]
 > **開始前先完成環境準備**
-> 1. 以「系統管理員」身分在 PowerShell 執行 `powershell -ExecutionPolicy Bypass -File docs\lab-env-prepare.ps1`（在 repo 根目錄），安裝 Git、.NET 10 SDK、Node.js LTS、Python 3.13、PowerShell 7、uv、VS Code Insiders 與 GitHub Copilot CLI，並用 uv 安裝 Specify CLI（`specify-cli` 1.4.8）。
+> 1. 在 PowerShell 執行 `powershell -ExecutionPolicy Bypass -File docs\lab-env-prepare.ps1`（在 repo 根目錄），安裝 Git、.NET 10 SDK、Node.js LTS、Python 3.13、PowerShell 7、uv、VS Code Insiders 與 GitHub Copilot CLI，並用 uv 安裝 Specify CLI（`specify-cli` 1.4.8）。
 > 2. 確認已安裝 **.NET 10 SDK**（`dotnet --version`），且 **SQL Server 服務已啟動**（教室電腦已預裝 SQL Server，不需要 Docker）。
 > 3. 切到起始分支，再開自己的練習分支：`git switch start`，接著 `git switch -c workshop/<你的名字>-shopping`。之後都在這個分支上做。
 > 4. **重新開啟終端機**，確認 `git --version`、`specify version`（應為 1.4.8）可用；再在 repo 根目錄執行 `specify init --here --force --integration copilot --script ps`（講師會先 Live Demo），把 Spec Kit 的腳本換成 PowerShell 版，**之後不需要 Git Bash**（Git 仍要保留，用來 clone）。init 完先 `git status` 看變更，再執行 `git checkout -- .specify/memory/constitution.md .github/copilot-instructions.md .specify/templates` 還原我們自訂的檔案（實測 constitution 與 copilot-instructions 不會被覆蓋，但 `.specify/templates/` 會被預設範本蓋掉，所以仍要還原）；其餘變更（`.github/skills/`、`.specify/scripts/powershell/`、`init-options.json` 等）保留、不要提交。**沒有做這一步，`/speckit-*` 會去呼叫 bash 腳本，沒有 Git Bash 就會失敗。**詳見 README「如何開始（學員）」第 2 步。
