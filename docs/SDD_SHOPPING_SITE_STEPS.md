@@ -96,7 +96,18 @@
 
 > 提醒：AutoPilot 會自動執行指令與修改檔案，建議先 `git commit` 目前進度，做完再用 `git diff` 檢查變更。
 
-## 8. 驗收
+## 8. `/speckit-converge`（選用）
+
+implement 做完後，可以再讓 Copilot 對照 spec、plan、tasks 檢查實作有沒有遺漏。
+
+```
+/speckit-converge
+```
+
+- 回報 **Converged**：沒有缺口，`tasks.md` 不變，直接進入驗收。
+- 回報 **Tasks appended**：`tasks.md` 多了 *Convergence* 區段的新任務，再執行一次 `/speckit-implement` 補完。
+
+## 9. 驗收
 
 `dotnet run` 後依序走一遍：逛商品 → 加入購物車 → 改數量 → 結帳 → 看訂單 → 到後台新增商品。
 
